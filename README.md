@@ -308,3 +308,40 @@ Leave Hawk Eye running until it says collection has stopped. After the event:
 
 Questions on the day: ask an organizer. If anything here contradicts what an organizer tells you,
 the organizer wins.
+
+---
+
+## How to run, and what this uses
+
+**Run it** (the two commands from section 8):
+
+```bash
+docker compose up --build -d
+python3 scripts/check_submission.py . --live http://localhost:8000
+```
+
+**Variables the service reads** (names only; put them in `.env`, which is never committed):
+`OPENAI_BASE_URL`, `OPENAI_API_KEY`, `MODEL` (the engine refuses any model other than `deepseek/deepseek-v4.1-flash`).
+Optional: `PORT` (default 8000), `MEMORY_DATA_DIR` (where the SQLite file lives; default a temporary folder),
+`ACT_IMPL` (set to `act` to switch `/act` to the alternative agent; the default is `memcore/agent.py`).
+
+**Map**
+
+| Path | What |
+|---|---|
+| `memory.py` | thin wrapper: hands `server.py` the engine, nothing else |
+| `memcore/` | the memory engine: `store.py` (SQLite, typed rows, forget cascade), `extract.py`, `answer.py`, `guard.py`, `provenance.py`, `clock.py`, `system.py`, and the two `/act` agents (`agent.py` is the default, `act.py` the alternative) |
+| `engine/` | the only door to the model (`llm.py`: scopes, budgets, no other model) and the transport to the mock world (`world.py`, `world_tools.py`) |
+| `server.py` | the HTTP wrapper; the only change is four read-only `GET /ui/...` routes |
+| `notes/ENGINE.md` | every part in plain words, which decision it implements, what to test |
+| `tests/` | 321 unit tests, no key needed: `python -m unittest discover -s tests -t .` (Python 3.12, about 25 seconds; local ports 8110-8159 and 8230-8259) |
+| `tools/` | `loop.py` (score loop), `container_gate.sh` (build, run, live check), `gen_scale.py`, `validate_probes.py`, `export_history.py`, `redact_private.py` |
+| `ui/flow.html` | one-page picture of how a message flows through the system |
+| `DECLARED.md`, `DECISIONS_NEEDED.md`, `SCORES.md` | what is used, which choices are still open, one row per scored run |
+
+**Libraries, public APIs and models used** (the same list as `DECLARED.md`):
+
+- The Python standard library only (`requirements.txt` has no dependencies). SQLite with FTS5 comes through Python's `sqlite3` module; FTS5 is present in the container image.
+- Model at runtime: `deepseek/deepseek-v4.1-flash`, only through `OPENAI_BASE_URL` (OpenAI-compatible Chat Completions API).
+- The mock world's plain-HTTP tools API (`GET /tools`, `POST /tools/<name>`), used by `/act`.
+- For local development only, never at runtime: OpenRouter (behind the organisers' proxy and judge), Claude Code with Claude Sonnet 5.5 (`claude-sonnet-5-5`) as the coding assistant, and the Hawk Eye collector.
