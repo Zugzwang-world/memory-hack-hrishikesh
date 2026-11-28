@@ -1,0 +1,36 @@
+{
+  "persona_id": "probe_p5",
+  "name": "Tanvi Ahluwalia",
+  "age": 36,
+  "city": "Gurugram (lives in Sector 56)",
+  "occupation": "Sales lead, North region, at Orbitrade Supply (B2B industrial fasteners distributor), Udyog Vihar",
+  "timezone": "Asia/Kolkata",
+  "base_routine": {
+    "weekday": [
+      "08:15 school run, then office",
+      "10:00 Monday sales standup",
+      "Wed 09:00-12:00 Manesar warehouse walk-through (not on the calendar)",
+      "Tue/Thu leaves office 15:00 for Mira's pickup at 15:30",
+      "20:30 wind down"
+    ],
+    "weekend": [
+      "Saturday market and family lunch",
+      "Sunday planning the week"
+    ]
+  },
+  "people": {
+    "Samar": "husband",
+    "Mira": "daughter, 7, school in Sector 54",
+    "Rajiv Kohli": "VP Sales, her boss (@rajiv)",
+    "Farhan Qazi": "Head of Operations (@farhan)",
+    "Ritesh Bansal": "Finance Manager (@ritesh)",
+    "Gauri Sethi": "FP&A analyst in Finance (@gauri) - the pricing model owner",
+    "Gauri Khanna": "Marketing (@gauri.k) - the other Gauri",
+    "Harpreet Gill": "Purchase Manager at Karnal Auto Components (harpreet.gill@karnalauto.in)",
+    "Harpreet Grewal": "Buyer at Karnal Autoworks, a different company (harpreet@karnalautoworks.in)",
+    "Meher Dutta": "Key Accounts Manager (@meher)",
+    "Lalit Chawla": "Manesar warehouse lead (@lalit)"
+  },
+  "style": "Brisk, practical, short sentences, English with an occasional Hindi word",
+  "dev_note": "Probe pack p5: multi-tool scheduling around commitments the calendar does not know, and actions that depend on facts that only arrived as app events. Not part of the practice or hidden sets."
+}

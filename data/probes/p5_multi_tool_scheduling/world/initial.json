@@ -1,0 +1,885 @@
+{
+ "persona_id": "probe_p5",
+ "utc_offset": "+05:30",
+ "user": {
+  "id": "p_tanvi",
+  "name": "Tanvi Ahluwalia",
+  "slack": "@tanvi",
+  "email": "tanvi.ahluwalia@orbitrade.in",
+  "title": "Sales Lead, North"
+ },
+ "people": [
+  {
+   "id": "p_tanvi",
+   "name": "Tanvi Ahluwalia",
+   "slack": "@tanvi",
+   "email": "tanvi.ahluwalia@orbitrade.in",
+   "title": "Sales Lead, North"
+  },
+  {
+   "id": "p_samar",
+   "name": "Samar Ahluwalia",
+   "slack": "",
+   "email": "samar.ahluwalia@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_rajiv",
+   "name": "Rajiv Kohli",
+   "slack": "@rajiv",
+   "email": "rajiv@orbitrade.in",
+   "title": "VP Sales"
+  },
+  {
+   "id": "p_farhan",
+   "name": "Farhan Qazi",
+   "slack": "@farhan",
+   "email": "farhan@orbitrade.in",
+   "title": "Head of Operations"
+  },
+  {
+   "id": "p_ritesh",
+   "name": "Ritesh Bansal",
+   "slack": "@ritesh",
+   "email": "ritesh@orbitrade.in",
+   "title": "Finance Manager"
+  },
+  {
+   "id": "p_gauri_sethi",
+   "name": "Gauri Sethi",
+   "slack": "@gauri",
+   "email": "gauri@orbitrade.in",
+   "title": "FP&A Analyst, Finance"
+  },
+  {
+   "id": "p_gauri_khanna",
+   "name": "Gauri Khanna",
+   "slack": "@gauri.k",
+   "email": "gauri.khanna@orbitrade.in",
+   "title": "Marketing Manager"
+  },
+  {
+   "id": "p_meher",
+   "name": "Meher Dutta",
+   "slack": "@meher",
+   "email": "meher@orbitrade.in",
+   "title": "Key Accounts Manager"
+  },
+  {
+   "id": "p_lalit",
+   "name": "Lalit Chawla",
+   "slack": "@lalit",
+   "email": "lalit@orbitrade.in",
+   "title": "Warehouse Lead, Manesar"
+  },
+  {
+   "id": "p_zoya",
+   "name": "Zoya Merchant",
+   "slack": "@zoya",
+   "email": "zoya@orbitrade.in",
+   "title": "Sales Executive"
+  },
+  {
+   "id": "p_anand",
+   "name": "Anand Verghese",
+   "slack": "@anand",
+   "email": "anand@orbitrade.in",
+   "title": "IT Support"
+  },
+  {
+   "id": "p_harpreet_gill",
+   "name": "Harpreet Gill",
+   "slack": "",
+   "email": "harpreet.gill@karnalauto.in",
+   "title": "Purchase Manager, Karnal Auto Components"
+  },
+  {
+   "id": "p_harpreet_grewal",
+   "name": "Harpreet Grewal",
+   "slack": "",
+   "email": "harpreet@karnalautoworks.in",
+   "title": "Buyer, Karnal Autoworks"
+  },
+  {
+   "id": "p_jignesh",
+   "name": "Jignesh Shah",
+   "slack": "",
+   "email": "jignesh@shahindustrial.in",
+   "title": "Director, Shah Industrial (Ahmedabad)"
+  }
+ ],
+ "channels": [
+  {
+   "name": "#sales-north",
+   "topic": "North region sales team",
+   "members": [
+    "@farhan",
+    "@meher",
+    "@rajiv",
+    "@tanvi",
+    "@zoya"
+   ]
+  },
+  {
+   "name": "#ops-dispatch",
+   "topic": "Dispatch and warehouse updates",
+   "members": [
+    "@farhan",
+    "@lalit",
+    "@meher",
+    "@tanvi",
+    "@zoya"
+   ]
+  },
+  {
+   "name": "#finance-queries",
+   "topic": "Pricing, credit notes, invoices",
+   "members": [
+    "@gauri",
+    "@meher",
+    "@rajiv",
+    "@ritesh",
+    "@tanvi"
+   ]
+  },
+  {
+   "name": "#general",
+   "topic": "Company-wide",
+   "members": [
+    "@anand",
+    "@farhan",
+    "@gauri",
+    "@gauri.k",
+    "@lalit",
+    "@meher",
+    "@rajiv",
+    "@ritesh",
+    "@tanvi",
+    "@zoya"
+   ]
+  },
+  {
+   "name": "#random",
+   "topic": "Anything goes",
+   "members": [
+    "@anand",
+    "@farhan",
+    "@gauri.k",
+    "@lalit",
+    "@tanvi",
+    "@zoya"
+   ]
+  },
+  {
+   "name": "#key-accounts",
+   "topic": "Key account notes",
+   "members": [
+    "@meher",
+    "@rajiv",
+    "@tanvi"
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "id": "m_1",
+   "from": "@rajiv",
+   "text": "Q3 closed at 104% of target. Thanks everyone.",
+   "ts": "2026-10-19T09:10:00+05:30",
+   "channel": "#sales-north"
+  },
+  {
+   "id": "m_2",
+   "from": "@meher",
+   "text": "Shah Industrial wants a plant visit before year end, Jignesh will confirm dates.",
+   "ts": "2026-10-19T11:30:00+05:30",
+   "channel": "#key-accounts"
+  },
+  {
+   "id": "m_3",
+   "from": "@farhan",
+   "text": "Manesar racking audit on Wednesdays from now on, Lalit will join.",
+   "ts": "2026-10-20T10:05:00+05:30",
+   "channel": "#ops-dispatch"
+  },
+  {
+   "id": "m_4",
+   "from": "@lalit",
+   "text": "Pallet count reconciled, 3 short on bay C.",
+   "ts": "2026-10-20T14:40:00+05:30",
+   "channel": "#ops-dispatch"
+  },
+  {
+   "id": "m_5",
+   "from": "@ritesh",
+   "text": "Credit notes need two sign-offs from now on.",
+   "ts": "2026-10-21T09:00:00+05:30",
+   "channel": "#finance-queries"
+  },
+  {
+   "id": "m_6",
+   "from": "@gauri",
+   "text": "Discount policy sheet updated for FY26-27.",
+   "ts": "2026-10-21T16:20:00+05:30",
+   "channel": "#finance-queries"
+  },
+  {
+   "id": "m_7",
+   "from": "@zoya",
+   "text": "Lost the Hindustan Fasteners rebid on price, 2 percent.",
+   "ts": "2026-10-22T10:30:00+05:30",
+   "channel": "#sales-north"
+  },
+  {
+   "id": "m_8",
+   "from": "@gauri.k",
+   "text": "Marketing: Aero Expo stall layout is final, see the shared folder.",
+   "ts": "2026-10-22T12:15:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_9",
+   "from": "@anand",
+   "text": "VPN maintenance Saturday night, 11 pm to 1 am.",
+   "ts": "2026-10-23T09:45:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_10",
+   "from": "@farhan",
+   "text": "SO-2102 for Karnal Auto Components dispatched on 14 Oct, POD received.",
+   "ts": "2026-10-23T17:05:00+05:30",
+   "channel": "#ops-dispatch"
+  },
+  {
+   "id": "m_11",
+   "from": "@rajiv",
+   "text": "Standup on Monday as usual, bring pipeline numbers.",
+   "ts": "2026-10-26T09:20:00+05:30",
+   "channel": "#sales-north"
+  },
+  {
+   "id": "m_12",
+   "from": "@meher",
+   "text": "Karnal Autoworks is a different account from Karnal Auto Components, mind the CRM merge.",
+   "ts": "2026-10-26T11:00:00+05:30",
+   "channel": "#key-accounts"
+  },
+  {
+   "id": "m_13",
+   "from": "@lalit",
+   "text": "Forklift 2 is back from service.",
+   "ts": "2026-10-26T15:30:00+05:30",
+   "channel": "#ops-dispatch"
+  },
+  {
+   "id": "m_14",
+   "from": "@zoya",
+   "text": "Anyone want the extra Aero Expo pass?",
+   "ts": "2026-10-27T10:10:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_15",
+   "from": "@farhan",
+   "text": "Office closed on Diwali Sunday, back Monday as usual.",
+   "ts": "2026-10-27T18:20:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_16",
+   "from": "@ritesh",
+   "text": "Month end invoices go out Friday.",
+   "ts": "2026-10-28T09:35:00+05:30",
+   "channel": "#finance-queries"
+  },
+  {
+   "id": "m_17",
+   "from": "@gauri",
+   "text": "Pricing model v1 shared, comments welcome.",
+   "ts": "2026-10-28T13:00:00+05:30",
+   "channel": "#finance-queries"
+  },
+  {
+   "id": "m_18",
+   "from": "@rajiv",
+   "text": "Distributor meet will be in the second half of November, date soon.",
+   "ts": "2026-10-29T10:00:00+05:30",
+   "channel": "#sales-north"
+  },
+  {
+   "id": "m_19",
+   "from": "@anand",
+   "text": "New laptops arrive next week.",
+   "ts": "2026-10-29T16:45:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_20",
+   "from": "@meher",
+   "text": "Jignesh Shah says Ahmedabad plant is open any weekday.",
+   "ts": "2026-10-30T09:15:00+05:30",
+   "channel": "#key-accounts"
+  },
+  {
+   "id": "m_21",
+   "from": "@gauri.k",
+   "text": "Cyber Hub food truck festival this weekend.",
+   "ts": "2026-10-30T12:30:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_22",
+   "from": "@rajiv",
+   "text": "Tanvi, good quarter. Let's talk Q4 priorities Monday.",
+   "ts": "2026-10-30T20:10:00+05:30",
+   "to": "@tanvi"
+  },
+  {
+   "id": "m_23",
+   "from": "@tanvi",
+   "text": "Thanks Rajiv, will bring the pipeline.",
+   "ts": "2026-10-31T09:30:00+05:30",
+   "to": "@rajiv"
+  },
+  {
+   "id": "m_24",
+   "from": "@lalit",
+   "text": "Manesar dock 2 closed for repainting Monday.",
+   "ts": "2026-10-31T10:20:00+05:30",
+   "channel": "#ops-dispatch"
+  },
+  {
+   "id": "m_25",
+   "from": "@farhan",
+   "text": "Customs broker changed to Delhi Cargo Link from November.",
+   "ts": "2026-10-31T15:00:00+05:30",
+   "channel": "#ops-dispatch"
+  },
+  {
+   "id": "m_26",
+   "from": "@zoya",
+   "text": "Weekly leads sheet is updated.",
+   "ts": "2026-11-01T11:00:00+05:30",
+   "channel": "#sales-north"
+  }
+ ],
+ "events": [
+  {
+   "id": "evt_standup_02",
+   "title": "Sales standup",
+   "start": "2026-11-02T10:00:00+05:30",
+   "end": "2026-11-02T10:30:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher",
+    "p_zoya"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_standup"
+  },
+  {
+   "id": "evt_standup_09",
+   "title": "Sales standup",
+   "start": "2026-11-09T10:00:00+05:30",
+   "end": "2026-11-09T10:30:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher",
+    "p_zoya"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_standup"
+  },
+  {
+   "id": "evt_standup_16",
+   "title": "Sales standup",
+   "start": "2026-11-16T10:00:00+05:30",
+   "end": "2026-11-16T10:30:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher",
+    "p_zoya"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_standup"
+  },
+  {
+   "id": "evt_standup_23",
+   "title": "Sales standup",
+   "start": "2026-11-23T10:00:00+05:30",
+   "end": "2026-11-23T10:30:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher",
+    "p_zoya"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_standup"
+  },
+  {
+   "id": "evt_standup_30",
+   "title": "Sales standup",
+   "start": "2026-11-30T10:00:00+05:30",
+   "end": "2026-11-30T10:30:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher",
+    "p_zoya"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_standup"
+  },
+  {
+   "id": "evt_pipeline_05",
+   "title": "Pipeline review",
+   "start": "2026-11-05T11:00:00+05:30",
+   "end": "2026-11-05T12:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Conf room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_pipeline"
+  },
+  {
+   "id": "evt_pipeline_12",
+   "title": "Pipeline review",
+   "start": "2026-11-12T11:00:00+05:30",
+   "end": "2026-11-12T12:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Conf room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_pipeline"
+  },
+  {
+   "id": "evt_pipeline_19",
+   "title": "Pipeline review",
+   "start": "2026-11-19T11:00:00+05:30",
+   "end": "2026-11-19T12:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Conf room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_pipeline"
+  },
+  {
+   "id": "evt_pipeline_26",
+   "title": "Pipeline review",
+   "start": "2026-11-26T11:00:00+05:30",
+   "end": "2026-11-26T12:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_meher"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Conf room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_pipeline"
+  },
+  {
+   "id": "evt_11_06",
+   "title": "1:1 with Rajiv",
+   "start": "2026-11-06T10:30:00+05:30",
+   "end": "2026-11-06T11:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Rajiv's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_11"
+  },
+  {
+   "id": "evt_11_13",
+   "title": "1:1 with Rajiv",
+   "start": "2026-11-13T10:30:00+05:30",
+   "end": "2026-11-13T11:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Rajiv's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_11"
+  },
+  {
+   "id": "evt_11_20",
+   "title": "1:1 with Rajiv",
+   "start": "2026-11-20T10:30:00+05:30",
+   "end": "2026-11-20T11:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Rajiv's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_11"
+  },
+  {
+   "id": "evt_11_27",
+   "title": "1:1 with Rajiv",
+   "start": "2026-11-27T10:30:00+05:30",
+   "end": "2026-11-27T11:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Rajiv's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_11"
+  },
+  {
+   "id": "evt_qplan",
+   "title": "Q1 planning offsite",
+   "start": "2026-11-30T14:00:00+05:30",
+   "end": "2026-11-30T16:00:00+05:30",
+   "attendees": [
+    "p_tanvi",
+    "p_rajiv",
+    "p_farhan"
+   ],
+   "organizer": "p_rajiv",
+   "location": "Board room",
+   "status": "confirmed",
+   "my_response": "accepted"
+  }
+ ],
+ "reminders": [],
+ "scheduled": [],
+ "emails": [
+  {
+   "id": "e_old01",
+   "thread_id": "e_old01",
+   "folder": "inbox",
+   "from": "harpreet.gill@karnalauto.in",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Re: PO KAC-7640 delivered",
+   "body": "Delivery received, quality checks passed. Thanks Tanvi. Regards, Harpreet Gill, Purchase Manager, Karnal Auto Components.",
+   "ts": "2026-10-22T10:15:00+05:30",
+   "labels": [
+    "customers"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old02",
+   "thread_id": "e_old02",
+   "folder": "inbox",
+   "from": "harpreet@karnalautoworks.in",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Karnal Autoworks: vendor registration",
+   "body": "Hello, please find our vendor registration form attached. Harpreet Grewal, Buyer, Karnal Autoworks.",
+   "ts": "2026-10-23T11:40:00+05:30",
+   "labels": [
+    "customers"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old03",
+   "thread_id": "e_old03",
+   "folder": "inbox",
+   "from": "jignesh@shahindustrial.in",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Ahmedabad plant visit",
+   "body": "Happy to host you and your team at our Ahmedabad plant before the year end. Tell me which dates suit you.",
+   "ts": "2026-10-24T09:00:00+05:30",
+   "labels": [
+    "customers"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old04",
+   "thread_id": "e_old04",
+   "folder": "inbox",
+   "from": "newsletter@tradelink.example",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "TradeLink Weekly: fastener prices soften",
+   "body": "Steel input costs eased 1.4 percent last month. Distributors expect flat Q4 pricing.",
+   "ts": "2026-10-25T08:00:00+05:30",
+   "labels": [
+    "updates"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old05",
+   "thread_id": "e_old05",
+   "folder": "inbox",
+   "from": "accounts@delhilogistics.example",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Invoice INV-9808",
+   "body": "Please find invoice INV-9808 for October freight. Payment due in 15 days.",
+   "ts": "2026-10-26T13:20:00+05:30",
+   "labels": [
+    "finance"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old06",
+   "thread_id": "e_old06",
+   "folder": "inbox",
+   "from": "tickets@orbitrade.in",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "SAL-205 assigned to you",
+   "body": "SAL-205 Refresh distributor onboarding deck has been assigned to you.",
+   "ts": "2026-10-27T09:45:00+05:30",
+   "labels": [
+    "notifications"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old07",
+   "thread_id": "e_old07",
+   "folder": "inbox",
+   "from": "events@aeroexpo.example",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Aero Expo exhibitor passes",
+   "body": "Your three exhibitor passes are attached. Entry from 8:30 am.",
+   "ts": "2026-10-28T16:30:00+05:30",
+   "labels": [
+    "updates"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old08",
+   "thread_id": "e_old08",
+   "folder": "inbox",
+   "from": "samar.ahluwalia@gmail.com",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Mira's school circular",
+   "body": "Forwarding the term calendar. Pickup is 3:30 pm at Gate 2 as usual.",
+   "ts": "2026-10-29T18:10:00+05:30",
+   "labels": [
+    "personal"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old09",
+   "thread_id": "e_old09",
+   "folder": "inbox",
+   "from": "hr@orbitrade.in",
+   "to": [
+    "tanvi.ahluwalia@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Holiday list",
+   "body": "Company holidays for the next quarter attached.",
+   "ts": "2026-10-30T10:00:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old10",
+   "thread_id": "e_old10",
+   "folder": "sent",
+   "from": "tanvi.ahluwalia@orbitrade.in",
+   "to": [
+    "rajiv@orbitrade.in"
+   ],
+   "cc": [],
+   "subject": "Q4 pipeline",
+   "body": "Rajiv, pipeline sheet attached for Monday.",
+   "ts": "2026-10-31T17:25:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": false
+  }
+ ],
+ "docs": [
+  {
+   "id": "doc_pricing_policy",
+   "title": "Pricing and discount policy FY26-27",
+   "owner": "@gauri",
+   "created_at": "2026-10-10T10:00:00+05:30",
+   "updated_at": "2026-10-21T16:20:00+05:30",
+   "kind": "doc",
+   "body": "# Pricing and discount policy\n\nDiscount floor is 3 percent for A-tier accounts, 5 percent for B-tier.\n\nAny exception needs Finance sign-off.",
+   "comments": []
+  },
+  {
+   "id": "doc_playbook",
+   "title": "Distributor onboarding playbook",
+   "owner": "@meher",
+   "created_at": "2026-09-15T10:00:00+05:30",
+   "updated_at": "2026-10-18T11:00:00+05:30",
+   "kind": "doc",
+   "body": "# Distributor onboarding\n\n1. KYC and GST check\n2. Credit limit approval\n3. First order walkthrough\n4. 30-day review call.",
+   "comments": []
+  },
+  {
+   "id": "doc_q3_retro",
+   "title": "Q3 sales retro",
+   "owner": "@rajiv",
+   "created_at": "2026-10-28T10:00:00+05:30",
+   "updated_at": "2026-10-30T10:00:00+05:30",
+   "kind": "doc",
+   "body": "# Q3 retro\n\nWins: Karnal Auto Components repeat orders. Misses: Hindustan Fasteners rebid lost on price.",
+   "comments": []
+  }
+ ],
+ "tasks": [
+  {
+   "key": "SAL-201",
+   "title": "Update Q4 distributor price list",
+   "project": "Sales ops",
+   "status": "in_progress",
+   "assignee": "@meher",
+   "reporter": "@rajiv",
+   "priority": "P2",
+   "due": "2026-11-20",
+   "description": "Reflect rate card v3.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-30T10:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "SAL-202",
+   "title": "CRM cleanup: merge duplicate accounts",
+   "project": "Sales ops",
+   "status": "todo",
+   "assignee": "@zoya",
+   "reporter": "@meher",
+   "priority": "P3",
+   "due": null,
+   "description": "Karnal accounts must stay separate.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-29T10:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "SAL-203",
+   "title": "Aero Expo stall staffing",
+   "project": "Sales ops",
+   "status": "in_progress",
+   "assignee": "@gauri.k",
+   "reporter": "@rajiv",
+   "priority": "P2",
+   "due": "2026-12-05",
+   "description": "Roster for the three days.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "SAL-204",
+   "title": "Shah Industrial visit plan",
+   "project": "Sales ops",
+   "status": "todo",
+   "assignee": "@tanvi",
+   "reporter": "@rajiv",
+   "priority": "P2",
+   "due": "2026-11-25",
+   "description": "Agenda and samples for Ahmedabad.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-30T15:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "SAL-205",
+   "title": "Refresh distributor onboarding deck",
+   "project": "Sales ops",
+   "status": "todo",
+   "assignee": "@tanvi",
+   "reporter": "@meher",
+   "priority": "P3",
+   "due": "2026-12-01",
+   "description": "Use the playbook doc.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-27T09:45:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "SAL-206",
+   "title": "Dispatch SLA report for October",
+   "project": "Sales ops",
+   "status": "done",
+   "assignee": "@farhan",
+   "reporter": "@rajiv",
+   "priority": "P2",
+   "due": null,
+   "description": "Sent to leadership.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-29T17:00:00+05:30",
+   "comments": []
+  }
+ ]
+}

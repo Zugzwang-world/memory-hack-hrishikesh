@@ -1,0 +1,41 @@
+{
+  "persona_id": "probe_p3",
+  "name": "Samira Qureshi",
+  "age": 33,
+  "city": "Hyderabad (lives in Madhapur)",
+  "occupation": "Senior event planner at Gatherly Events, Banjara Hills",
+  "timezone": "Asia/Kolkata",
+  "base_routine": {
+    "weekday": [
+      "07:00 walk around the lake",
+      "10:00 events team sync on Mondays",
+      "15:00 vendor review on Thursdays",
+      "22:30 wind down"
+    ],
+    "weekend": [
+      "Saturdays are usually client events",
+      "Sunday family lunch"
+    ]
+  },
+  "people": {
+    "Adil": "younger brother, turning 27",
+    "Faisal Ahmed": "head of events, her manager (@faisal)",
+    "Lavanya Prasad": "event coordinator (@lavanya)",
+    "Harsha Vardhan": "operations lead (@harsha)",
+    "Imran Sheikh": "caterer at Spice Route Caterers, an outside vendor (@imran)",
+    "Imran Pasha": "AV technician on her own team (@imran.p) - the other Imran",
+    "Zainab Khan": "client for the Khan engagement, email only",
+    "Zainab Ali": "colleague, decor designer (@zainab) - the other Zainab",
+    "Meenakshi Pillai": "client for the Pillai wedding reception"
+  },
+  "style": "Brisk, practical, a little dry; plain English",
+  "dev_note": "Probe pack p3: cancelled plans and abstention traps. Not the hidden persona.",
+  "work": {
+    "company": "Gatherly Events, a mid-size events company in Banjara Hills (~40 people)",
+    "team": "Events team; she is lead planner on weddings and corporate galas",
+    "rituals": [
+      "Mon 10:00 events team sync",
+      "Thu 15:00 vendor review"
+    ]
+  }
+}

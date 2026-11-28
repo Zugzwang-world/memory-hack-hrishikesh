@@ -1,0 +1,1196 @@
+{
+ "persona_id": "probe_p4",
+ "utc_offset": "+05:30",
+ "user": {
+  "id": "p_maya",
+  "name": "Maya Varghese",
+  "slack": "@maya",
+  "email": "maya.varghese@tidewell.in",
+  "title": "Product Manager, Pilot"
+ },
+ "people": [
+  {
+   "id": "p_maya",
+   "name": "Maya Varghese",
+   "slack": "@maya",
+   "email": "maya.varghese@tidewell.in",
+   "title": "Product Manager, Pilot"
+  },
+  {
+   "id": "p_rajan",
+   "name": "Rajan Pothen",
+   "slack": "@rajan",
+   "email": "rajan@tidewell.in",
+   "title": "Head of Product"
+  },
+  {
+   "id": "p_fathima",
+   "name": "Fathima Beegum",
+   "slack": "@fathima",
+   "email": "fathima@tidewell.in",
+   "title": "Engineering Lead"
+  },
+  {
+   "id": "p_fathima_r",
+   "name": "Fathima Rahman",
+   "slack": "@fathima.r",
+   "email": "fathima.rahman@tidewell.in",
+   "title": "Marketing Manager"
+  },
+  {
+   "id": "p_biju",
+   "name": "Biju Mathew",
+   "slack": "@biju",
+   "email": "biju@tidewell.in",
+   "title": "Backend Engineer"
+  },
+  {
+   "id": "p_lekha",
+   "name": "Lekha Sasidharan",
+   "slack": "@lekha",
+   "email": "lekha@tidewell.in",
+   "title": "Product Designer"
+  },
+  {
+   "id": "p_cyriac",
+   "name": "Cyriac Paul",
+   "slack": "@cyriac",
+   "email": "cyriac@tidewell.in",
+   "title": "Clinical Operations Lead"
+  },
+  {
+   "id": "p_neha",
+   "name": "Neha Kamath",
+   "slack": "@neha",
+   "email": "neha@tidewell.in",
+   "title": "QA Engineer"
+  },
+  {
+   "id": "p_sandeep",
+   "name": "Sandeep Warrier",
+   "slack": "@sandeep",
+   "email": "sandeep@tidewell.in",
+   "title": "Data Analyst"
+  },
+  {
+   "id": "p_anil_k",
+   "name": "Anil Kurup",
+   "slack": "@anil.k",
+   "email": "anil.kurup@tidewell.in",
+   "title": "Brand Marketing"
+  },
+  {
+   "id": "p_anil_g",
+   "name": "Anil George",
+   "slack": "@anil",
+   "email": "anil.george@tidewell.in",
+   "title": "Facilities"
+  },
+  {
+   "id": "p_sheba",
+   "name": "Dr. Sheba Alexander",
+   "slack": "",
+   "email": "dr.sheba@alexanderclinic.in",
+   "title": "Clinic partner"
+  },
+  {
+   "id": "p_tomy",
+   "name": "Tomy Varghese",
+   "slack": "",
+   "email": "tomy.varghese@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_meera",
+   "name": "Meera Thomas",
+   "slack": "",
+   "email": "meera.thomas@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_accounts",
+   "name": "Tidewell Accounts",
+   "slack": "",
+   "email": "accounts@tidewell.in",
+   "title": "Finance"
+  }
+ ],
+ "channels": [
+  {
+   "name": "#product-pilot",
+   "topic": "Kochi clinic pilot",
+   "members": [
+    "@biju",
+    "@cyriac",
+    "@fathima",
+    "@lekha",
+    "@maya",
+    "@neha",
+    "@rajan"
+   ]
+  },
+  {
+   "name": "#eng",
+   "topic": "Engineering",
+   "members": [
+    "@biju",
+    "@fathima",
+    "@maya",
+    "@neha",
+    "@rajan",
+    "@sandeep"
+   ]
+  },
+  {
+   "name": "#qa",
+   "topic": "QA and release",
+   "members": [
+    "@biju",
+    "@fathima",
+    "@maya",
+    "@neha"
+   ]
+  },
+  {
+   "name": "#design",
+   "topic": "Design",
+   "members": [
+    "@lekha",
+    "@maya",
+    "@rajan"
+   ]
+  },
+  {
+   "name": "#clinical-ops",
+   "topic": "Clinical operations",
+   "members": [
+    "@cyriac",
+    "@maya",
+    "@rajan"
+   ]
+  },
+  {
+   "name": "#data",
+   "topic": "Data and dashboards",
+   "members": [
+    "@fathima",
+    "@maya",
+    "@sandeep"
+   ]
+  },
+  {
+   "name": "#general",
+   "topic": "Company-wide",
+   "members": [
+    "@anil",
+    "@anil.k",
+    "@biju",
+    "@cyriac",
+    "@fathima",
+    "@fathima.r",
+    "@lekha",
+    "@maya",
+    "@neha",
+    "@rajan",
+    "@sandeep"
+   ]
+  },
+  {
+   "name": "#random",
+   "topic": "Anything goes",
+   "members": [
+    "@anil",
+    "@anil.k",
+    "@biju",
+    "@cyriac",
+    "@fathima",
+    "@fathima.r",
+    "@lekha",
+    "@maya",
+    "@neha",
+    "@rajan",
+    "@sandeep"
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "id": "bl_000",
+   "channel": "#product-pilot",
+   "from": "@rajan",
+   "text": "Kochi clinic pilot kickoff is the week of 2 Nov. Pilot doc is the source of truth.",
+   "ts": "2026-10-26T09:10:00+05:30"
+  },
+  {
+   "id": "bl_001",
+   "channel": "#eng",
+   "from": "@fathima",
+   "text": "Sprint 24 starts Monday. Carry-overs are tagged in the board.",
+   "ts": "2026-10-26T11:30:00+05:30"
+  },
+  {
+   "id": "bl_002",
+   "channel": "#general",
+   "from": "@anil",
+   "text": "Basement lift is under maintenance until Wednesday.",
+   "ts": "2026-10-26T15:45:00+05:30"
+  },
+  {
+   "id": "bl_003",
+   "channel": "#qa",
+   "from": "@neha",
+   "text": "Regression suite is green on Chrome and Firefox. Safari still flaky.",
+   "ts": "2026-10-27T10:05:00+05:30"
+  },
+  {
+   "id": "bl_004",
+   "channel": "#random",
+   "from": "@anil.k",
+   "text": "Anyone for filter coffee at 4?",
+   "ts": "2026-10-27T12:20:00+05:30"
+  },
+  {
+   "id": "bl_005",
+   "channel": "#design",
+   "from": "@lekha",
+   "text": "Intake form v2 mockups are up in Figma, comments welcome.",
+   "ts": "2026-10-27T16:00:00+05:30"
+  },
+  {
+   "id": "bl_006",
+   "channel": "#clinical-ops",
+   "from": "@cyriac",
+   "text": "Pilot protocol draft is in the ethics checklist doc.",
+   "ts": "2026-10-28T09:30:00+05:30"
+  },
+  {
+   "id": "bl_007",
+   "channel": "#data",
+   "from": "@sandeep",
+   "text": "Pilot dashboard tiles: appointments, no-shows, report turnaround.",
+   "ts": "2026-10-28T14:15:00+05:30"
+  },
+  {
+   "id": "bl_008",
+   "channel": "#eng",
+   "from": "@biju",
+   "text": "TID-198: export of 50+ page lab reports takes 40 seconds. Investigating.",
+   "ts": "2026-10-28T17:40:00+05:30"
+  },
+  {
+   "id": "bld_000",
+   "from": "@lekha",
+   "to": "@maya",
+   "text": "Thanks for the pilot brief, super clear.",
+   "ts": "2026-10-28T18:05:00+05:30"
+  },
+  {
+   "id": "bl_009",
+   "channel": "#general",
+   "from": "@fathima.r",
+   "text": "Marketing offsite is on 27 Nov. Dietary forms due Friday.",
+   "ts": "2026-10-29T10:00:00+05:30"
+  },
+  {
+   "id": "bl_010",
+   "channel": "#product-pilot",
+   "from": "@rajan",
+   "text": "CareSync will give us a v3 sandbox this month.",
+   "ts": "2026-10-29T11:50:00+05:30"
+  },
+  {
+   "id": "bl_011",
+   "channel": "#random",
+   "from": "@anil",
+   "text": "Parking B level is closed Thursday for waterproofing.",
+   "ts": "2026-10-29T15:10:00+05:30"
+  },
+  {
+   "id": "bld_001",
+   "from": "@maya",
+   "to": "@biju",
+   "text": "Slack is best for you, right? Quick one tomorrow about exports.",
+   "ts": "2026-10-29T19:20:00+05:30"
+  },
+  {
+   "id": "bld_002",
+   "from": "@biju",
+   "to": "@maya",
+   "text": "Yes, Slack is perfect. Ping any time.",
+   "ts": "2026-10-30T08:40:00+05:30"
+  },
+  {
+   "id": "bl_012",
+   "channel": "#eng",
+   "from": "@fathima",
+   "text": "Staging is frozen 6 to 7 pm on deploy days.",
+   "ts": "2026-10-30T09:45:00+05:30"
+  },
+  {
+   "id": "bl_013",
+   "channel": "#qa",
+   "from": "@neha",
+   "text": "Please attach browser version to every bug.",
+   "ts": "2026-10-30T13:20:00+05:30"
+  },
+  {
+   "id": "bl_014",
+   "channel": "#design",
+   "from": "@lekha",
+   "text": "Consent flow copy needs a clinical read. Cyriac, can you look?",
+   "ts": "2026-10-30T16:30:00+05:30"
+  },
+  {
+   "id": "bld_003",
+   "from": "@rajan",
+   "to": "@maya",
+   "text": "Can you own the CareSync relationship for the pilot?",
+   "ts": "2026-10-31T09:05:00+05:30"
+  },
+  {
+   "id": "bld_004",
+   "from": "@maya",
+   "to": "@rajan",
+   "text": "Yes, I will.",
+   "ts": "2026-10-31T09:20:00+05:30"
+  },
+  {
+   "id": "bl_015",
+   "channel": "#general",
+   "from": "@fathima.r",
+   "text": "Offsite cab pooling sheet is open.",
+   "ts": "2026-10-31T10:15:00+05:30"
+  },
+  {
+   "id": "bl_016",
+   "channel": "#clinical-ops",
+   "from": "@cyriac",
+   "text": "Alexander Family Clinic is our first pilot site.",
+   "ts": "2026-10-31T12:40:00+05:30"
+  },
+  {
+   "id": "bl_017",
+   "channel": "#random",
+   "from": "@anil.k",
+   "text": "Onam-style lunch next week? Vote in thread.",
+   "ts": "2026-10-31T17:05:00+05:30"
+  },
+  {
+   "id": "bl_018",
+   "channel": "#eng",
+   "from": "@biju",
+   "text": "Weekend deploy is off the table, see you Monday.",
+   "ts": "2026-11-01T09:00:00+05:30"
+  },
+  {
+   "id": "bld_005",
+   "from": "@cyriac",
+   "to": "@maya",
+   "text": "Sunday ping, sorry. Protocol review can wait until next week.",
+   "ts": "2026-11-01T10:10:00+05:30"
+  },
+  {
+   "id": "bl_019",
+   "channel": "#data",
+   "from": "@sandeep",
+   "text": "Refresh jobs moved to noon from now on.",
+   "ts": "2026-11-01T11:30:00+05:30"
+  }
+ ],
+ "events": [
+  {
+   "id": "evt_standup_02",
+   "title": "Product standup",
+   "start": "2026-11-02T10:30:00+05:30",
+   "end": "2026-11-02T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_pilotsync_02",
+   "title": "Pilot sync",
+   "start": "2026-11-02T11:30:00+05:30",
+   "end": "2026-11-02T12:00:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_cyriac",
+    "p_fathima",
+    "p_lekha"
+   ],
+   "location": "Room Backwater",
+   "status": "confirmed",
+   "organizer": "p_maya",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_03",
+   "title": "Product standup",
+   "start": "2026-11-03T10:30:00+05:30",
+   "end": "2026-11-03T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_roadmap_03",
+   "title": "Roadmap sync with Rajan",
+   "start": "2026-11-03T14:00:00+05:30",
+   "end": "2026-11-03T14:30:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan"
+   ],
+   "location": "Rajan's cabin",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_04",
+   "title": "Product standup",
+   "start": "2026-11-04T10:30:00+05:30",
+   "end": "2026-11-04T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_05",
+   "title": "Product standup",
+   "start": "2026-11-05T10:30:00+05:30",
+   "end": "2026-11-05T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_06",
+   "title": "Product standup",
+   "start": "2026-11-06T10:30:00+05:30",
+   "end": "2026-11-06T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_09",
+   "title": "Product standup",
+   "start": "2026-11-09T10:30:00+05:30",
+   "end": "2026-11-09T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_pilotsync_09",
+   "title": "Pilot sync",
+   "start": "2026-11-09T11:30:00+05:30",
+   "end": "2026-11-09T12:00:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_cyriac",
+    "p_fathima",
+    "p_lekha"
+   ],
+   "location": "Room Backwater",
+   "status": "confirmed",
+   "organizer": "p_maya",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_10",
+   "title": "Product standup",
+   "start": "2026-11-10T10:30:00+05:30",
+   "end": "2026-11-10T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_roadmap_10",
+   "title": "Roadmap sync with Rajan",
+   "start": "2026-11-10T14:00:00+05:30",
+   "end": "2026-11-10T14:30:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan"
+   ],
+   "location": "Rajan's cabin",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_11",
+   "title": "Product standup",
+   "start": "2026-11-11T10:30:00+05:30",
+   "end": "2026-11-11T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_lunchlearn_11",
+   "title": "Lunch and learn: FHIR basics",
+   "start": "2026-11-11T12:30:00+05:30",
+   "end": "2026-11-11T13:15:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_fathima",
+    "p_biju",
+    "p_neha"
+   ],
+   "location": "Cafeteria",
+   "status": "confirmed",
+   "organizer": "p_fathima",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_12",
+   "title": "Product standup",
+   "start": "2026-11-12T10:30:00+05:30",
+   "end": "2026-11-12T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_13",
+   "title": "Product standup",
+   "start": "2026-11-13T10:30:00+05:30",
+   "end": "2026-11-13T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_16",
+   "title": "Product standup",
+   "start": "2026-11-16T10:30:00+05:30",
+   "end": "2026-11-16T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_pilotsync_16",
+   "title": "Pilot sync",
+   "start": "2026-11-16T11:30:00+05:30",
+   "end": "2026-11-16T12:00:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_cyriac",
+    "p_fathima",
+    "p_lekha"
+   ],
+   "location": "Room Backwater",
+   "status": "confirmed",
+   "organizer": "p_maya",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_17",
+   "title": "Product standup",
+   "start": "2026-11-17T10:30:00+05:30",
+   "end": "2026-11-17T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_roadmap_17",
+   "title": "Roadmap sync with Rajan",
+   "start": "2026-11-17T14:00:00+05:30",
+   "end": "2026-11-17T14:30:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan"
+   ],
+   "location": "Rajan's cabin",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_18",
+   "title": "Product standup",
+   "start": "2026-11-18T10:30:00+05:30",
+   "end": "2026-11-18T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_19",
+   "title": "Product standup",
+   "start": "2026-11-19T10:30:00+05:30",
+   "end": "2026-11-19T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_20",
+   "title": "Product standup",
+   "start": "2026-11-20T10:30:00+05:30",
+   "end": "2026-11-20T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_23",
+   "title": "Product standup",
+   "start": "2026-11-23T10:30:00+05:30",
+   "end": "2026-11-23T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_pilotsync_23",
+   "title": "Pilot sync",
+   "start": "2026-11-23T11:30:00+05:30",
+   "end": "2026-11-23T12:00:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_cyriac",
+    "p_fathima",
+    "p_lekha"
+   ],
+   "location": "Room Backwater",
+   "status": "confirmed",
+   "organizer": "p_maya",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_24",
+   "title": "Product standup",
+   "start": "2026-11-24T10:30:00+05:30",
+   "end": "2026-11-24T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_roadmap_24",
+   "title": "Roadmap sync with Rajan",
+   "start": "2026-11-24T14:00:00+05:30",
+   "end": "2026-11-24T14:30:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan"
+   ],
+   "location": "Rajan's cabin",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_25",
+   "title": "Product standup",
+   "start": "2026-11-25T10:30:00+05:30",
+   "end": "2026-11-25T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_standup_26",
+   "title": "Product standup",
+   "start": "2026-11-26T10:30:00+05:30",
+   "end": "2026-11-26T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  },
+  {
+   "id": "evt_offsite_27",
+   "title": "Marketing offsite (optional)",
+   "start": "2026-11-27T09:00:00+05:30",
+   "end": "2026-11-27T17:00:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_fathima_r",
+    "p_anil_k"
+   ],
+   "location": "Munnar",
+   "status": "confirmed",
+   "organizer": "p_fathima_r",
+   "my_response": "tentative"
+  },
+  {
+   "id": "evt_standup_27",
+   "title": "Product standup",
+   "start": "2026-11-27T10:30:00+05:30",
+   "end": "2026-11-27T10:45:00+05:30",
+   "attendees": [
+    "p_maya",
+    "p_rajan",
+    "p_fathima",
+    "p_biju"
+   ],
+   "location": "Meet",
+   "status": "confirmed",
+   "organizer": "p_rajan",
+   "my_response": "accepted"
+  }
+ ],
+ "reminders": [],
+ "scheduled": [],
+ "emails": [
+  {
+   "id": "eb_000",
+   "thread_id": "eb_000",
+   "folder": "inbox",
+   "from": "letters@healthtechweekly.example",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "HealthTech Weekly: telehealth after the pilot hype",
+   "body": "Five lessons from clinics that kept telehealth after the pandemic.",
+   "ts": "2026-10-26T08:30:00+05:30",
+   "labels": [
+    "updates"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_001",
+   "thread_id": "eb_001",
+   "folder": "inbox",
+   "from": "rajan@tidewell.in",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Pilot kickoff agenda",
+   "body": "Agenda: scope, sites, owners, risks. Pilot doc linked.",
+   "ts": "2026-10-27T09:15:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_002",
+   "thread_id": "eb_002",
+   "folder": "inbox",
+   "from": "hr@tidewell.in",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Reminder: update your emergency contact",
+   "body": "Please confirm your emergency contact in the HR portal.",
+   "ts": "2026-10-27T13:00:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_003",
+   "thread_id": "eb_003",
+   "folder": "inbox",
+   "from": "no-reply@keralatransport.example",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Water Metro pass renewal",
+   "body": "Your monthly pass expires on 30 November.",
+   "ts": "2026-10-28T10:30:00+05:30",
+   "labels": [
+    "receipts"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_004",
+   "thread_id": "eb_004",
+   "folder": "inbox",
+   "from": "support@caresync-health.in",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Welcome to CareSync",
+   "body": "Your sandbox credentials are on the way. Docs at the developer portal.",
+   "ts": "2026-10-28T16:00:00+05:30",
+   "labels": [
+    "vendor"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_005",
+   "thread_id": "eb_005",
+   "folder": "inbox",
+   "from": "cyriac@tidewell.in",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Ethics board: documents needed",
+   "body": "Consent forms, protocol summary and site letter are required by the board.",
+   "ts": "2026-10-29T11:10:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_006",
+   "thread_id": "eb_006",
+   "folder": "inbox",
+   "from": "facilities@tidewell.in",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Infopark parking renewal",
+   "body": "Renew your parking sticker before 15 November.",
+   "ts": "2026-10-30T09:00:00+05:30",
+   "labels": [
+    "notifications"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_007",
+   "thread_id": "eb_007",
+   "folder": "inbox",
+   "from": "lekha@tidewell.in",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Intake form v2 mockups",
+   "body": "Link to Figma. Looking for feedback on the consent step.",
+   "ts": "2026-10-30T17:20:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_008",
+   "thread_id": "eb_008",
+   "folder": "inbox",
+   "from": "dr.sheba@alexanderclinic.in",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Pilot site visit",
+   "body": "Happy to host the demo any weekday afternoon except Tuesdays.",
+   "ts": "2026-10-31T10:45:00+05:30",
+   "labels": [
+    "partners"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_009",
+   "thread_id": "eb_009",
+   "folder": "inbox",
+   "from": "tomy.varghese@gmail.com",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Aarav's school form",
+   "body": "Please sign the permission slip for the field trip.",
+   "ts": "2026-11-01T08:20:00+05:30",
+   "labels": [
+    "personal"
+   ],
+   "unread": false
+  },
+  {
+   "id": "eb_010",
+   "thread_id": "eb_010",
+   "folder": "inbox",
+   "from": "billing@kochifibre.example",
+   "to": [
+    "maya.varghese@tidewell.in"
+   ],
+   "cc": [],
+   "subject": "Your invoice is ready",
+   "body": "Invoice for October is attached.",
+   "ts": "2026-11-01T12:00:00+05:30",
+   "labels": [
+    "receipts"
+   ],
+   "unread": false
+  }
+ ],
+ "docs": [
+  {
+   "id": "doc_pilot_plan",
+   "title": "Kochi clinic pilot plan",
+   "owner": "@rajan",
+   "created_at": "2026-10-24T10:00:00+05:30",
+   "updated_at": "2026-11-01T16:00:00+05:30",
+   "kind": "doc",
+   "comments": [],
+   "body": "# Kochi clinic pilot plan\n\n## Scope\n- First site: Alexander Family Clinic, Marine Drive.\n- Lab report sharing and online intake.\n\n## Budget\nTo be confirmed with finance.\n\n## Milestones\n- Consent forms to the ethics board (window 16 to 20 Nov).\n- Go-live review in December.\n"
+  },
+  {
+   "id": "doc_api_contract",
+   "title": "CareSync API contract (draft)",
+   "owner": "@fathima",
+   "created_at": "2026-10-27T14:00:00+05:30",
+   "updated_at": "2026-10-31T12:00:00+05:30",
+   "kind": "doc",
+   "comments": [],
+   "body": "# CareSync API contract (draft)\n\n- v2 report endpoint is used today.\n- v3 report endpoint with new headers expected in November.\n- Open: auth scopes for lab reports.\n"
+  },
+  {
+   "id": "doc_ethics_checklist",
+   "title": "Ethics board checklist",
+   "owner": "@cyriac",
+   "created_at": "2026-10-25T09:00:00+05:30",
+   "updated_at": "2026-10-30T18:00:00+05:30",
+   "kind": "doc",
+   "comments": [],
+   "body": "# Ethics board checklist\n\n1. Protocol summary\n2. Consent forms (English and Malayalam)\n3. Site letter from the clinic\n4. Data handling note\n"
+  }
+ ],
+ "tasks": [
+  {
+   "key": "TID-188",
+   "title": "Consent flow copy in Malayalam",
+   "project": "Tidewell Core",
+   "status": "in_progress",
+   "assignee": "@lekha",
+   "reporter": "@maya",
+   "priority": "P2",
+   "due": "2026-11-16",
+   "description": "Translate and review the consent flow strings.",
+   "created_at": "2026-10-22T11:00:00+05:30",
+   "updated_at": "2026-10-31T12:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "TID-191",
+   "title": "Pilot dashboard tiles",
+   "project": "Tidewell Core",
+   "status": "in_progress",
+   "assignee": "@sandeep",
+   "reporter": "@maya",
+   "priority": "P2",
+   "due": "2026-11-20",
+   "description": "Appointments, no-shows and report turnaround tiles.",
+   "created_at": "2026-10-23T11:00:00+05:30",
+   "updated_at": "2026-10-30T15:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "TID-194",
+   "title": "Intake form validation",
+   "project": "Tidewell Core",
+   "status": "in_review",
+   "assignee": "@biju",
+   "reporter": "@neha",
+   "priority": "P2",
+   "due": null,
+   "description": "Validate phone and date of birth on the intake form.",
+   "created_at": "2026-10-24T10:00:00+05:30",
+   "updated_at": "2026-10-31T13:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "TID-198",
+   "title": "Lab report PDF export is slow for 50+ page reports",
+   "project": "Tidewell Core",
+   "status": "in_progress",
+   "assignee": "@biju",
+   "reporter": "@neha",
+   "priority": "P3",
+   "due": null,
+   "description": "Export of long reports takes about 40 seconds. Profile and fix.",
+   "created_at": "2026-10-28T17:30:00+05:30",
+   "updated_at": "2026-10-31T11:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "TID-201",
+   "title": "Ethics board checklist items",
+   "project": "Tidewell Core",
+   "status": "in_progress",
+   "assignee": "@cyriac",
+   "reporter": "@maya",
+   "priority": "P1",
+   "due": "2026-11-20",
+   "description": "Collect all documents for the ethics board.",
+   "created_at": "2026-10-25T09:30:00+05:30",
+   "updated_at": "2026-10-30T18:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "TID-205",
+   "title": "Clinic onboarding deck",
+   "project": "Tidewell Core",
+   "status": "todo",
+   "assignee": "@maya",
+   "reporter": "@rajan",
+   "priority": "P3",
+   "due": "2026-11-27",
+   "description": "Slides for onboarding the first pilot clinic.",
+   "created_at": "2026-10-29T10:00:00+05:30",
+   "updated_at": "2026-10-29T10:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "TID-207",
+   "title": "CareSync v3 sandbox access",
+   "project": "Tidewell Core",
+   "status": "blocked",
+   "assignee": "@fathima",
+   "reporter": "@maya",
+   "priority": "P2",
+   "due": null,
+   "description": "Waiting on CareSync to enable the v3 sandbox.",
+   "created_at": "2026-10-29T12:00:00+05:30",
+   "updated_at": "2026-10-31T09:00:00+05:30",
+   "comments": []
+  }
+ ]
+}

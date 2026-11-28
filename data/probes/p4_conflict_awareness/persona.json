@@ -1,0 +1,43 @@
+{
+  "persona_id": "probe_p4",
+  "name": "Maya Varghese",
+  "age": 33,
+  "city": "Kochi (lives in Kakkanad)",
+  "occupation": "Product manager at Tidewell Health, a health-tech company at Infopark",
+  "timezone": "Asia/Kolkata",
+  "base_routine": {
+    "weekday": [
+      "08:30 school run for her son Aarav",
+      "10:30 product standup",
+      "13:00 lunch",
+      "18:30 home",
+      "Friday evening: church choir practice"
+    ],
+    "weekend": [
+      "Saturday: groceries and lunch with friends",
+      "Sunday: church, family lunch"
+    ]
+  },
+  "people": {
+    "Tomy": "husband",
+    "Aarav": "son, 7",
+    "Meera": "close friend, lunches in Fort Kochi",
+    "Rajan Pothen": "Head of Product, her manager (@rajan)",
+    "Fathima Beegum": "engineering lead (@fathima); the other Fathima is Fathima Rahman in marketing (@fathima.r)",
+    "Biju Mathew": "backend engineer (@biju)",
+    "Lekha Sasidharan": "product designer (@lekha)",
+    "Cyriac Paul": "clinical operations lead (@cyriac)",
+    "Dr. Sheba Alexander": "clinic partner, Alexander Family Clinic, Marine Drive"
+  },
+  "style": "Warm, brisk, a little formal; Kerala English",
+  "dev_note": "Probe pack p4: conflict_awareness, preference_action, no_duplicates. Synthetic; no real people.",
+  "work": {
+    "company": "Tidewell Health, a health-tech company (~90 people) at Infopark, Kochi",
+    "team": "Product; running the Kochi clinic pilot with CareSync as the data vendor",
+    "rituals": [
+      "10:30 product standup",
+      "Mon 11:30 pilot sync",
+      "Tue 14:00 roadmap sync with Rajan"
+    ]
+  }
+}
