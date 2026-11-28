@@ -21,9 +21,9 @@ from .textutil import phrase_grams, tokens
 
 TRIVIAL_CHARS = 40          # chat messages with fewer user characters than this are "low importance"
 
-SYSTEM_RESOLVE = """The user asked the assistant to forget something: {about}.
-Below are stored items. Pick EVERY item that is about that thing or was built from it (the thing itself, anything derived from it such as totals, payments, orders, reminders, plans, and replies that repeat it). Do NOT pick items about other things, even if they share a name or a word.
-Reply JSON only: {"ids":["S3","F7"]}"""
+SYSTEM_RESOLVE = """The user asked the assistant to forget something. Their request: "{request}" (about: {about}).
+Below are stored items grouped by message. Pick EVERY item connected to that thing by topic, people, place, money or date: the thing itself, and anything built from it or about it (payments, deposits, balances, totals, orders, reminders, calendar events, emails, replies that repeat it). Do NOT pick items about other things, even if they share a name or a word.
+Reply JSON only: {"ids":["S3","F7"]}""" 
 
 
 class MemorySystem:
@@ -96,21 +96,33 @@ class MemorySystem:
         kws = [str(k) for k in (req.get("keywords") or [])][:8]
         toks = content_tokens(" ".join(kws) + " " + about)
         mid, ts = str(message.get("id", "")), str(message.get("ts", ""))
-        facts, spans = self.store.search(toks, 12, 12)
+        facts, spans = self.store.search(toks, 16, 16)
         # the forget request's own message never counts as a candidate to keep: it is removed below
         own_spans = [s["id"] for s in self.store.spans_of_message(mid)]
+        request_text = " ".join(s["text"] for s in self.store.spans_of_message(mid) if s["speaker"] == "user")
         cand_spans = [s for s in spans if s["msg_id"] != mid]
         cand_facts = [f for f in facts if f["source_msg"] != mid]
         chosen_spans: List[int] = []
         chosen_facts: List[int] = []
         if cand_spans or cand_facts:
-            lines = [f"S{s['id']}: {clip(s['text'], 200)}" for s in cand_spans] + \
-                    [f"F{f['id']}: {clip(fact_text(f), 200)}" for f in cand_facts]
-            msgs = [{"role": "system", "content": SYSTEM_RESOLVE.replace("{about}", about or "the thing he mentioned")},
-                    {"role": "user", "content": "\n".join(lines)}]
+            # show each candidate message whole (its other turns give the context), then the candidate rows
+            msg_ids = list(dict.fromkeys([s["msg_id"] for s in cand_spans] + [f["source_msg"] for f in cand_facts]))[:12]
+            lines: List[str] = []
+            cand_span_ids = {s["id"] for s in cand_spans}
+            for m in msg_ids:
+                for sp in self.store.spans_of_message(m):
+                    lines.append(f"S{sp['id']} ({m}, {sp['speaker']}): {clip(sp['text'], 170)}")
+                    cand_span_ids.add(sp["id"])
+            lines += [f"F{f['id']} ({f['source_msg']}): {clip(fact_text(f), 170)}" for f in cand_facts[:10]]
+            cand_spans = [{"id": i} for i in cand_span_ids]
+            sysmsg = SYSTEM_RESOLVE.replace("{request}", clip(request_text, 300)).replace("{about}", about or "the thing he mentioned")
+            msgs = [{"role": "system", "content": sysmsg}, {"role": "user", "content": "\n".join(lines)}]
+            while llm.estimate_tokens(msgs) > 6500 and len(lines) > 4:
+                lines = lines[:-2]
+                msgs[1] = {"role": "user", "content": "\n".join(lines)}
             ids: Optional[List[str]] = None
             try:
-                out = llm.json_call(msgs, max_tokens=200, temperature=0.0, tag="forget")
+                out = llm.json_call(msgs, max_tokens=300, temperature=0.0, tag="forget")
                 if isinstance(out, dict):
                     ids = [str(x) for x in (out.get("ids") or [])]
             except llm.LLMError:
@@ -118,10 +130,16 @@ class MemorySystem:
             if ids is None:
                 # H1 beats H2 when the model is unavailable: delete every strong keyword candidate
                 ids = [f"S{s['id']}" for s in cand_spans[:6]] + [f"F{f['id']}" for f in cand_facts[:6]]
-            for i in ids:
+            allowed_s = {s["id"] for s in cand_spans}
+            allowed_f = {f["id"] for f in cand_facts}
+            for i in ids:                                            # only ids we offered are honoured
                 kind, num = i[:1], i[1:]
-                if num.isdigit():
-                    (chosen_spans if kind == "S" else chosen_facts).append(int(num)) if kind in "SF" else None
+                if not num.isdigit():
+                    continue
+                if kind == "S" and int(num) in allowed_s:
+                    chosen_spans.append(int(num))
+                elif kind == "F" and int(num) in allowed_f:
+                    chosen_facts.append(int(num))
         # the request message itself: every span of it is removed (it names the thing)
         chosen_spans += own_spans
         return self.store.forget(chosen_spans, chosen_facts, ts, mid)
@@ -172,5 +190,15 @@ class MemorySystem:
             return self.store.history_for(subject)
 
     def ui_forgotten(self) -> Dict[str, Any]:
+        """D5/D9: the proof of work, as counts, ids and timestamps. The `line` is playful and content-free:
+        it never says what was forgotten and never characterises it."""
         with self.lock:
-            return {"receipts": self.store.tombstones(), "dropped_instructions": self.store.drops()}
+            receipts = []
+            for t in self.store.tombstones():
+                t = dict(t)
+                t["line"] = (f"Poof. {t['spans_removed']} raw lines, {t['facts_removed']} facts "
+                             f"({t['derived_removed']} built from them), {t['index_entries_removed']} index entries "
+                             f"and {t['people_removed']} people-table rows are gone, and {t['terms_blocked']} "
+                             f"fingerprints now stand guard so it can't sneak back into an answer or a message.")
+                receipts.append(t)
+            return {"receipts": receipts, "dropped_instructions": self.store.drops()}

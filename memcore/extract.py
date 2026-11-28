@@ -90,8 +90,17 @@ def _ensure_sender(store: Store, handle: str, mid: str, ts: str) -> None:
         store.add_person(_handle_name(handle), handle=handle, source_msg=mid, ts=ts)
 
 
+def friendly_dt(iso: Any) -> str:
+    """"Tuesday 12 January 2027, 4:00 pm" from an ISO timestamp, so rows and answers read like people talk."""
+    d = parse_ts(str(iso or ""))
+    if not d:
+        return str(iso or "?")
+    hour = d.hour % 12 or 12
+    return f"{d.strftime('%A')} {d.day} {d.strftime('%B %Y')}, {hour}:{d.minute:02d} {'am' if d.hour < 12 else 'pm'}"
+
+
 def _event_value(d: Dict[str, Any], status: str) -> str:
-    bits = [f"{d.get('start', '?')} to {d.get('end', '?')}"]
+    bits = [f"{friendly_dt(d.get('start'))} to {friendly_dt(d.get('end')).split(', ')[-1]}"]
     if d.get("location"):
         bits.append(f"at {d['location']}")
     if d.get("attendees"):
@@ -215,17 +224,29 @@ Reply: {"facts":[],"people":[],"said":[{"who","text"}],"forget":[]}"""
 
 
 def build_extract_messages(store: Store, msg: Dict[str, Any], spans: List[Dict[str, Any]]) -> List[Dict[str, str]]:
+    """The extraction prompt, shrunk until its estimated size fits well under the 8,000-token cap (H9).
+    Non-ASCII text counts one token per character, so a long Hindi/Kannada paste shrinks the most."""
+    from engine import llm
+    limit = MAX_TO_MODEL
+    msgs = _build_extract(store, msg, spans, limit)
+    while llm.estimate_tokens(msgs) > 6500 and limit > 300:
+        limit //= 2
+        msgs = _build_extract(store, msg, spans, limit)
+    return msgs
+
+
+def _build_extract(store: Store, msg: Dict[str, Any], spans: List[Dict[str, Any]], limit: int) -> List[Dict[str, str]]:
     ts = str(msg.get("ts", ""))
     when = parse_ts(ts)
     weekday = when.strftime("%A") if when else ""
     keys = store.open_keys(25)
     key_lines = "\n".join(f"- {s} / {l}" for s, l in keys) or "(none yet)"
     parts: List[str] = []
-    budget = MAX_TO_MODEL
+    budget = limit
     for s in spans:
         text = s["text"]
         if s["role"] == "assistant":
-            parts.append("ASSISTANT: " + clip(text, 300))
+            parts.append("ASSISTANT: " + clip(text, min(300, max(60, limit // 8))))
             continue
         take = clip(text, max(200, budget))
         budget -= len(take)

@@ -15,6 +15,7 @@ import json
 import os
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
 
 # Local convenience: read KEY=VALUE lines from .env (never overrides variables already set,
 # so the evaluation's OPENAI_BASE_URL always wins). .env is git-ignored - never commit it.
@@ -44,7 +45,29 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             return self._send(200, {"ok": True})
+        if self.path.startswith("/ui/"):
+            return self._ui_get()
         self._send(404, {"error": "not found"})
+
+    def _ui_get(self):
+        """D9: additive, read-only views for the interface. They never change any endpoint above and
+        never return forgotten text (forgotten rows are deleted; receipts hold counts and ids only)."""
+        try:
+            parsed = urlparse(self.path)
+            q = parse_qs(parsed.query)
+            if parsed.path == "/ui/state" and hasattr(SYSTEM, "ui_state"):
+                return self._send(200, SYSTEM.ui_state())
+            if parsed.path == "/ui/items" and hasattr(SYSTEM, "ui_items"):
+                return self._send(200, {"items": SYSTEM.ui_items()})
+            if parsed.path == "/ui/history" and hasattr(SYSTEM, "ui_history"):
+                return self._send(200, {"subject": (q.get("subject") or [""])[0],
+                                        "history": SYSTEM.ui_history((q.get("subject") or [""])[0])})
+            if parsed.path == "/ui/forgotten" and hasattr(SYSTEM, "ui_forgotten"):
+                return self._send(200, SYSTEM.ui_forgotten())
+            self._send(404, {"error": "not found"})
+        except Exception as e:
+            traceback.print_exc()
+            self._send(500, {"error": f"{type(e).__name__}"})
 
     def do_POST(self):
         try:

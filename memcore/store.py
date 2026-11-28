@@ -26,7 +26,7 @@ import tempfile
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from .textutil import (clip, content_tokens, fts_query, hash_term, is_distinctive_word, norm_key,
-                       norm_text, phrase_grams, term_set, tokens)
+                       norm_text, phrase_grams, proper_phrases, term_set, tokens)
 
 SCHEMA = """
 CREATE TABLE spans(
@@ -193,11 +193,45 @@ class Store:
             "ORDER BY importance DESC, id DESC LIMIT ?", (limit,))
         return [(r["subject"], r["slot"]) for r in rows]
 
-    def pending_rows(self, limit: int = 8) -> List[Dict[str, Any]]:
-        """What's pending (D1): planned/open items, most important first, then soonest date."""
+    def pending_rows(self, limit: int = 8, today: Optional[str] = None) -> List[Dict[str, Any]]:
+        """What's pending (D1): planned items, open todos and important dated items, most important first,
+        then soonest date. A planned item stays here until he says otherwise (N2); dates in the past sort last
+        but are not dropped."""
+        today = today or "0000-00-00"
         rows = self.conn.execute(
-            "SELECT * FROM facts WHERE status='planned' OR (status='current' AND kind='todo') "
-            "ORDER BY importance DESC, IFNULL(event_date,'9999') ASC, id DESC LIMIT ?", (limit,))
+            "SELECT * FROM facts WHERE status IN ('planned','current') AND kind NOT IN ('said','event','task') "
+            "AND (status='planned' OR kind='todo' OR (event_date IS NOT NULL AND event_date>=?)) "
+            "ORDER BY (CASE WHEN event_date IS NOT NULL AND event_date<? THEN 1 ELSE 0 END), importance DESC, "
+            "IFNULL(event_date,'9999') ASC, id DESC LIMIT ?", (today, today, limit))
+        return [dict(r) for r in rows]
+
+    def preference_rows(self, limit: int = 10) -> List[Dict[str, Any]]:
+        """His open preferences, routines and rules, newest first (for "should I ..." questions)."""
+        rows = self.conn.execute(
+            "SELECT * FROM facts WHERE kind IN ('pref','rule','routine') AND status IN ('current','planned') "
+            "AND origin IN ('user_typed','user_action') ORDER BY id DESC LIMIT ?", (limit,))
+        return [dict(r) for r in rows]
+
+    def rows_on_dates(self, dates: Sequence[str], limit: int = 10) -> List[Dict[str, Any]]:
+        """Facts and calendar rows that fall on any of these ISO dates (a lookup by date, not by word)."""
+        if not dates:
+            return []
+        q = ",".join("?" for _ in dates)
+        rows = self.conn.execute(
+            f"SELECT * FROM facts WHERE event_date IN ({q}) AND status IN ('current','planned','cancelled') "
+            "ORDER BY importance DESC, id DESC LIMIT ?", (*dates, limit))
+        return [dict(r) for r in rows]
+
+    def recent_said(self, n: int = 8) -> List[Dict[str, Any]]:
+        """The latest "X said ..." rows (D6), for questions like "did anyone ask me for something?"."""
+        rows = self.conn.execute("SELECT * FROM facts WHERE kind='said' AND origin IN ('inbound','pasted') "
+                                 "ORDER BY id DESC LIMIT ?", (n,))
+        return [dict(r) for r in rows]
+
+    def recent_user_facts(self, n: int = 8) -> List[Dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM facts WHERE kind IN ('fact','plan','todo','routine','pref') AND origin IN "
+            "('user_typed','user_action') AND status IN ('current','planned') ORDER BY id DESC LIMIT ?", (n,))
         return [dict(r) for r in rows]
 
     def rules(self) -> List[Dict[str, Any]]:
@@ -292,14 +326,15 @@ class Store:
         self.conn.execute("INSERT INTO drops(ts, msg_id, reason, n) VALUES(?,?,?,?)", (ts, msg_id, reason, n))
 
     # -------------------------------------------------------------------- forget
-    def _survivor_corpus(self) -> Tuple[Set[str], str]:
+    def _survivor_corpus(self, include_people: bool = True) -> Tuple[Set[str], str]:
         parts: List[str] = []
         for r in self.conn.execute("SELECT text FROM spans"):
             parts.append(r["text"] or "")
         for r in self.conn.execute("SELECT subject, slot, value, quote FROM facts"):
             parts.append(fact_text(dict(r)))
-        for r in self.conn.execute("SELECT name, handle, email FROM people"):
-            parts.append(f"{r['name']} {r['handle']} {r['email']}")
+        if include_people:
+            for r in self.conn.execute("SELECT name, handle, email FROM people"):
+                parts.append(f"{r['name']} {r['handle']} {r['email']}")
         toks = tokens(" ".join(parts))
         return set(toks), " " + " ".join(toks) + " "
 
@@ -331,24 +366,62 @@ class Store:
                     if r["speaker"] == "user":
                         break
                     span_set.add(int(r["id"]))
-            # 1b. fixpoint over facts: from spans, from parents
+            # 1b. fixpoint over facts: from spans, from parents, from the same external object (a calendar event,
+            #     reminder or ticket: its later cancel/update rows go with it, and so does the span that carried it)
+            people_words = {w for p in self.people() for w in tokens(p["name"])}
+            rounds = 0
             changed = True
-            while changed:
+            while changed and rounds < 4:
                 changed = False
-                for r in c.execute("SELECT id, span_id, parent_id FROM facts"):
+                rounds += 1
+                ext_ids = {r["ext_id"] for r in c.execute("SELECT ext_id FROM facts WHERE id IN (%s)" % (",".join(str(i) for i in fact_set) or "0")) if r["ext_id"]}
+                for r in c.execute("SELECT id, span_id, parent_id, ext_id, kind FROM facts"):
                     fid = int(r["id"])
                     if fid in fact_set:
                         continue
                     if (r["span_id"] is not None and int(r["span_id"]) in span_set) or \
-                       (r["parent_id"] is not None and int(r["parent_id"]) in fact_set):
+                       (r["parent_id"] is not None and int(r["parent_id"]) in fact_set) or \
+                       (r["ext_id"] and r["ext_id"] in ext_ids):
                         fact_set.add(fid)
                         changed = True
+                for r in c.execute("SELECT span_id FROM facts WHERE ext_id IS NOT NULL AND id IN (%s)" % (",".join(str(i) for i in fact_set) or "0")):
+                    if r["span_id"] is not None and int(r["span_id"]) not in span_set:
+                        span_set.add(int(r["span_id"]))
+                        changed = True
+                # a vendor/e-mail sender whose row is going away: its other mails are about the same thing
+                senders = {r["subject"] for r in c.execute(
+                    "SELECT subject FROM facts WHERE kind='said' AND origin='inbound' AND id IN (%s)" % (",".join(str(i) for i in fact_set) or "0"))
+                    if "@" in (r["subject"] or "") and not (r["subject"] or "").startswith("@")}
+                for sd in senders:
+                    for r in c.execute("SELECT id, span_id FROM facts WHERE kind='said' AND origin='inbound' AND subject=?", (sd,)):
+                        if int(r["id"]) not in fact_set:
+                            fact_set.add(int(r["id"]))
+                            changed = True
+                        if r["span_id"] is not None and int(r["span_id"]) not in span_set:
+                            span_set.add(int(r["span_id"]))
+                            changed = True
+                # named places and things ("Marina Terrace"): rows that repeat a capitalised multi-word name from
+                # what is going away go too, unless the name is a person's (two Anitas stay apart, H2)
+                gone_text = " ".join((self.get_span(i) or {}).get("text", "") for i in span_set if (self.get_span(i) or {}).get("msg_id") != request_msg) + " " + \
+                            " ".join(fact_text(self.get_fact(i) or {}) for i in fact_set)
+                for ph in proper_phrases(gone_text, people_words):
+                    like = "%" + ph.replace("%", "").replace("_", "") + "%"
+                    for r in c.execute("SELECT id FROM spans WHERE text LIKE ?", (like,)):
+                        if int(r["id"]) not in span_set:
+                            span_set.add(int(r["id"]))
+                            changed = True
+                    for r in c.execute("SELECT id FROM facts WHERE (IFNULL(subject,'')||' '||IFNULL(value,'')||' '||IFNULL(quote,'')) LIKE ?", (like,)):
+                        if int(r["id"]) not in fact_set:
+                            fact_set.add(int(r["id"]))
+                            changed = True
             # collect text of what is going away, for the term hashes
             facts_rows = [self.get_fact(f) for f in fact_set]
             facts_rows = [f for f in facts_rows if f]
             span_rows = [self.get_span(s) for s in span_set]
             span_rows = [s for s in span_rows if s]
-            texts += [s["text"] or "" for s in span_rows] + [fact_text(f) for f in facts_rows]
+            # the forget request's own words ("forget what I told you about...") are NOT terms to block
+            texts += [s["text"] or "" for s in span_rows if s["msg_id"] != request_msg] + \
+                     [fact_text(f) for f in facts_rows if f.get("source_msg") != request_msg]
             derived = sum(1 for f in facts_rows if f.get("parent_id") is not None)
             # 2. re-open rows closed by a deleted fact
             reopened = 0
@@ -366,7 +439,17 @@ class Store:
                 c.execute("DELETE FROM facts WHERE id=?", (f["id"],))
                 c.execute("DELETE FROM fts_facts WHERE rowid=?", (f["id"],))
                 index_removed += 1
-            # 4. terms nobody else uses
+            # 4a. people first: someone is wholly forgotten when their full name appears in the deleted text and in
+            #     no surviving span or fact (so a second person with the same first name is untouched, H2)
+            _t0, surv_joined0 = self._survivor_corpus(include_people=False)
+            deleted_joined = " " + " ".join(tokens(" ".join(texts))) + " "
+            people_removed = 0
+            for p in self.people():
+                nm = norm_key(p["name"])
+                if nm and (" " + nm + " ") in deleted_joined and (" " + nm + " ") not in surv_joined0:
+                    c.execute("DELETE FROM people WHERE id=?", (p["id"],))
+                    people_removed += 1
+            # 4b. terms nobody else uses (people who remain count as "somebody else")
             surv_tokens, surv_joined = self._survivor_corpus()
             words: Set[str] = set()
             phrases: Set[str] = set()
@@ -382,17 +465,6 @@ class Store:
                 if not any(is_distinctive_word(x) for x in p.split()):
                     continue
                 block_phrases.add(p)
-            # a person is wholly forgotten when their whole name is a blocked phrase or every name word is blocked
-            people_removed = 0
-            for p in self.people():
-                nm = norm_key(p["name"])
-                parts = nm.split()
-                if not parts:
-                    continue
-                if (nm in block_phrases) or (len(parts) == 1 and parts[0] in block_words) or \
-                        (len(parts) > 1 and all(x in block_words for x in parts)):
-                    c.execute("DELETE FROM people WHERE id=?", (p["id"],))
-                    people_removed += 1
             terms = block_words | block_phrases
             n_terms = self.add_blocked(terms, "forgotten")
             # also drop any private hash of the same things

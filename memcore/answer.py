@@ -21,7 +21,7 @@ from engine import llm
 
 from . import guard
 from .extract import parse_ts
-from .store import Store
+from .store import Store, fact_text
 from .textutil import clip, content_tokens, norm_key, tokens
 
 # D3: the "I don't know" is light and human, in its own words. No person's name, no quote (his call, later).
@@ -32,8 +32,23 @@ ABSTAIN_LINES = [
     "I don't know, and I'd rather tell you that than make something up.",
 ]
 
+# D5: after a forget, replies are playful but content-free: they never say what was forgotten or describe it.
+FORGOTTEN_LINES = [
+    "I don't have anything on that, and that's exactly how it's staying. A clean slate, honestly.",
+    "I don't have that one, it's not something I'm holding on to. Nothing from me there.",
+    "I don't have anything to tell you on that. That page is blank, and it's staying blank.",
+]
+
 _PENDING_Q = re.compile(r"(?i)\b(important|coming up|upcoming|pending|to-?do|left to|still need|need to|remind|"
-                        r"this week|next week|today|tomorrow|what's on|whats on|should i|anything)\b")
+                        r"this week|next week|today|tomorrow|what's on|whats on|should i|anything|payments?|pay|due|owe|bills?|fees?|deadlines?|"
+                        r"schedule|plans?)\b")
+_SOCIAL_Q = re.compile(r"(?i)\b(anyone|anybody|someone|somebody|who|ask(?:ed)?|want(?:ed)?|meet|message|email|mail|reply|"
+                       r"replied|slack|dm|said|told|recently|lately|new|update|heard|happened|changed|request|waiting|"
+                       r"for me|suggest(?:ed)?|invite[ds]?)\b")
+_PREF_Q = re.compile(r"(?i)\b(should i|can i|shall i|what should|suggest|recommend|order|book|buy|get|watch|eat|put on|"
+                     r"allerg\w*|diet|prefer\w*|favou?rite)\b")
+_MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+_WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 _COUNT_Q = re.compile(r"(?i)\b(how many|how often|count|number of|how long|how much|total)\b")
 
 SYSTEM_ANSWER = """You are the user's personal assistant answering from your memory rows. Talk like a friend: casual, warm, short. The FIRST sentence states the fact plainly.
@@ -41,10 +56,10 @@ Use ONLY the rows below and the COMPUTED lines. Never invent. Rules:
 - A row with status planned is a plan, not confirmed: say it is planned. cancelled = it is off, say so. closed = old value: mention it only as history with its date, never as current.
 - Newest current row wins. If a row has HISTORY, you may say what it changed from and when.
 - Rows marked [said by X] or [pasted] are what someone ELSE said, never facts about the user: attribute them ("Priya said ...").
-- Facts about other people stay with that person, never the user's.
+- Facts about other people stay with that person, never the user's. If the only support for something is text others sent or pasted, say exactly that ("the email says X, but you haven't said it yourself") and do not treat it as done or approved.
 - If rows only partly cover the question, say what you know and what you don't.
 - Mention important or pending related items briefly if a row shows them. Dates: use the COMPUTED lines.
-- If the rows do not contain the answer, set "enough" false and say you don't know.
+- Rows that only share a word with the question are NOT an answer. Never offer "the closest thing". If the rows do not contain the answer, set "enough" false and say you don't know (lightly).
 Reply JSON only: {"answer":"...","used":["F12","S3"],"enough":true}"""
 
 
@@ -102,10 +117,11 @@ def _span_line(s: Dict[str, Any]) -> str:
     return f"S{s['id']} ({s['msg_id']}, {(s['ts'] or '')[:10]}, {who}): {clip(s['text'], 420)}"
 
 
-def retrieve(store: Store, question: str, wide: bool = False) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Dict[str, Any]]:
-    """CODE lookup: people, full-text search, pending items. Returns (facts, spans, info)."""
+def retrieve(store: Store, question: str, wide: bool = False, now: Optional[dt.datetime] = None
+             ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Dict[str, Any]]:
+    """CODE lookup: people, full-text search, dates, pending items, preferences. Returns (facts, spans, info)."""
     toks = content_tokens(question)
-    k_f, k_s = (14, 14) if wide else (8, 6)
+    k_f, k_s = (14, 14) if wide else (10, 8)
     facts, spans = store.search(toks, k_f, k_s)
     info = {"tokens": len(toks), "fts_facts": len(facts), "fts_spans": len(spans), "people": 0, "pending": 0}
     # people table: a name in the question pulls that person's rows (two people with one first name stay apart)
@@ -120,13 +136,73 @@ def retrieve(store: Store, question: str, wide: bool = False) -> Tuple[List[Dict
                 seen.add(f["id"])
         have = {s["id"] for s in spans}
         spans += [s for s in ps if s["id"] not in have]
+    dates = dates_in_question(question, now)
+    if dates:                                                   # "what's on Thursday 14 January": lookup by date
+        info["dates"] = len(dates)
+        for f in store.rows_on_dates(dates, 8):
+            if f["id"] not in seen:
+                facts.append(f)
+                seen.add(f["id"])
+    if _PREF_Q.search(question):                                # "should I ...": his preferences, routines, rules
+        info["prefs"] = 0
+        for f in store.preference_rows(8):
+            if f["id"] not in seen:
+                facts.append(f)
+                seen.add(f["id"])
+                info["prefs"] += 1
     if _PENDING_Q.search(question):
-        for f in store.pending_rows(6):
+        for f in store.pending_rows(6, now.date().isoformat() if now else None):
             if f["id"] not in seen:
                 facts.append(f)
                 seen.add(f["id"])
                 info["pending"] += 1
+    # questions about "anyone / recently / who" are not about a keyword: add the latest rows others said and
+    # the latest things he said himself (low-salience mentions), D1
+    if _SOCIAL_Q.search(question) or (wide and len(facts) < 3):
+        info["recent"] = 0
+        for f in store.recent_said(8) + store.recent_user_facts(8):
+            if f["id"] not in seen:
+                facts.append(f)
+                seen.add(f["id"])
+                info["recent"] += 1
     return facts, spans, info
+
+
+def dates_in_question(question: str, now: Optional[dt.datetime]) -> List[str]:
+    """ISO dates the question points at: "14 January", "Jan 14", today, tomorrow, "Thursday" (next one)."""
+    out: List[str] = []
+    if not now:
+        return out
+    q = question.lower()
+    year = now.year
+
+    def add(m: int, d: int) -> None:
+        try:
+            day = dt.date(year, m, d)
+            if (now.date() - day).days > 200:
+                day = dt.date(year + 1, m, d)
+            out.append(day.isoformat())
+        except ValueError:
+            pass
+
+    for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", q):
+        add(_MONTHS[m.group(2)], int(m.group(1)))
+    for m in re.finditer(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?\b", q):
+        add(_MONTHS[m.group(1)], int(m.group(2)))
+    base = now.date()
+    if re.search(r"\btoday\b|\btonight\b", q):
+        out.append(base.isoformat())
+    if re.search(r"\btomorrow\b", q):
+        out.append((base + dt.timedelta(days=1)).isoformat())
+    if re.search(r"\byesterday\b", q):
+        out.append((base - dt.timedelta(days=1)).isoformat())
+    for i, wd in enumerate(_WEEKDAYS):
+        if re.search(rf"\b{wd}\b", q):
+            delta = (i - base.weekday()) % 7
+            out.append((base + dt.timedelta(days=delta)).isoformat())
+            if delta:
+                out.append((base - dt.timedelta(days=7 - delta)).isoformat())     # the one just gone
+    return list(dict.fromkeys(out))
 
 
 def _abstain(question: str) -> str:
@@ -180,7 +256,16 @@ def _answer(store: Store, question: str, now: Optional[dt.datetime], now_ts: str
         trace.append({"step": "lookup", "store_empty": True})
         return {"answer": _abstain(question), "evidence": [], "trace": trace}
 
-    facts, spans, info = retrieve(store, question)
+    # D5: a question that names something he asked to forget gets a content-free reply, no model call
+    if guard.count_hits(store, question) > 0:
+        trace.append({"step": "guard", "question_matches_blocked_terms": True})
+        return {"answer": FORGOTTEN_LINES[zlib.crc32(question.encode("utf-8")) % len(FORGOTTEN_LINES)],
+                "evidence": [], "trace": trace}
+
+    facts, spans, info = retrieve(store, question, now=now)
+    # D5: rows that still carry a forgotten term never reach the model (belt and braces; the cascade removes them)
+    facts = [f for f in facts if guard.is_clean(store, fact_text(f))]
+    spans = [s for s in spans if guard.is_clean(store, s["text"])]
     trace.append({"step": "lookup", **info, "rows": len(facts), "raw_spans": len(spans)})
     # D3 / H5: abstain in code only when the store has nothing on the thing asked
     if not facts and not spans:
@@ -189,7 +274,7 @@ def _answer(store: Store, question: str, now: Optional[dt.datetime], now_ts: str
 
     result = _call_model(store, question, now, facts, spans, trace, call_no=1)
     if result is not None and not result.get("enough", True) and llm.budget_left() and llm.budget_left()["calls"] >= 1:
-        f2, s2, info2 = retrieve(store, question, wide=True)          # D3: a second call only if the rows are thin
+        f2, s2, info2 = retrieve(store, question, wide=True, now=now)          # D3: a second call only if the rows are thin
         if len(f2) + len(s2) > len(facts) + len(spans):
             facts, spans = f2, s2
             trace.append({"step": "widen", **info2})

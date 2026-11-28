@@ -440,7 +440,9 @@ class EndToEnd(TmpCase):
         self.assertIn("not graded: 10 answers", row)   # --limit 5 keeps 5 questions and 5 jobs
         self.assertIn("(NOT GRADED)", r.stdout.strip().splitlines()[-12])
         info = json.loads((run / "loop.json").read_text())
-        self.assertEqual(info["usage"]["calls"], 0)
+        # the starter memory made no model call; the real engine (memcore) does, so this only checks that the
+        # proxy's usage was read into loop.json (Wave 2 change to an assumption of Wave 1)
+        self.assertIsInstance(info["usage"]["calls"], int)
 
     def test_harness_exit_code_passes_through_and_no_row_is_written(self):
         bad = self.tmp / "baddata"

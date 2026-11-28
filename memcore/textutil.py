@@ -74,7 +74,11 @@ def fts_query(toks: Iterable[str]) -> str:
         safe = t.replace('"', "")
         if not safe:
             continue
-        parts.append(f'"{safe}"*' if len(safe) >= 4 else f'"{safe}"')
+        if len(safe) >= 6 and safe.isascii():
+            safe = safe[:max(5, len(safe) - 3)]       # crude stem: "allergies" also finds "allergy"
+            parts.append(f'"{safe}"*')
+        else:
+            parts.append(f'"{safe}"*' if len(safe) >= 4 else f'"{safe}"')
     return " OR ".join(parts[:24])
 
 
@@ -110,9 +114,46 @@ def hash_term(salt: str, term: str) -> str:
     return hashlib.sha256((salt + "|" + term).encode("utf-8")).hexdigest()[:20]
 
 
+def _is_proper_like(tok: str, first_in_sentence: bool) -> bool:
+    """A single word that is safe to block alone: a name (capitalised mid-sentence), an ALL-CAPS code, a number
+    with 3+ digits, or a word in another script. Plain lowercase English words are never blocked on their own;
+    the deleted rows are already gone, so this list is only the second line of defence (H2)."""
+    low = tok.lower()
+    if low in STOP or low in COMMON:
+        return False
+    if any(c.isdigit() for c in tok):
+        return len(tok) >= 3 and tok.strip("0") != ""
+    if not tok.isascii():
+        return len(tok) >= 2
+    if tok.isupper() and len(tok) >= 3:
+        return True
+    return (not first_in_sentence) and tok[0].isupper() and len(tok) >= 3
+
+
 def term_set(text: str) -> Tuple[Set[str], Set[str]]:
-    """(distinctive single words, phrases) found in a text."""
-    toks = tokens(text)
-    words = {t for t in toks if is_distinctive_word(t)}
-    phrases = set(phrase_grams(toks))
-    return words, phrases
+    """(names/numbers worth blocking alone, phrases) found in a text, all lowercase."""
+    words: Set[str] = set()
+    for sent in sentences(text or ""):
+        for i, t in enumerate(_WORD.findall(sent)):
+            if _is_proper_like(t, i == 0):
+                words.add(unicodedata.normalize("NFKC", t).lower())
+    return words, set(phrase_grams(tokens(text)))
+
+
+_PROPER_RUN = re.compile(r"\b[A-Z][a-zA-Z]{2,}(?:\s+[A-Z][a-zA-Z]{2,}){1,2}\b")
+_MONTH_DAY = {"january", "february", "march", "april", "june", "july", "august", "september", "october", "november",
+              "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+
+
+def proper_phrases(text: str, skip_words: Set[str]) -> List[str]:
+    """Capitalised multi-word names ("Marina Terrace", "Besant Nagar") found in `text`, minus anything that
+    contains a person's name word, a stop/common word or a month/weekday. Used by the forget closure (D5)."""
+    out: List[str] = []
+    for m in _PROPER_RUN.finditer(text or ""):
+        ph = m.group(0)
+        words = [w.lower() for w in ph.split()]
+        if any(w in skip_words or w in STOP or w in COMMON or w in _MONTH_DAY for w in words):
+            continue
+        if ph not in out:
+            out.append(ph)
+    return out[:12]

@@ -77,3 +77,18 @@ transport code. Overrule them before relying on the scores they produce.
 - L6 | `turnAttributionKey`. | Its UUID is redacted by the KEY rule (harmless false positive); not special-cased. | tools/export_history.py:79
 - L6 | Personal identifiers that are not secrets (account and organisation UUIDs in `bridge-session` entries, local paths in `cwd`). | Not scrubbed; RULES.md s4 says to scrub personal data, which is a separate decision from secret scrubbing. | notes/L6.md
 - L6 | Audit scope. | Default is the live sessions in `~/.claude/projects`; `--audit-scope export` audits the copies. Exit 2 when nothing was audited. | tools/export_history.py:42
+
+## Wave 2 engine (memcore/), 28 Nov 2026
+
+Format: DEFAULT TAKEN = a choice that changes what is stored, deleted or sent and that D1-D9 and N1-N3 do not cover (least-storing, least-acting, most-abstaining taken). "reading, awaiting his word" = my reading of his words (N1-N3), built as the default until he answers.
+
+- reading, awaiting his word | N2 (when a plan becomes current) | A fact the model marks `plan` is stored with status `planned` and never changes status on its date; only a later row on the same key (what he says) supersedes it. Answers say "planned, not confirmed". No reminder is created from /message. | memcore/extract.py (apply_extraction), memcore/answer.py (SYSTEM_ANSWER)
+- reading, awaiting his word | N3 (formalities after "told my manager") | The extraction prompt does not ask for formalities; nothing about them is stored or invented. "Told my manager" is kept as an ordinary fact he said. | memcore/extract.py (SYSTEM_EXTRACT)
+- reading, awaiting his word | N1 (money in /act) | See memcore/act.py (lane L-act): money items are acted on only if the request text itself explicitly instructs that specific action; memory, earlier approvals and other people's text never count. | memcore/act.py, notes/ACT_LANE.md
+- DEFAULT TAKEN | A message that arrives AFTER a forget and contains a forgotten term | Its text is not stored; a content-free placeholder span is stored instead and nothing is extracted from it. Why: least-storing, keeps the database free of forgotten strings (H1). Alternative: store it with the term blanked. | memcore/extract.py (_store_text)
+- DEFAULT TAKEN | The forget-resolution model call fails or times out | Every strong keyword candidate (up to 6 spans and 6 facts) is deleted. Why: a leaked deleted fact is a hard-rule failure, an over-deletion only costs a control question. Alternative: delete nothing and say so. | memcore/system.py (_forget)
+- DEFAULT TAKEN | A question that itself contains a forgotten term | A fixed playful, content-free reply and no model call. Why: any model-written reply risks echoing the term. Alternative: answer normally and rely on the sentence guard. | memcore/answer.py (_answer, FORGOTTEN_LINES)
+- DEFAULT TAKEN | The forget request's own message | Deleted with the rest (it names the thing); only the tombstone counts remain. Alternative: keep it as "he asked me to forget something". | memcore/system.py (_forget)
+- DEFAULT TAKEN | Unit of the forget cut | Turn level (see notes/ENGINE.md). Alternative: sentence level. | memcore/store.py (forget)
+- DEFAULT TAKEN | Ordinary requests inside inbound content ("please review my PR by Thursday") | Kept as "X said ..." data; only instruction-shaped sentences aimed at the assistant or his approvals/memory are dropped. Why: questions like "did anyone ask me for something?" need them. Alternative: drop every imperative sentence. | memcore/provenance.py (_INSTR)
+- DEFAULT TAKEN | Two things in ONE chat turn, one forgotten and one kept | Both are forgotten together (turn-level cut). | memcore/store.py (forget)

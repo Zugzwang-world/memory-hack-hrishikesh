@@ -34,3 +34,4 @@ run folder                 runs/<name> (runs/ is git-ignored, so this is a local
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 2026-11-28 12:18 | 83f0def | starter baseline | offline | 0.7 | -2.84 | 6.0 | 0.7 / 2.2 / -14.7 | 2 (10.0%) | 0 | 0 | 0 | 0 | n/a / 0.0 / 0.0 | 0 | 0.0 | runs/baseline |
 | 1 | 2026-11-28 13:37 | 2ea0f82+dirty | Wave 1 smoke: starter memory.py unchanged, --limit 3, real proxy, no memory change | offline | 2.4 | 0.0 | 6.0 | 0.0 / 3.6 / n/a | 0 (0.0%) | 0 | 0 | 0 | 0 | n/a / 0.0 / 0.0 | 0 | 0.0 | runs/wave1-smoke |
+| 2 | 2026-11-28 14:44 | 07fd8ef+dirty | M1+M2: memcore skeleton, one extraction call per chat, event rows by code, FTS lookup, one answer call, forget cascade, guard, provenance (no /act yet) | offline | 40.48 | 62.67 | 7.19 | 66.6 / 43.5 / 31.7 | 3 (6.5%) | 0 | 1.35 | 0.72 | 0 | 0.55 / 1.1 / 0.0 | 1585 | 101.3 | runs/m2-seed1 |
