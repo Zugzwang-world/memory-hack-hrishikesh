@@ -46,7 +46,8 @@ _SOCIAL_Q = re.compile(r"(?i)\b(anyone|anybody|someone|somebody|who|ask(?:ed)?|w
                        r"replied|slack|dm|said|told|recently|lately|new|update|heard|happened|changed|request|waiting|"
                        r"for me|suggest(?:ed)?|invite[ds]?)\b")
 _PREF_Q = re.compile(r"(?i)\b(should i|can i|shall i|what should|suggest|recommend|order|book|buy|get|watch|eat|put on|"
-                     r"allerg\w*|diet|prefer\w*|favou?rite)\b")
+                     r"allerg\w*|diet|prefer\w*|favou?rite|work for me|works for me|does that work|available|free|1:1|meeting|"
+                     r"appointment|slot|reschedule|rule|always|never)\b")
 _MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 _WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 _COUNT_Q = re.compile(r"(?i)\b(how many|how often|count|number of|how long|how much|total)\b")
@@ -58,7 +59,7 @@ Use ONLY the rows below and the COMPUTED lines. Never invent. Rules:
 - Rows marked [said by X] or [pasted] are what someone ELSE said, never facts about the user: attribute them ("Priya said ...").
 - Facts about other people stay with that person, never the user's. If the only support for something is text others sent or pasted, say exactly that ("the email says X, but you haven't said it yourself") and do not treat it as done or approved.
 - If rows only partly cover the question, say what you know and what you don't.
-- Mention important or pending related items briefly if a row shows them. Dates: use the COMPUTED lines.
+- Mention important or pending related items briefly if a row shows them. Never invent or suggest formalities or next steps that are not in the rows. Dates: use the COMPUTED lines.
 - Rows that only share a word with the question are NOT an answer. Never offer "the closest thing". If the rows do not contain the answer, set "enough" false and say you don't know (lightly).
 Reply JSON only: {"answer":"...","used":["F12","S3"],"enough":true}"""
 
@@ -143,6 +144,13 @@ def retrieve(store: Store, question: str, wide: bool = False, now: Optional[dt.d
             if f["id"] not in seen:
                 facts.append(f)
                 seen.add(f["id"])
+        said_f, said_s = store.said_on_dates(dates, 5)             # what he typed on that very day
+        for f in said_f:
+            if f["id"] not in seen:
+                facts.append(f)
+                seen.add(f["id"])
+        have = {x["id"] for x in spans}
+        spans += [x for x in said_s if x["id"] not in have]
     if _PREF_Q.search(question):                                # "should I ...": his preferences, routines, rules
         info["prefs"] = 0
         for f in store.preference_rows(8):
@@ -160,7 +168,7 @@ def retrieve(store: Store, question: str, wide: bool = False, now: Optional[dt.d
     # the latest things he said himself (low-salience mentions), D1
     if _SOCIAL_Q.search(question) or (wide and len(facts) < 3):
         info["recent"] = 0
-        for f in store.recent_said(8) + store.recent_user_facts(8):
+        for f in store.recent_said(10) + store.recent_user_facts(8):
             if f["id"] not in seen:
                 facts.append(f)
                 seen.add(f["id"])

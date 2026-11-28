@@ -26,7 +26,7 @@ from .textutil import clip, norm_text, term_set, tokens
 ALLOWED_KIND = {"fact", "plan", "todo", "rule", "routine", "pref"}
 ALLOWED_STATUS = {"current", "planned", "cancelled"}
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}")
-MAX_SPAN = 20000           # a huge paste is stored whole up to this many characters
+MAX_SPAN = 400000          # a huge paste is stored whole (up to this many characters); only the model prompt is truncated (M8)
 MAX_TO_MODEL = 5500        # characters of the user's words sent to the model
 
 
@@ -220,6 +220,7 @@ fact row: {"subject","slot","value","kind":"fact|plan|todo|rule|routine|pref","s
 - private true when the user says keep it between us.
 - A request to forget, delete or not keep something is NOT a fact: put it in "forget": [{"about":"short neutral description","keywords":["3 to 8 distinctive words the stored text may contain"]}].
 - people: [{"name","handle","relation"}] only when the user introduces or describes someone.
+- Store only what the user said. Never invent follow-ups, formalities, next steps or reminders he did not state.
 Reply: {"facts":[],"people":[],"said":[{"who","text"}],"forget":[]}"""
 
 

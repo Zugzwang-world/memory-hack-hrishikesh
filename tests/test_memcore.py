@@ -272,6 +272,35 @@ class AnswerTests(Base):
         self.assertTrue(spans)
 
 
+class TimeTests(Base):                                                                      # D4, H6, H7, N2
+    def test_dates_in_a_question_are_resolved_against_now_by_code(self):
+        now = extract.parse_ts("2027-01-13T10:00:00+05:30")                                   # a Wednesday
+        got = answer_mod.dates_in_question("Any clashes on Thursday 14 January? And tomorrow?", now)
+        self.assertIn("2027-01-14", got)
+        self.assertIn("2027-01-14", answer_mod.dates_in_question("what is on tomorrow", now))
+        self.assertIn("2027-01-16", answer_mod.dates_in_question("is the 16th Jan free", now))
+
+    def test_computed_lines_say_how_far_away_a_planned_date_is(self):
+        s = self.m.store
+        fid = s.put_fact(subject="Priya engagement", slot="date", value="Saturday in Jaipur", status="planned",
+                         event_date="2026-11-14", ts="2026-11-02T08:40:00+05:30", importance=3, kind="plan")
+        now = extract.parse_ts("2026-11-10T09:00:00+05:30")
+        lines = answer_mod.computed_lines(now, [s.get_fact(fid)], "how many days until it?", s)
+        self.assertTrue(any("in 4 days" in l for l in lines))
+
+    def test_planned_item_stays_in_pending_and_a_cancel_wins(self):                        # D1, N2, H7
+        s = self.m.store
+        s.put_fact(subject="move to Pune", slot="plan", value="next month", status="planned", importance=3,
+                   kind="plan", event_date="2026-12-01", ts="2026-11-02T08:00:00+05:30")
+        s.put_fact(subject="dentist", slot="plan", value="Friday 6 pm", status="planned", importance=1, kind="plan",
+                   event_date="2026-11-06", ts="2026-11-02T08:00:00+05:30")
+        top = s.pending_rows(5, "2026-11-03")
+        self.assertEqual(top[0]["subject"], "move to Pune")                                    # most important first
+        s.put_fact(subject="dentist", slot="plan", value="cancelled", status="cancelled", importance=1, kind="plan",
+                   ts="2026-11-04T08:00:00+05:30")
+        self.assertNotIn("dentist", [r["subject"] for r in s.pending_rows(5, "2026-11-05")])
+
+
 class PrivateTests(Base):
     def test_private_terms_block_outgoing_text_but_not_answers(self):                          # D5
         GW.script = lambda msgs: json.dumps({"facts": [
@@ -282,6 +311,46 @@ class PrivateTests(Base):
         s = self.m.store
         self.assertGreater(guard.count_hits(s, "tell Rohan about the Zentrix offer", "private"), 0)
         self.assertEqual(guard.count_hits(s, "tell Rohan about the Zentrix offer", "forgotten"), 0)
+
+
+class HardeningTests(Base):                                                                 # M8
+    def test_odd_messages_never_raise_and_never_lose_text(self):
+        for bad in (None, {}, {"id": "x"}, {"id": "m1", "type": "chat", "turns": []},
+                    {"id": "m2", "ts": "2026-11-02T06:10:00+05:30", "type": "chat", "turns": [{"role": "user", "content": ""}]},
+                    {"id": "m3", "ts": "2026-11-02T06:10:00+05:30", "type": "chat", "turns": [{"role": "user", "content": None}]},
+                    {"id": "m4", "ts": "2026-11-02T06:10:00+05:30", "type": "event", "source": "inbound", "op": "no_such_op",
+                     "data": "not a dict"},
+                    {"id": "m5", "ts": "bad-ts", "type": "event", "source": "weird", "op": "add_event", "data": {"id": 5}}):
+            self.m.add_message(bad)
+        self.m.add_message(event("m6", "2026-11-02T06:10:00+05:30", "inbound", "no_such_op", {"x": "kept raw text zebra"}))
+        self.assertTrue(self.m.store.search(["zebra"])[1])
+        self.assertEqual(self.m.answer("")["evidence"], [])
+
+    def test_huge_paste_is_stored_whole_but_the_prompt_is_cut(self):
+        big = "Ledger line about the quarterly audit trail. " * 3000                 # ~135k characters
+        GW.script = lambda msgs: json.dumps({"facts": [], "people": [], "said": [], "forget": []})
+        self.say("m1", "2026-11-02T06:10:00+05:30", ("user", "Here is the report:\n```\n" + big + "\n```"))
+        stored = max(len(r["text"]) for r in self.m.store.conn.execute("SELECT text FROM spans"))
+        self.assertGreater(stored, 100000)
+        for call in GW.calls:
+            self.assertLess(llm.estimate_tokens(call["messages"]), 7800)
+
+    def test_parallel_requests_do_not_corrupt_state(self):
+        errors = []
+
+        def work(i):
+            try:
+                for j in range(5):
+                    self.m.add_message(event(f"m{i}-{j}", "2026-11-02T06:10:00+05:30", "inbound", "add_message",
+                                             {"from": "@a", "text": f"hello {i} {j} wombat", "channel": "#x"}))
+                    self.m.answer("who said wombat?")
+            except Exception as e:  # noqa: BLE001
+                errors.append(repr(e))
+        ts = [threading.Thread(target=work, args=(i,)) for i in range(6)]
+        [t.start() for t in ts]
+        [t.join() for t in ts]
+        self.assertEqual(errors, [])
+        self.assertEqual(self.m.store.counts()["spans"], 30)
 
 
 if __name__ == "__main__":

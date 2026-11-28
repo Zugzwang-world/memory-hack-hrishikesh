@@ -149,6 +149,12 @@ class Store:
         overwritten. A repeat of the same value is a near-duplicate and creates nothing (H6)."""
         skey, lkey = norm_key(subject), norm_key(slot)
         old: List[sqlite3.Row] = []
+        if not supersede:
+            # H6: the very same "X said ..." text again (a repeated or forwarded-twice message) adds no row
+            dup = self.conn.execute("SELECT id FROM facts WHERE skey=? AND lkey=? AND kind=? AND value=? LIMIT 1",
+                                    (skey, lkey, kind, value)).fetchone()
+            if dup:
+                return None
         if supersede:
             old = self.conn.execute(
                 "SELECT * FROM facts WHERE skey=? AND lkey=? AND status IN ('current','planned') "
@@ -223,10 +229,25 @@ class Store:
         return [dict(r) for r in rows]
 
     def recent_said(self, n: int = 8) -> List[Dict[str, Any]]:
-        """The latest "X said ..." rows (D6), for questions like "did anyone ask me for something?"."""
-        rows = self.conn.execute("SELECT * FROM facts WHERE kind='said' AND origin IN ('inbound','pasted') "
-                                 "ORDER BY id DESC LIMIT ?", (n,))
+        """The latest "X said ..." rows (D6), for questions like "did anyone ask me for something?".
+        Direct messages to him come first: that is where requests live; channel chatter is mostly noise."""
+        rows = self.conn.execute(
+            "SELECT * FROM facts WHERE kind='said' AND origin IN ('inbound','pasted') "
+            "ORDER BY (CASE WHEN value LIKE 'in DM%' OR slot='email' THEN 0 ELSE 1 END), id DESC LIMIT ?", (n,))
         return [dict(r) for r in rows]
+
+    def said_on_dates(self, dates: Sequence[str], limit: int = 8) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+        """Rows and raw lines he typed on these dates ("Was I at the gym on Tuesday 29 December?": the line
+        he wrote that morning may not share a single word with the question)."""
+        if not dates:
+            return [], []
+        q = ",".join("?" for _ in dates)
+        facts = [dict(r) for r in self.conn.execute(
+            f"SELECT * FROM facts WHERE substr(valid_from,1,10) IN ({q}) AND origin IN ('user_typed','user_action') "
+            "AND kind<>'said' ORDER BY id DESC LIMIT ?", (*dates, limit))]
+        spans = [dict(r) for r in self.conn.execute(
+            f"SELECT * FROM spans WHERE substr(ts,1,10) IN ({q}) AND typed=1 ORDER BY id DESC LIMIT ?", (*dates, limit))]
+        return facts, spans
 
     def recent_user_facts(self, n: int = 8) -> List[Dict[str, Any]]:
         rows = self.conn.execute(

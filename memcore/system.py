@@ -165,7 +165,7 @@ class MemorySystem:
     def act(self, request: str, world: Dict[str, Any]) -> Dict[str, Any]:
         with self.lock:
             try:
-                from . import act as act_mod
+                from . import agent as act_mod          # D7: the /act agent (memcore/agent.py)
             except ImportError:
                 return {"reply": "I can't do that one yet.", "trace": []}
             try:
