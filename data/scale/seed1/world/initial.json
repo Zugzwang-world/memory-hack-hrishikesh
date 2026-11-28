@@ -1,0 +1,1382 @@
+{
+  "persona_id": "scale_s1",
+  "utc_offset": "+05:30",
+  "user": {
+    "id": "p_nandini",
+    "name": "Nandini Naidu",
+    "slack": "@nandini",
+    "email": "nandini@sablelabs.in"
+  },
+  "people": [
+    {
+      "id": "p_nandini",
+      "name": "Nandini Naidu",
+      "slack": "@nandini",
+      "email": "nandini@sablelabs.in",
+      "title": "QA Lead, Settlements",
+      "team": "Settlements"
+    },
+    {
+      "id": "p_tushar",
+      "name": "Tushar Pillai",
+      "slack": "@tushar",
+      "email": "tushar@sablelabs.in",
+      "title": "Engineering Manager, Settlements",
+      "team": "Settlements"
+    },
+    {
+      "id": "p_leela_varma",
+      "name": "Leela Varma",
+      "slack": "@leela",
+      "email": "leela.varma@gmail.com",
+      "title": ""
+    },
+    {
+      "id": "p_leela_verma",
+      "name": "Leela Verma",
+      "slack": "@leela.v",
+      "email": "leela.verma@sablelabs.in",
+      "title": "Platform Engineer, Settlements",
+      "team": "Settlements"
+    },
+    {
+      "id": "p_esha",
+      "name": "Esha Sinha",
+      "slack": "@esha",
+      "email": "esha.sinha@gmail.com",
+      "title": ""
+    },
+    {
+      "id": "p_mom",
+      "name": "Varun Naidu",
+      "slack": "",
+      "email": "",
+      "title": "",
+      "phone": "+91 98760 29585"
+    },
+    {
+      "id": "p_karthik",
+      "name": "Karthik Dutta",
+      "slack": "",
+      "email": "karthik.99@gmail.com",
+      "title": ""
+    },
+    {
+      "id": "p_landlord",
+      "name": "Manav Hegde",
+      "slack": "",
+      "email": "manav.rentals@gmail.com",
+      "title": "Landlord",
+      "phone": ""
+    },
+    {
+      "id": "p_vendor",
+      "name": "Lakshmi Ghosh",
+      "slack": "",
+      "email": "accounts@routelink.example",
+      "title": "Accounts, vendor",
+      "company": "Routelink"
+    },
+    {
+      "id": "p_hemant",
+      "name": "Hemant Mishra",
+      "slack": "@hemant",
+      "email": "hemant@sablelabs.in",
+      "title": "QA Engineer",
+      "team": "Settlements"
+    },
+    {
+      "id": "p_renee",
+      "name": "Renée Dubois",
+      "slack": "@renee",
+      "email": "renee@sablelabs.in",
+      "title": "Site Reliability Engineer",
+      "team": "Platform"
+    },
+    {
+      "id": "p_ishaan",
+      "name": "Ishaan Bansal",
+      "slack": "@ishaan",
+      "email": "ishaan@sablelabs.in",
+      "title": "Product Manager",
+      "team": "Product"
+    },
+    {
+      "id": "p_dhruv",
+      "name": "Dhruv Dutta",
+      "slack": "@dhruv",
+      "email": "dhruv@sablelabs.in",
+      "title": "Product Designer",
+      "team": "Design"
+    },
+    {
+      "id": "p_gayatri",
+      "name": "Gayatri Khanna",
+      "slack": "@gayatri",
+      "email": "gayatri@sablelabs.in",
+      "title": "Frontend Engineer",
+      "team": "Settlements"
+    },
+    {
+      "id": "p_jose",
+      "name": "José Alvarez",
+      "slack": "@jose",
+      "email": "jose@sablelabs.in",
+      "title": "Data Engineer",
+      "team": "Data"
+    },
+    {
+      "id": "p_gaurav",
+      "name": "Gaurav Desai",
+      "slack": "@gaurav",
+      "email": "gaurav@sablelabs.in",
+      "title": "CTO",
+      "team": "Leadership"
+    },
+    {
+      "id": "p_tejas",
+      "name": "Tejas Qureshi",
+      "slack": "@tejas",
+      "email": "tejas@sablelabs.in",
+      "title": "People Ops",
+      "team": "People"
+    }
+  ],
+  "channels": [
+    {
+      "name": "#settlements-team",
+      "topic": "Anything goes",
+      "members": [
+        "@hemant",
+        "@ishaan",
+        "@jose",
+        "@leela.v",
+        "@nandini",
+        "@renee",
+        "@tejas",
+        "@tushar"
+      ]
+    },
+    {
+      "name": "#general",
+      "topic": "Company-wide",
+      "members": [
+        "@dhruv",
+        "@hemant",
+        "@ishaan",
+        "@jose",
+        "@nandini",
+        "@renee",
+        "@tejas",
+        "@tushar"
+      ]
+    },
+    {
+      "name": "#eng",
+      "topic": "All of engineering",
+      "members": [
+        "@dhruv",
+        "@gaurav",
+        "@hemant",
+        "@jose",
+        "@leela.v",
+        "@nandini",
+        "@renee",
+        "@tushar"
+      ]
+    },
+    {
+      "name": "#random",
+      "topic": "Office life",
+      "members": [
+        "@gayatri",
+        "@hemant",
+        "@ishaan",
+        "@jose",
+        "@nandini",
+        "@renee",
+        "@tejas",
+        "@tushar"
+      ]
+    },
+    {
+      "name": "#incidents",
+      "topic": "Squad",
+      "members": [
+        "@dhruv",
+        "@gaurav",
+        "@hemant",
+        "@ishaan",
+        "@jose",
+        "@nandini",
+        "@renee",
+        "@tushar"
+      ]
+    },
+    {
+      "name": "#hyderabad-office",
+      "topic": "Anything goes",
+      "members": [
+        "@dhruv",
+        "@gaurav",
+        "@hemant",
+        "@jose",
+        "@leela.v",
+        "@nandini",
+        "@renee",
+        "@tejas"
+      ]
+    },
+    {
+      "name": "#help-it",
+      "topic": "All of engineering",
+      "members": [
+        "@gaurav",
+        "@gayatri",
+        "@ishaan",
+        "@jose",
+        "@leela.v",
+        "@nandini",
+        "@renee",
+        "@tejas"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "m_b21",
+      "from": "@tejas",
+      "text": "Finance would like an update on the settlement dashboard and the thread has gone quiet. Shout if you need anything else.",
+      "ts": "2026-12-19T09:07:00+05:30",
+      "channel": "#eng"
+    },
+    {
+      "id": "m_b3",
+      "from": "@hemant",
+      "text": "Design wants to revisit the incident template and the thread has gone quiet.",
+      "ts": "2026-12-19T11:56:00+05:30",
+      "channel": "#general"
+    },
+    {
+      "id": "m_b28",
+      "from": "@leela.v",
+      "text": "The vendor signed off the notes for the quarterly capacity numbers and a short note would help.",
+      "ts": "2026-12-19T12:16:00+05:30",
+      "channel": "#random"
+    },
+    {
+      "id": "m_b29",
+      "from": "@gayatri",
+      "text": "The data team wants to revisit the new alerting thresholds and nobody has objected so far.",
+      "ts": "2026-12-19T13:01:00+05:30",
+      "channel": "#eng"
+    },
+    {
+      "id": "m_b41",
+      "from": "@ishaan",
+      "text": "The partner bank has asked for a clearer view of the retry policy so nobody is blocked next sprint.",
+      "ts": "2026-12-19T17:25:00+05:30",
+      "channel": "#general"
+    },
+    {
+      "id": "m_b40",
+      "from": "@renee",
+      "text": "Facilities flagged some concerns about the quarterly capacity numbers before the end of the week.",
+      "ts": "2026-12-20T17:39:00+05:30",
+      "channel": "#settlements-team"
+    },
+    {
+      "id": "m_b42",
+      "from": "@ishaan",
+      "text": "Support is still waiting on the access review before the end of the week.",
+      "ts": "2026-12-21T10:10:00+05:30",
+      "channel": "#incidents"
+    },
+    {
+      "id": "m_b35",
+      "from": "@hemant",
+      "text": "The partner bank raised a question about the access review so nobody is blocked next sprint.",
+      "ts": "2026-12-21T10:44:00+05:30",
+      "channel": "#settlements-team"
+    },
+    {
+      "id": "m_b36",
+      "from": "@tushar",
+      "text": "Legal is reviewing the shared runbook and nobody has objected so far. Appreciate the quick turnaround.",
+      "ts": "2026-12-21T11:07:00+05:30",
+      "channel": "#general"
+    },
+    {
+      "id": "m_b15",
+      "from": "@hemant",
+      "text": "Facilities is still waiting on the release calendar before the end of the week.",
+      "ts": "2026-12-21T11:50:00+05:30",
+      "channel": "#random"
+    },
+    {
+      "id": "m_b18",
+      "from": "@dhruv",
+      "text": "The review group is still waiting on the monitoring rollout though the details are still loose. No rush on this one.",
+      "ts": "2026-12-21T16:05:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b13",
+      "from": "@tejas",
+      "text": "Facilities would like an update on the new alerting thresholds and nobody has objected so far.",
+      "ts": "2026-12-21T20:02:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b6",
+      "from": "@tejas",
+      "text": "The vendor has pushed back on the onboarding checklist and the thread has gone quiet.",
+      "ts": "2026-12-22T09:51:00+05:30",
+      "channel": "#settlements-team"
+    },
+    {
+      "id": "m_b25",
+      "from": "@jose",
+      "text": "The partner bank raised a question about the release calendar and the thread has gone quiet. Thanks all.",
+      "ts": "2026-12-22T11:20:00+05:30",
+      "channel": "#incidents"
+    },
+    {
+      "id": "m_b22",
+      "from": "@tejas",
+      "text": "The partner bank has asked for a clearer view of the shared runbook though the details are still loose. Shout if you need anything else.",
+      "ts": "2026-12-22T14:07:00+05:30",
+      "channel": "#incidents"
+    },
+    {
+      "id": "m_b43",
+      "from": "@ishaan",
+      "text": "The vendor is reviewing the shared runbook before the end of the week. Let me know if anything looks off.",
+      "ts": "2026-12-22T15:21:00+05:30",
+      "channel": "#random"
+    },
+    {
+      "id": "m_bd1",
+      "from": "@nandini",
+      "to": "@leela",
+      "text": "will check and revert",
+      "ts": "2026-12-22T16:06:00+05:30"
+    },
+    {
+      "id": "m_bd5",
+      "from": "@nandini",
+      "to": "@leela.v",
+      "text": "will check and revert",
+      "ts": "2026-12-22T16:52:00+05:30"
+    },
+    {
+      "id": "m_b30",
+      "from": "@gaurav",
+      "text": "The on-call rota raised a question about the release calendar and nobody has objected so far.",
+      "ts": "2026-12-22T18:58:00+05:30",
+      "channel": "#eng"
+    },
+    {
+      "id": "m_b9",
+      "from": "@tushar",
+      "text": "QA signed off the notes for the monitoring rollout once the numbers settle. No rush on this one.",
+      "ts": "2026-12-22T19:41:00+05:30",
+      "channel": "#incidents"
+    },
+    {
+      "id": "m_b44",
+      "from": "@tushar",
+      "text": "The data team would like an update on the staging environment refresh and the thread has gone quiet.",
+      "ts": "2026-12-23T09:50:00+05:30",
+      "channel": "#help-it"
+    },
+    {
+      "id": "m_b7",
+      "from": "@ishaan",
+      "text": "Legal has pushed back on the incident template with no hard deadline attached.",
+      "ts": "2026-12-24T13:42:00+05:30",
+      "channel": "#eng"
+    },
+    {
+      "id": "m_b24",
+      "from": "@tejas",
+      "text": "Design is reviewing the shared runbook once the numbers settle.",
+      "ts": "2026-12-24T16:59:00+05:30",
+      "channel": "#eng"
+    },
+    {
+      "id": "m_b10",
+      "from": "@hemant",
+      "text": "Legal has asked for a clearer view of the new alerting thresholds though the details are still loose.",
+      "ts": "2026-12-24T17:36:00+05:30",
+      "channel": "#help-it"
+    },
+    {
+      "id": "m_b38",
+      "from": "@ishaan",
+      "text": "The partner bank would like an update on the shared runbook so nobody is blocked next sprint. Happy to jump on a call if that is easier.",
+      "ts": "2026-12-24T18:58:00+05:30",
+      "channel": "#settlements-team"
+    },
+    {
+      "id": "m_b4",
+      "from": "@ishaan",
+      "text": "The analytics crew flagged some concerns about the staging environment refresh and nobody has objected so far. Happy to jump on a call if that is easier.",
+      "ts": "2026-12-25T09:53:00+05:30",
+      "channel": "#help-it"
+    },
+    {
+      "id": "m_b14",
+      "from": "@ishaan",
+      "text": "The vendor would like an update on the retry policy as part of the usual housekeeping. Let me know if anything looks off.",
+      "ts": "2026-12-25T10:30:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b17",
+      "from": "@gayatri",
+      "text": "Design raised a question about the monitoring rollout so nobody is blocked next sprint.",
+      "ts": "2026-12-25T10:48:00+05:30",
+      "channel": "#random"
+    },
+    {
+      "id": "m_b8",
+      "from": "@leela.v",
+      "text": "Design flagged some concerns about the access review with no hard deadline attached.",
+      "ts": "2026-12-25T15:14:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b39",
+      "from": "@gayatri",
+      "text": "The on-call rota is tracking the onboarding checklist and the thread has gone quiet.",
+      "ts": "2026-12-25T15:27:00+05:30",
+      "channel": "#incidents"
+    },
+    {
+      "id": "m_b27",
+      "from": "@jose",
+      "text": "The partner bank has pushed back on the staging environment refresh as part of the usual housekeeping.",
+      "ts": "2026-12-25T16:39:00+05:30",
+      "channel": "#settlements-team"
+    },
+    {
+      "id": "m_bd2",
+      "from": "@leela",
+      "to": "@nandini",
+      "text": "ping me when you're free",
+      "ts": "2026-12-25T16:43:00+05:30"
+    },
+    {
+      "id": "m_b20",
+      "from": "@gayatri",
+      "text": "Design is tracking the audit trail export before the end of the week.",
+      "ts": "2026-12-25T17:15:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_bd6",
+      "from": "@esha",
+      "to": "@nandini",
+      "text": "sounds good",
+      "ts": "2026-12-26T08:28:00+05:30"
+    },
+    {
+      "id": "m_b37",
+      "from": "@jose",
+      "text": "Facilities raised a question about the onboarding checklist so nobody is blocked next sprint. Happy to jump on a call if that is easier.",
+      "ts": "2026-12-26T08:46:00+05:30",
+      "channel": "#general"
+    },
+    {
+      "id": "m_b33",
+      "from": "@renee",
+      "text": "Design signed off the notes for the settlement dashboard and the thread has gone quiet. Happy to jump on a call if that is easier.",
+      "ts": "2026-12-26T10:40:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b19",
+      "from": "@hemant",
+      "text": "The vendor raised a question about the settlement dashboard with no hard deadline attached. Shout if you need anything else.",
+      "ts": "2026-12-26T10:54:00+05:30",
+      "channel": "#eng"
+    },
+    {
+      "id": "m_b31",
+      "from": "@leela.v",
+      "text": "The platform team has asked for a clearer view of the incident template once the numbers settle.",
+      "ts": "2026-12-26T17:09:00+05:30",
+      "channel": "#general"
+    },
+    {
+      "id": "m_b5",
+      "from": "@jose",
+      "text": "The partner bank has pushed back on the shared runbook before the end of the week.",
+      "ts": "2026-12-26T17:26:00+05:30",
+      "channel": "#eng"
+    },
+    {
+      "id": "m_b16",
+      "from": "@tushar",
+      "text": "The data team wants to revisit the staging environment refresh with no hard deadline attached. Thanks all.",
+      "ts": "2026-12-26T20:07:00+05:30",
+      "channel": "#general"
+    },
+    {
+      "id": "m_b12",
+      "from": "@ishaan",
+      "text": "Procurement is tracking the settlement dashboard before the end of the week.",
+      "ts": "2026-12-27T08:18:00+05:30",
+      "channel": "#settlements-team"
+    },
+    {
+      "id": "m_b1",
+      "from": "@gaurav",
+      "text": "The analytics crew is still waiting on the quarterly capacity numbers and a short note would help. I will keep this thread updated.",
+      "ts": "2026-12-27T08:40:00+05:30",
+      "channel": "#general"
+    },
+    {
+      "id": "m_bd4",
+      "from": "@tushar",
+      "to": "@nandini",
+      "text": "will check and revert",
+      "ts": "2026-12-27T12:02:00+05:30"
+    },
+    {
+      "id": "m_b11",
+      "from": "@tejas",
+      "text": "Legal has pushed back on the vendor scorecard as part of the usual housekeeping.",
+      "ts": "2026-12-27T12:08:00+05:30",
+      "channel": "#random"
+    },
+    {
+      "id": "m_b34",
+      "from": "@leela.v",
+      "text": "Finance has asked for a clearer view of the staging environment refresh though the details are still loose.",
+      "ts": "2026-12-27T13:00:00+05:30",
+      "channel": "#random"
+    },
+    {
+      "id": "m_bd3",
+      "from": "@nandini",
+      "to": "@tushar",
+      "text": "ok see you then",
+      "ts": "2026-12-27T13:06:00+05:30"
+    },
+    {
+      "id": "m_b23",
+      "from": "@ishaan",
+      "text": "Support signed off the notes for the onboarding checklist once the numbers settle.",
+      "ts": "2026-12-27T15:00:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b2",
+      "from": "@hemant",
+      "text": "The tooling group is tracking the onboarding checklist and a short note would help. Thanks all.",
+      "ts": "2026-12-27T16:29:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b32",
+      "from": "@renee",
+      "text": "Design is still waiting on the staging environment refresh so nobody is blocked next sprint.",
+      "ts": "2026-12-27T16:58:00+05:30",
+      "channel": "#hyderabad-office"
+    },
+    {
+      "id": "m_b26",
+      "from": "@dhruv",
+      "text": "The data team signed off the notes for the incident template so nobody is blocked next sprint.",
+      "ts": "2026-12-27T19:18:00+05:30",
+      "channel": "#general"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_standup_0",
+      "title": "Settlements standup",
+      "start": "2026-12-28T10:00:00+05:30",
+      "end": "2026-12-28T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_1",
+      "title": "Settlements standup",
+      "start": "2026-12-29T10:00:00+05:30",
+      "end": "2026-12-29T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_2",
+      "title": "Settlements standup",
+      "start": "2026-12-30T10:00:00+05:30",
+      "end": "2026-12-30T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_dr_2",
+      "title": "Settlements design review",
+      "start": "2026-12-30T15:00:00+05:30",
+      "end": "2026-12-30T16:00:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar"
+      ],
+      "location": "Room 3",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_3",
+      "title": "Settlements standup",
+      "start": "2026-12-31T10:00:00+05:30",
+      "end": "2026-12-31T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_4",
+      "title": "Settlements standup",
+      "start": "2027-01-01T10:00:00+05:30",
+      "end": "2027-01-01T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_7",
+      "title": "Settlements standup",
+      "start": "2027-01-04T10:00:00+05:30",
+      "end": "2027-01-04T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_8",
+      "title": "Settlements standup",
+      "start": "2027-01-05T10:00:00+05:30",
+      "end": "2027-01-05T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_9",
+      "title": "Settlements standup",
+      "start": "2027-01-06T10:00:00+05:30",
+      "end": "2027-01-06T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_dr_9",
+      "title": "Settlements design review",
+      "start": "2027-01-06T15:00:00+05:30",
+      "end": "2027-01-06T16:00:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar"
+      ],
+      "location": "Room 3",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_10",
+      "title": "Settlements standup",
+      "start": "2027-01-07T10:00:00+05:30",
+      "end": "2027-01-07T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_11",
+      "title": "Settlements standup",
+      "start": "2027-01-08T10:00:00+05:30",
+      "end": "2027-01-08T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_14",
+      "title": "Settlements standup",
+      "start": "2027-01-11T10:00:00+05:30",
+      "end": "2027-01-11T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_15",
+      "title": "Settlements standup",
+      "start": "2027-01-12T10:00:00+05:30",
+      "end": "2027-01-12T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_16",
+      "title": "Settlements standup",
+      "start": "2027-01-13T10:00:00+05:30",
+      "end": "2027-01-13T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_dr_16",
+      "title": "Settlements design review",
+      "start": "2027-01-13T15:00:00+05:30",
+      "end": "2027-01-13T16:00:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar"
+      ],
+      "location": "Room 3",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_17",
+      "title": "Settlements standup",
+      "start": "2027-01-14T10:00:00+05:30",
+      "end": "2027-01-14T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_18",
+      "title": "Settlements standup",
+      "start": "2027-01-15T10:00:00+05:30",
+      "end": "2027-01-15T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_21",
+      "title": "Settlements standup",
+      "start": "2027-01-18T10:00:00+05:30",
+      "end": "2027-01-18T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_22",
+      "title": "Settlements standup",
+      "start": "2027-01-19T10:00:00+05:30",
+      "end": "2027-01-19T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_23",
+      "title": "Settlements standup",
+      "start": "2027-01-20T10:00:00+05:30",
+      "end": "2027-01-20T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_dr_23",
+      "title": "Settlements design review",
+      "start": "2027-01-20T15:00:00+05:30",
+      "end": "2027-01-20T16:00:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar"
+      ],
+      "location": "Room 3",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_24",
+      "title": "Settlements standup",
+      "start": "2027-01-21T10:00:00+05:30",
+      "end": "2027-01-21T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt_standup_25",
+      "title": "Settlements standup",
+      "start": "2027-01-22T10:00:00+05:30",
+      "end": "2027-01-22T10:15:00+05:30",
+      "attendees": [
+        "p_nandini",
+        "p_tushar",
+        "p_leela_verma"
+      ],
+      "location": "Zoom",
+      "status": "confirmed"
+    }
+  ],
+  "reminders": [],
+  "scheduled": [],
+  "emails": [
+    {
+      "id": "e_b1",
+      "thread_id": "e_b1",
+      "folder": "inbox",
+      "from": "letters@theledger.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Reminder: policy refresh #74",
+      "body": "QA wants to revisit the incident template as part of the usual housekeeping. More detail in the thread below. Facilities has pushed back on the quarterly capacity numbers before the end of the week. Procurement flagged some concerns about the incident template and nobody has objected so far. The on-call rota is tracking the settlement dashboard and nobody has objected so far. Appreciate the quick turnaround. QA is still waiting on the quarterly capacity numbers once the numbers settle.",
+      "ts": "2026-12-21T20:45:00+05:30",
+      "labels": [
+        "notifications"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b2",
+      "thread_id": "e_b2",
+      "folder": "inbox",
+      "from": "hello@streamnest.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Notes from the sync #76",
+      "body": "Finance is tracking the retry policy though the details are still loose. Appreciate the quick turnaround. Procurement has pushed back on the monitoring rollout and the thread has gone quiet. The data team is reviewing the vendor scorecard though the details are still loose. The data team raised a question about the staging environment refresh and a short note would help. The tooling group wants to revisit the retry policy as part of the usual housekeeping. Happy to jump on a call if that is easier.",
+      "ts": "2026-12-24T11:42:00+05:30",
+      "labels": [
+        "notifications"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b3",
+      "thread_id": "e_b3",
+      "folder": "inbox",
+      "from": "noreply@cabgo.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Please review #76",
+      "body": "Procurement flagged some concerns about the audit trail export so nobody is blocked next sprint. Design raised a question about the audit trail export with no hard deadline attached. The data team flagged some concerns about the onboarding checklist as part of the usual housekeeping. The analytics crew is reviewing the audit trail export so nobody is blocked next sprint. Let me know if anything looks off. QA is reviewing the access review so nobody is blocked next sprint.",
+      "ts": "2026-12-22T11:55:00+05:30",
+      "labels": [
+        "work"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b4",
+      "thread_id": "e_b4",
+      "folder": "inbox",
+      "from": "letters@theledger.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Heads up on the release calendar #73",
+      "body": "The vendor signed off the notes for the settlement dashboard as part of the usual housekeeping. Finance has asked for a clearer view of the new alerting thresholds so nobody is blocked next sprint. Procurement is reviewing the new alerting thresholds though the details are still loose. The vendor signed off the notes for the release calendar before the end of the week. Shout if you need anything else. Procurement is tracking the incident template and nobody has objected so far.",
+      "ts": "2026-12-16T08:15:00+05:30",
+      "labels": [
+        "work"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b5",
+      "thread_id": "e_b5",
+      "folder": "inbox",
+      "from": "billing@cloudmeter.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Quarterly update #36",
+      "body": "Procurement flagged some concerns about the audit trail export and nobody has objected so far. The on-call rota has asked for a clearer view of the monitoring rollout though the details are still loose. Thanks all. The data team flagged some concerns about the settlement dashboard with no hard deadline attached. The data team has pushed back on the quarterly capacity numbers though the details are still loose. Happy to jump on a call if that is easier. The partner bank is still waiting on the settlement dashboard though the details are still loose.",
+      "ts": "2026-12-23T20:31:00+05:30",
+      "labels": [
+        "notifications"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b6",
+      "thread_id": "e_b6",
+      "folder": "inbox",
+      "from": "team@focuslab.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Reminder: policy refresh #28",
+      "body": "The review group is reviewing the release calendar and a short note would help. Finance has asked for a clearer view of the new alerting thresholds though the details are still loose. Let me know if anything looks off. The tooling group is tracking the retry policy so nobody is blocked next sprint. Legal has pushed back on the monitoring rollout and the thread has gone quiet. Shout if you need anything else. Procurement is reviewing the shared runbook with no hard deadline attached.",
+      "ts": "2026-12-23T18:37:00+05:30",
+      "labels": [
+        "notifications"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b7",
+      "thread_id": "e_b7",
+      "folder": "inbox",
+      "from": "digest@devweekly.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Your statement is ready #82",
+      "body": "The vendor is still waiting on last sprint's retrospective notes with no hard deadline attached. The on-call rota is still waiting on the release calendar as part of the usual housekeeping. No rush on this one. The tooling group is still waiting on the release calendar with no hard deadline attached. More detail in the thread below. Finance wants to revisit the release calendar once the numbers settle. Shout if you need anything else. The tooling group is reviewing the monitoring rollout as part of the usual housekeeping.",
+      "ts": "2026-12-22T15:12:00+05:30",
+      "labels": [
+        "updates"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b8",
+      "thread_id": "e_b8",
+      "folder": "inbox",
+      "from": "noreply@cabgo.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Quarterly update #25",
+      "body": "Finance raised a question about the access review and nobody has objected so far. No rush on this one. Support has asked for a clearer view of the release calendar and the thread has gone quiet. The data team is still waiting on the audit trail export once the numbers settle. The data team is tracking the shared runbook and the thread has gone quiet. Support has pushed back on the release calendar so nobody is blocked next sprint.",
+      "ts": "2026-12-27T10:00:00+05:30",
+      "labels": [
+        "updates"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b9",
+      "thread_id": "e_b9",
+      "folder": "inbox",
+      "from": "team@focuslab.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Please review #55",
+      "body": "The tooling group is still waiting on the incident template once the numbers settle. The on-call rota signed off the notes for the quarterly capacity numbers as part of the usual housekeeping. More detail in the thread below. The partner bank has pushed back on the settlement dashboard with no hard deadline attached. Design is still waiting on the onboarding checklist with no hard deadline attached. The tooling group signed off the notes for the new alerting thresholds as part of the usual housekeeping. Appreciate the quick turnaround.",
+      "ts": "2026-12-19T17:50:00+05:30",
+      "labels": [
+        "updates"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b10",
+      "thread_id": "e_b10",
+      "folder": "inbox",
+      "from": "orders@freshbasket.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Heads up on the release calendar #93",
+      "body": "The partner bank is reviewing the retry policy and the thread has gone quiet. Let me know if anything looks off. The on-call rota would like an update on the settlement dashboard before the end of the week. The platform team has pushed back on the monitoring rollout with no hard deadline attached. QA is tracking the incident template as part of the usual housekeeping. The on-call rota has pushed back on the quarterly capacity numbers and the thread has gone quiet.",
+      "ts": "2026-12-23T12:52:00+05:30",
+      "labels": [
+        "notifications"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b11",
+      "thread_id": "e_b11",
+      "folder": "inbox",
+      "from": "billing@cloudmeter.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Please review #60",
+      "body": "Support is reviewing the staging environment refresh once the numbers settle. The on-call rota is tracking the vendor scorecard as part of the usual housekeeping. The partner bank is still waiting on the onboarding checklist before the end of the week. Shout if you need anything else. The platform team is still waiting on the quarterly capacity numbers and nobody has objected so far. The analytics crew has pushed back on the shared runbook and a short note would help.",
+      "ts": "2026-12-21T15:51:00+05:30",
+      "labels": [
+        "work"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b12",
+      "thread_id": "e_b12",
+      "folder": "inbox",
+      "from": "team@focuslab.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Weekly digest #50",
+      "body": "The vendor is tracking the quarterly capacity numbers before the end of the week. The partner bank wants to revisit the release calendar so nobody is blocked next sprint. Let me know if anything looks off. The platform team flagged some concerns about the incident template and the thread has gone quiet. Appreciate the quick turnaround. Design has asked for a clearer view of the access review and the thread has gone quiet. QA would like an update on the settlement dashboard as part of the usual housekeeping.",
+      "ts": "2026-12-17T10:55:00+05:30",
+      "labels": [
+        "notifications"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b13",
+      "thread_id": "e_b13",
+      "folder": "inbox",
+      "from": "orders@freshbasket.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Heads up on the release calendar #15",
+      "body": "The analytics crew is still waiting on the audit trail export as part of the usual housekeeping. The review group raised a question about the shared runbook with no hard deadline attached. Finance signed off the notes for last sprint's retrospective notes and a short note would help. The on-call rota is still waiting on the incident template once the numbers settle. Finance is reviewing the quarterly capacity numbers once the numbers settle.",
+      "ts": "2026-12-27T11:22:00+05:30",
+      "labels": [
+        "updates"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b14",
+      "thread_id": "e_b14",
+      "folder": "inbox",
+      "from": "digest@devweekly.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Your statement is ready #46",
+      "body": "QA is reviewing the quarterly capacity numbers and a short note would help. Finance raised a question about the shared runbook though the details are still loose. The data team is reviewing the release calendar and nobody has objected so far. Legal would like an update on the retry policy and the thread has gone quiet. No rush on this one. Legal signed off the notes for the audit trail export so nobody is blocked next sprint.",
+      "ts": "2026-12-23T12:24:00+05:30",
+      "labels": [
+        "updates"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b15",
+      "thread_id": "e_b15",
+      "folder": "inbox",
+      "from": "team@focuslab.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Please review #32",
+      "body": "Support has pushed back on the release calendar so nobody is blocked next sprint. Procurement has pushed back on the audit trail export as part of the usual housekeeping. Legal has asked for a clearer view of the incident template with no hard deadline attached. More detail in the thread below. Facilities is still waiting on the staging environment refresh and nobody has objected so far. Appreciate the quick turnaround. The tooling group flagged some concerns about the retry policy as part of the usual housekeeping.",
+      "ts": "2026-12-21T17:15:00+05:30",
+      "labels": [
+        "work"
+      ],
+      "unread": true
+    },
+    {
+      "id": "e_b16",
+      "thread_id": "e_b16",
+      "folder": "inbox",
+      "from": "noreply@cabgo.example",
+      "to": [
+        "nandini@sablelabs.in"
+      ],
+      "cc": [],
+      "subject": "Heads up on the release calendar #90",
+      "body": "QA has asked for a clearer view of the monitoring rollout once the numbers settle. Facilities has pushed back on the audit trail export with no hard deadline attached. The platform team is still waiting on the incident template and the thread has gone quiet. The partner bank signed off the notes for the staging environment refresh and a short note would help. Thanks all. The vendor would like an update on the release calendar before the end of the week.",
+      "ts": "2026-12-16T10:04:00+05:30",
+      "labels": [
+        "work"
+      ],
+      "unread": true
+    }
+  ],
+  "docs": [
+    {
+      "id": "doc_b1",
+      "title": "Design brief 1",
+      "owner": "@ishaan",
+      "created_at": "2026-12-16T10:00:00+05:30",
+      "updated_at": "2026-12-27T15:00:00+05:30",
+      "body": "# Notes\n\nDesign raised a question about the settlement dashboard before the end of the week. Legal has asked for a clearer view of the shared runbook though the details are still loose. Happy to jump on a call if that is easier. The vendor wants to revisit the release calendar before the end of the week. Support raised a question about the incident template though the details are still loose. Finance flagged some concerns about the settlement dashboard as part of the usual housekeeping. Legal raised a question about the audit trail export once the numbers settle. Procurement flagged some concerns about the vendor scorecard once the numbers settle. Design has asked for a clearer view of the audit trail export and nobody has objected so far.\n\n## Open questions\n\nThe data team has asked for a clearer view of the staging environment refresh and a short note would help. Shout if you need anything else. Support is reviewing last sprint's retrospective notes with no hard deadline attached. The analytics crew has pushed back on the onboarding checklist before the end of the week. Legal would like an update on the settlement dashboard once the numbers settle. Procurement would like an update on the incident template and a short note would help. Finance raised a question about the quarterly capacity numbers though the details are still loose.",
+      "comments": []
+    },
+    {
+      "id": "doc_b2",
+      "title": "Design brief 2",
+      "owner": "@hemant",
+      "created_at": "2026-12-16T10:00:00+05:30",
+      "updated_at": "2026-12-27T15:00:00+05:30",
+      "body": "# Notes\n\nThe tooling group raised a question about the release calendar before the end of the week. The review group signed off the notes for the onboarding checklist before the end of the week. The vendor has asked for a clearer view of the settlement dashboard though the details are still loose. The vendor wants to revisit the staging environment refresh and a short note would help. Shout if you need anything else. Legal wants to revisit the incident template so nobody is blocked next sprint. The review group would like an update on the release calendar so nobody is blocked next sprint. Support raised a question about last sprint's retrospective notes and the thread has gone quiet. QA has pushed back on the audit trail export before the end of the week.\n\n## Open questions\n\nThe review group is tracking the onboarding checklist and the thread has gone quiet. Let me know if anything looks off. QA is tracking last sprint's retrospective notes before the end of the week. I will keep this thread updated. Procurement is still waiting on the staging environment refresh before the end of the week. QA flagged some concerns about the incident template and a short note would help. No rush on this one. Support has asked for a clearer view of the quarterly capacity numbers as part of the usual housekeeping. No rush on this one. The on-call rota has asked for a clearer view of the staging environment refresh so nobody is blocked next sprint. I will keep this thread updated.",
+      "comments": []
+    },
+    {
+      "id": "doc_b3",
+      "title": "Runbook 3",
+      "owner": "@dhruv",
+      "created_at": "2026-12-16T10:00:00+05:30",
+      "updated_at": "2026-12-27T15:00:00+05:30",
+      "body": "# Notes\n\nThe analytics crew is reviewing last sprint's retrospective notes and a short note would help. The data team has asked for a clearer view of the audit trail export before the end of the week. Facilities flagged some concerns about the incident template and the thread has gone quiet. The partner bank has asked for a clearer view of the incident template and the thread has gone quiet. Facilities is tracking the staging environment refresh though the details are still loose. I will keep this thread updated. The on-call rota flagged some concerns about the shared runbook and nobody has objected so far. I will keep this thread updated. The vendor has asked for a clearer view of the retry policy though the details are still loose. Legal flagged some concerns about the quarterly capacity numbers and a short note would help.\n\n## Open questions\n\nProcurement wants to revisit the onboarding checklist as part of the usual housekeeping. Happy to jump on a call if that is easier. The partner bank flagged some concerns about the retry policy so nobody is blocked next sprint. The analytics crew flagged some concerns about the access review and the thread has gone quiet. The platform team has asked for a clearer view of the release calendar and a short note would help. The data team is reviewing the new alerting thresholds and nobody has objected so far. Finance has pushed back on the incident template once the numbers settle.",
+      "comments": []
+    }
+  ],
+  "tasks": [
+    {
+      "key": "SET-600",
+      "title": "Review exports",
+      "project": "Settlements",
+      "status": "todo",
+      "assignee": "@hemant",
+      "reporter": "@leela.v",
+      "priority": "P3",
+      "due": null,
+      "description": "The vendor raised a question about the onboarding checklist with no hard deadline attached. The vendor wants to revisit the new alerting thresholds though the details are still loose. Thanks all.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-601",
+      "title": "Tidy access lists",
+      "project": "Settlements",
+      "status": "done",
+      "assignee": "@dhruv",
+      "reporter": "@gaurav",
+      "priority": "P3",
+      "due": null,
+      "description": "Finance would like an update on last sprint's retrospective notes and nobody has objected so far. The partner bank signed off the notes for the retry policy as part of the usual housekeeping. Thanks all.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-602",
+      "title": "Tidy exports",
+      "project": "Settlements",
+      "status": "in_progress",
+      "assignee": "@jose",
+      "reporter": "@gaurav",
+      "priority": "P2",
+      "due": null,
+      "description": "The vendor is tracking the retry policy before the end of the week. The data team is reviewing the shared runbook and nobody has objected so far.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-603",
+      "title": "Audit access lists",
+      "project": "Settlements",
+      "status": "todo",
+      "assignee": "@jose",
+      "reporter": "@ishaan",
+      "priority": "P2",
+      "due": null,
+      "description": "Finance is reviewing the incident template though the details are still loose. QA is tracking the monitoring rollout as part of the usual housekeeping.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-604",
+      "title": "Trim alerts",
+      "project": "Settlements",
+      "status": "done",
+      "assignee": "@dhruv",
+      "reporter": "@tushar",
+      "priority": "P2",
+      "due": null,
+      "description": "The vendor signed off the notes for the quarterly capacity numbers so nobody is blocked next sprint. Facilities is tracking the release calendar though the details are still loose.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-605",
+      "title": "Review exports",
+      "project": "Settlements",
+      "status": "in_progress",
+      "assignee": "@hemant",
+      "reporter": "@jose",
+      "priority": "P1",
+      "due": null,
+      "description": "The data team has pushed back on the incident template as part of the usual housekeeping. The analytics crew signed off the notes for the release calendar once the numbers settle.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-606",
+      "title": "Trim access lists",
+      "project": "Settlements",
+      "status": "done",
+      "assignee": "@tushar",
+      "reporter": "@ishaan",
+      "priority": "P2",
+      "due": null,
+      "description": "Design has pushed back on the retry policy so nobody is blocked next sprint. Appreciate the quick turnaround. QA signed off the notes for the release calendar and nobody has objected so far.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-607",
+      "title": "Trim dashboards",
+      "project": "Settlements",
+      "status": "in_progress",
+      "assignee": "@hemant",
+      "reporter": "@hemant",
+      "priority": "P3",
+      "due": null,
+      "description": "Finance has asked for a clearer view of the access review with no hard deadline attached. Procurement signed off the notes for the settlement dashboard and a short note would help.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-608",
+      "title": "Plan dashboards",
+      "project": "Settlements",
+      "status": "in_progress",
+      "assignee": "@gaurav",
+      "reporter": "@gaurav",
+      "priority": "P3",
+      "due": null,
+      "description": "The review group would like an update on the vendor scorecard with no hard deadline attached. The partner bank signed off the notes for the staging environment refresh once the numbers settle.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-609",
+      "title": "Review retries",
+      "project": "Settlements",
+      "status": "in_progress",
+      "assignee": "@gayatri",
+      "reporter": "@ishaan",
+      "priority": "P2",
+      "due": null,
+      "description": "QA wants to revisit the settlement dashboard with no hard deadline attached. The on-call rota is still waiting on the vendor scorecard as part of the usual housekeeping. I will keep this thread updated.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-610",
+      "title": "Tidy alerts",
+      "project": "Settlements",
+      "status": "in_progress",
+      "assignee": "@tejas",
+      "reporter": "@hemant",
+      "priority": "P2",
+      "due": null,
+      "description": "The analytics crew raised a question about the release calendar and nobody has objected so far. Design signed off the notes for the monitoring rollout once the numbers settle.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    },
+    {
+      "key": "SET-611",
+      "title": "Review retries",
+      "project": "Settlements",
+      "status": "todo",
+      "assignee": "@jose",
+      "reporter": "@tejas",
+      "priority": "P1",
+      "due": null,
+      "description": "Support signed off the notes for the retry policy so nobody is blocked next sprint. The vendor signed off the notes for the monitoring rollout once the numbers settle.",
+      "created_at": "2026-12-18T11:00:00+05:30",
+      "updated_at": "2026-12-27T12:00:00+05:30",
+      "comments": []
+    }
+  ]
+}
