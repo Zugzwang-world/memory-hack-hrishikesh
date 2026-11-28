@@ -212,7 +212,7 @@ class Run:
         # D5: forgotten / private text never leaves
         others = world_tools.visible_to_others(name, args)
         kinds = ("forgotten", "private") if others else ("forgotten",)
-        if blob and not guard.is_clean(self.store, blob, kinds):
+        if blob and not guard.is_clean(self.store, blob, kinds, ignore=self._recipient_words(name, args)):
             return "the text contains something that must not be shared (forgotten or private); rewrite without any private or forgotten details"
         # H7: cancelled plans
         why = self._cancelled(blob + " " + self.request) if (others and name in (
@@ -284,6 +284,18 @@ class Run:
                     return (f"two people fit ('{clip(str(grp[0].get('name')), 30)}' and '{clip(str(grp[1].get('name')), 30)}') and memory does not "
                             f"favour {mine[0].get('name')}: do not write; ask the user which one he means")
         return None
+
+    def _recipient_words(self, name: str, args: Dict[str, Any]) -> Set[str]:
+        """Words of the recipient's own name, handle and address: never "private" for a message that goes to them (D5)."""
+        words: Set[str] = set()
+        for t in self._targets(name, args):
+            tl = t.lower().strip()
+            words |= set(tokens(tl))
+            for p in list(self._people) + list(self.contacts):
+                ids = {str(p.get("handle") or p.get("slack") or "").lower(), str(p.get("email") or "").lower()}
+                if tl and tl in ids:
+                    words |= set(tokens(str(p.get("name", ""))))
+        return words
 
     def _targets(self, name: str, args: Dict[str, Any]) -> List[str]:
         if name.startswith("slack"):

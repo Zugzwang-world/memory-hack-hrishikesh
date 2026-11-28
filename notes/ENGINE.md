@@ -33,6 +33,17 @@ So one model call per chat message is cheap: 93 chat messages x about 1.5 s is a
 20-minute ingest budget (H10). That is why extraction runs on EVERY chat message that has user text (not just important
 ones). Real prompt tokens came out lower than the estimate here (40,780 real vs about 47,500 estimated for 30 calls).
 
+## Measured full runs (M6, H9, H10), final code, real proxy, 28 Nov about 15:40 IST
+
+| run | messages | ingest | whole run | calls per message / answer / job | tokens per answer / job | 429 + 413 |
+|---|---|---|---|---|---|---|
+| seed1 (175 msgs, 46 questions, 23 jobs) | 175 | 94 s | 277 s | 0.55 / 1.1 / 4.7 | 1,917 / 18,003 | 0 + 0 |
+| seed2 (same shape) | 175 | 103 s | 253 s | 0.58 / 1.1 / 4.1 | 1,822 / 15,459 | 0 + 0 |
+
+Limits for comparison: ingest 20 min (used under 9 percent), whole run 30 min (used under 16 percent), /answer 2 calls and 4,000 tokens, /act 12 calls
+and 60,000 tokens. Never above any of them in these runs. Scores are in SCORES.md (rows 4 and up are the final code; the offline judge is crude,
+the LLM-judged rows are the better guide: for example seed1 questions scored 92 with the LLM judge in row 3, before /act existed).
+
 ## What is stored (D1, D2)
 
 * **spans** = the raw message, cut into turns. A user turn that contains a pasted block becomes two spans (typed / pasted).

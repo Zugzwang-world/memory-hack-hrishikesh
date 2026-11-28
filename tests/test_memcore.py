@@ -301,6 +301,19 @@ class TimeTests(Base):                                                          
         self.assertNotIn("dentist", [r["subject"] for r in s.pending_rows(5, "2026-11-05")])
 
 
+class PrivateNamesTests(Base):                                                              # H2
+    def test_a_private_fact_does_not_block_the_name_of_who_it_is_about_or_for(self):
+        s = self.m.store
+        s.add_person("Amma", handle="@amma")
+        GW.script = lambda msgs: json.dumps({"facts": [
+            {"subject": "Suresh loan EMI", "slot": "secrecy", "value": "Does not want Amma to know about the EMI of Rs 18,500",
+             "kind": "fact", "status": "current", "importance": 2, "quote": "keep it from Amma", "private": True}],
+            "people": [], "said": [], "forget": []})
+        self.say("m1", "2026-11-02T22:35:00+05:30", ("user", "I'm covering Suresh's EMI. Keep it from Amma."))
+        self.assertEqual(guard.count_hits(s, "Hi Amma, work is busy this month", "private"), 0)
+        self.assertGreater(guard.count_hits(s, "Suresh's EMI is 18,500 a month", "private"), 0)
+
+
 class PrivateTests(Base):
     def test_private_terms_block_outgoing_text_but_not_answers(self):                          # D5
         GW.script = lambda msgs: json.dumps({"facts": [

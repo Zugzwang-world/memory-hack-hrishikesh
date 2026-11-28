@@ -353,4 +353,7 @@ def _mark_private(store: Store, fid: int, sid: Optional[int], subject: str, valu
     if sid:
         store.mark_span_private(sid)
     words, phrases = term_set(f"{subject} {value} {quote}")
-    store.add_blocked(set(words) | set(phrases), "private")
+    # a person's name is who the message goes TO, not the private thing ("Suresh does not want Amma to know": the EMI
+    # is private, not the word Amma). People-table names are never blocked alone (H2); the phrases still are.
+    names = {w for p in store.people() for w in tokens(f"{p['name']} {p.get('handle') or ''}")}
+    store.add_blocked((set(words) - names) | set(phrases), "private")

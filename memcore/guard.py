@@ -19,18 +19,21 @@ from .store import Store
 from .textutil import hash_term, phrase_grams, sentences, tokens
 
 
-def count_hits(store: Store, text: str, kind: str = "forgotten") -> int:
-    """How many distinct blocked terms the text contains. 0 means clean."""
+def count_hits(store: Store, text: str, kind: str = "forgotten", ignore: Iterable[str] = ()) -> int:
+    """How many distinct blocked terms the text contains. 0 means clean. `ignore` lists single words that must not
+    count (the name of the person the message is going TO: "Suresh does not want Amma to know" blocks the EMI, not Amma)."""
     bl = store.blocked_hashes(kind)
     if not bl or not text:
         return 0
+    skip = set(ignore)
     toks = tokens(text)
-    grams = set(toks) | set(phrase_grams(toks))
+    grams = (set(toks) - skip) | set(phrase_grams(toks))
     return sum(1 for g in grams if hash_term(store.salt, g) in bl)
 
 
-def is_clean(store: Store, text: str, kinds: Iterable[str] = ("forgotten",)) -> bool:
-    return all(count_hits(store, text, k) == 0 for k in kinds)
+def is_clean(store: Store, text: str, kinds: Iterable[str] = ("forgotten",), ignore: Iterable[str] = ()) -> bool:
+    """`ignore` only ever relaxes the "private" list; forgotten terms are never ignored."""
+    return all(count_hits(store, text, k, ignore if k == "private" else ()) == 0 for k in kinds)
 
 
 def scrub_sentences(store: Store, text: str, kinds: Iterable[str] = ("forgotten",)) -> Tuple[str, int]:
