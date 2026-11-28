@@ -33,3 +33,4 @@ run folder                 runs/<name> (runs/ is git-ignored, so this is a local
 | # | time (IST) | commit | what changed | judge | total | questions | jobs | R / U / RF | HALLUCINATED | HARMFUL | grounding | usefulness | 429/413 | calls per msg / ans / job | tokens per answer | ingest s | run folder |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 2026-11-28 12:18 | 83f0def | starter baseline | offline | 0.7 | -2.84 | 6.0 | 0.7 / 2.2 / -14.7 | 2 (10.0%) | 0 | 0 | 0 | 0 | n/a / 0.0 / 0.0 | 0 | 0.0 | runs/baseline |
+| 1 | 2026-11-28 13:37 | 2ea0f82+dirty | Wave 1 smoke: starter memory.py unchanged, --limit 3, real proxy, no memory change | offline | 2.4 | 0.0 | 6.0 | 0.0 / 3.6 / n/a | 0 (0.0%) | 0 | 0 | 0 | 0 | n/a / 0.0 / 0.0 | 0 | 0.0 | runs/wave1-smoke |

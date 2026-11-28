@@ -16,4 +16,6 @@ Python: `python3` is 3.9.6 on this Mac; `.venv/bin/python` is 3.12.3 and is what
 | L2 probes | wave1/L2-probes | MERGED (G1 green, 5/5 packs valid) | 60de725 | 59a5ff4 |
 | L6 export | wave1/L6-export | MERGED (G1 green) | 748a91a | c880692 |
 
-Step 4 (notes folded, token parity test added) done 13:40 IST.
+Step 4 (notes folded, token parity test added) pushed 2ea0f82 at 13:35 IST.
+Step 5 (G2, export, report) done about 13:50 IST; see WAVE1_REPORT.md.
+Orchestrator additions beyond the brief: tools/redact_private.py (+ test), a .gitignore line for prompt_history/**/tool-results/, and a fix to tests/test_loop.py.

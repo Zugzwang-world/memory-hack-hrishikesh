@@ -1,0 +1,2 @@
+- [Hackathon setup state](hackathon-setup-state.md) — as of 2026-11-28 12:30 IST: .env in place, baseline row 0 pushed, arm64 build OK, repo-local noreply git email (GH007 fix)
+- [Explain before opening a key box](explain-before-opening-key-box.md) — say what to paste and why; three real boxes closed empty
