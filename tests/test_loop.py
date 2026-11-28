@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -193,9 +194,11 @@ class RowTests(TmpCase):
     def test_appends_to_the_real_scores_file_layout(self):
         shutil.copy(ROOT / "SCORES.md", self.scores)
         before = self.scores.read_text()
+        # The real SCORES.md grows by one row per change, so the test must not assume it holds only row 0.
+        last = max(int(x) for x in re.findall(r"^\| (\d+) \|", before, re.M))
         n, prev, _ = loop.append_row(self.scores, lambda n: loop.row_line([str(n), "t", "c", "w"]))
-        self.assertEqual(n, 1)
-        self.assertEqual(prev[0], "0")
+        self.assertEqual(n, last + 1)
+        self.assertEqual(prev[0], str(last))
         self.assertTrue(self.scores.read_text().startswith(before))
 
     def test_file_without_a_table_header_gets_one(self):

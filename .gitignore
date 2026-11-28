@@ -7,3 +7,4 @@ __pycache__/
 hawk-eye-collector*
 .claude/worktrees/
 ui/reference/
+prompt_history/**/tool-results/
