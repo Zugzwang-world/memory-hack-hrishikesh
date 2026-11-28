@@ -1,0 +1,4 @@
+- [Hackathon setup state](hackathon-setup-state.md) — as of 2026-11-28 12:30 IST: .env in place, baseline row 0 pushed, arm64 build OK, repo-local noreply git email (GH007 fix)
+- [Lanes and branches, 28 Nov](lanes-and-branches-2026-11-28.md) — Twine UI worktree, engine in memcore/, flow one-pager merged into local main (6dd449b, unpushed), open decisions
+- [Explain before opening a key box](explain-before-opening-key-box.md) — say what to paste and why; three real boxes closed empty
+- [Lane briefs: no deletes outside the worktree](lane-briefs-no-deletes-outside-worktree.md) — a lane once rm -r'd 12 other sessions' /tmp scratch; forbid it in every brief

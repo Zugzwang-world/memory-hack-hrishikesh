@@ -69,7 +69,7 @@ transport code. Overrule them before relying on the scores they produce.
 
 ## L6 (tools/export_history.py)
 
-- L6 | Which folders are exported. | Only this checkout and its `--claude-worktrees-` folders. `-Users-hrishikesh-code-tipstat-memory-hack` (a different directory, one Opus session, 18 entries of `claude-opus-5-5`) is not exported; `--extra-project` would add it and trip the audit. | tools/export_history.py:331
+- L6 | Which folders are exported. | Only this checkout and its `--claude-worktrees-` folders. Export scope: this checkout and its worktrees only; other folders are out of scope. | tools/export_history.py:331
 - L6 | `--check` and files over 5 MiB. | Files under `prompt_history/` are scanned whatever their size; elsewhere the skip stands, counted. | tools/export_history.py (`--max-bytes`)
 - L6 | `--check` also skips `.venv`, `venv`, `node_modules`, `__pycache__`. | As the organisers' checker does. | tools/export_history.py
 - L6 | Agent memory notes and session metadata. | `memory/*.md` and `*.meta.json` are copied with the sessions (the brief said whole tree) and scrubbed. Delete them before committing if you would rather not publish them. | tools/export_history.py

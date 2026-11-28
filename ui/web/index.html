@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Twine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E1A2B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.7 16.3C7.9 13.7 7.2 10.3 7.8 7.7C8.3 5.1 10.2 3.4 12.1 3.5C14 3.6 15.8 5.4 16.3 8'/%3E%3Cpath d='M15.5 14.2C14.2 17.1 11.6 19.4 9 20.2C6.5 21 4.1 20.2 3.2 18.5C2.3 16.8 3 14.4 5 12.6'/%3E%3Cpath d='M10.8 10.3C13.9 10 17.3 11 19.2 12.8C21.2 14.6 21.7 17.1 20.7 18.7C19.7 20.3 17.2 21 14.7 20.1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Shown only when the thing on the other end says it is the dev-only fake. The real server never does. -->
+  <div class="fake-banner" id="fake-banner" hidden>FAKE ENGINE - dev only</div>
+
+  <div class="shell">
+    <!-- Left rail: logo, where you can go, who you are -->
+    <nav class="rail" aria-label="Main">
+      <div class="brand"><span class="logo" data-icon="knot"></span><span class="brand-name" id="brand-name">Twine</span></div>
+      <ul class="nav" id="nav">
+        <li><button type="button" class="nav-item" data-screen="chat" aria-current="page"><span data-icon="chat"></span><span class="nav-label">Chat</span></button></li>
+        <li><button type="button" class="nav-item" data-screen="routines"><span data-icon="repeat"></span><span class="nav-label">Routines</span></button></li>
+        <li><button type="button" class="nav-item" data-screen="memory"><span data-icon="layers"></span><span class="nav-label">Memory</span></button></li>
+        <li><button type="button" class="nav-item" data-screen="apps"><span data-icon="apps"></span><span class="nav-label">Apps</span></button></li>
+      </ul>
+      <div class="user-chip" id="user-chip">
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <span class="user-text"><span class="user-name" id="user-name"></span><span class="user-org" id="user-org"></span></span>
+        <span class="dot" id="user-dot" role="img" aria-label="Just a sec"></span>
+      </div>
+    </nav>
+
+    <div class="panel">
+      <!-- Top bar: the demo clock, how the assistant is doing, and the "..." menu -->
+      <header class="topbar">
+        <div class="clock-chip" title="Time here follows the mock workspace">
+          <span class="clock-time" id="clock-time">--</span>
+          <span class="clock-hint">Time here follows the mock workspace</span>
+        </div>
+        <div class="status-pill" id="status-pill" role="status"><span class="dot" id="pill-dot"></span><span id="pill-text">Just a sec…</span></div>
+        <div class="menu-wrap">
+          <button type="button" class="icon-btn" id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" aria-label="More options"><span data-icon="dots"></span></button>
+          <div class="menu" id="menu" role="menu" hidden></div>
+        </div>
+      </header>
+
+      <!-- Screen: Chat -->
+      <section class="screen chat is-empty" id="screen-chat" aria-label="Chat">
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="col hero" id="hero">
+            <!-- A dismissible tour banner: the Try it cards below are the tour -->
+            <div class="banner" id="tour" role="note">
+              <span class="logo" data-icon="knot"></span>
+              <div class="banner-text"><strong>New here? Here are five things to try.</strong><span>Tap a card and the box fills in. You press send.</span></div>
+              <button type="button" class="btn btn-small" id="tour-dismiss">Okay</button>
+            </div>
+            <h1 class="greeting" id="greeting"></h1>
+          </div>
+          <div class="col thread" id="thread" role="log" aria-live="polite" aria-relevant="additions"></div>
+        </div>
+
+        <div class="dock">
+          <div class="col">
+            <p class="notice" id="notice" role="status" hidden></p>
+            <form class="composer" id="composer" data-mode="tell" autocomplete="off">
+              <div class="seg" id="seg" role="radiogroup" aria-label="What do you want to do?">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <label class="seg-opt" data-mode="tell"><input type="radio" name="mode" value="tell" checked><span class="seg-face"><span data-icon="tell"></span>Tell</span></label>
+                <label class="seg-opt" data-mode="ask"><input type="radio" name="mode" value="ask"><span class="seg-face"><span data-icon="ask"></span>Ask</span></label>
+                <label class="seg-opt" data-mode="do"><input type="radio" name="mode" value="do"><span class="seg-face"><span data-icon="do"></span>Do</span></label>
+              </div>
+              <p class="helper" id="helper"></p>
+              <div class="field">
+                <textarea id="box" rows="2" aria-label="Your message" aria-describedby="helper"></textarea>
+                <button type="submit" class="send" id="send" aria-label="Send"><span data-icon="send"></span></button>
+              </div>
+              <div class="composer-foot">
+                <div class="starters" id="starters"></div>
+                <p class="nudge" id="nudge" hidden>Sounds like a question. <button type="button" class="link" id="nudge-switch">Want to Ask instead?</button></p>
+              </div>
+            </form>
+            <!-- Only in the empty state: five starters, then the seven apps in one row -->
+            <div class="tryit" id="tryit">
+              <div class="section-label">Not sure where to start?</div>
+              <div class="tryit-grid" id="tryit-grid"></div>
+            </div>
+            <div class="apps-row" id="apps-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen: Routines (saved instructions; they live in this browser and only run when you press Run now) -->
+      <section class="screen routines-screen" id="screen-routines" aria-label="Routines" hidden>
+        <div class="col">
+          <header class="page-head">
+            <h1 class="page-title">Routines</h1>
+            <p class="page-sub">Keep something you ask for a lot right here, then run it with one tap.</p>
+            <p class="page-note">Routines live in this browser, and they only run when you press Run now. Nothing happens on a schedule.</p>
+          </header>
+          <p class="notice" id="routines-notice" role="status" hidden></p>
+          <div class="routine-list" id="routine-list"></div>
+          <form class="routine-form card" id="routine-form" autocomplete="off">
+            <h2 id="routine-form-title">Make your own</h2>
+            <label class="field-label" for="routine-name">Name</label>
+            <input class="input" id="routine-name" maxlength="60" placeholder="e.g. Monday plan">
+            <label class="field-label" for="routine-text">What should I do?</label>
+            <textarea class="input" id="routine-text" rows="3" placeholder="e.g. Tell me which emails still need a reply, and what's on my calendar tomorrow."></textarea>
+            <fieldset class="mode-pick" id="routine-mode">
+              <legend class="field-label">How should I run it?</legend>
+              <label data-mode="ask"><input type="radio" name="routine-mode" value="ask" checked><span class="seg-face"><span data-icon="ask"></span>Ask</span></label>
+              <label data-mode="do"><input type="radio" name="routine-mode" value="do"><span class="seg-face"><span data-icon="do"></span>Do</span></label>
+            </fieldset>
+            <p class="helper" id="routine-helper"></p>
+            <div class="card-actions">
+              <button type="submit" class="btn btn-primary" id="routine-save">Save routine</button>
+              <button type="button" class="btn" id="routine-cancel" hidden>Never mind</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Screen: Memory (read-only: a look at what the assistant holds, nothing to edit or delete) -->
+      <section class="screen memory-screen" id="screen-memory" aria-label="Memory" hidden>
+        <div class="col">
+          <header class="page-head">
+            <h1 class="page-title">Memory</h1>
+            <p class="page-sub">Here's what I'm holding on to, straight from the assistant.</p>
+            <p class="page-note">You can look, but not touch: nothing here can be edited or deleted.</p>
+          </header>
+          <div class="card-actions"><button type="button" class="btn" id="memory-refresh">Refresh</button></div>
+          <div class="memory-body" id="memory-body"></div>
+        </div>
+      </section>
+
+      <!-- Screen: Apps (read-only: nothing to connect) -->
+      <section class="screen apps-screen" id="screen-apps" aria-label="Apps" hidden>
+        <div class="col">
+          <header class="page-head">
+            <h1 class="page-title">Apps</h1>
+            <p class="page-sub">Mock workspace from the organisers &middot; 7 apps &middot; 29 tools</p>
+            <p class="page-note">These are pretend apps the organisers set up, with made-up people and data. Nothing here is yours, and none of it is connected to your real accounts.</p>
+          </header>
+          <div class="tiles" id="tiles"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+    <div class="dialog-actions" id="dialog-actions"></div>
+  </dialog>
+
+  <script src="icons.js"></script>
+  <script src="work.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

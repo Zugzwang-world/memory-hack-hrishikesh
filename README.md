@@ -1,3 +1,11 @@
+> **Tipstat Memory Hack 2026, Hrishikesh, solo.** The long-term memory and `/act` agent of a personal assistant, covering all three tracks (Remember, Update, Recall & Forget). The organisers' kit README follows this block, unchanged.
+> - Design write-up: `MEMORY.md`. Run and what it uses: "How to run, and what this uses". Scores: `SCORES.md`.
+> - Demo page for judges: `ui/README.md`.
+> - How it was built: "How this was built" (both sections are at the end of this file).
+> - Coding-session records: `session_logs/` and `prompt_history/`.
+
+---
+
 # Tipstat Memory Hack 2026 - participant kit
 
 Build the long-term memory of a personal assistant. **What** you are building is in
@@ -345,3 +353,22 @@ Optional: `PORT` (default 8000), `MEMORY_DATA_DIR` (where the SQLite file lives;
 - Model at runtime: `deepseek/deepseek-v4.1-flash`, only through `OPENAI_BASE_URL` (OpenAI-compatible Chat Completions API).
 - The mock world's plain-HTTP tools API (`GET /tools`, `POST /tools/<name>`), used by `/act`.
 - For local development only, never at runtime: OpenRouter (behind the organisers' proxy and judge), Claude Code with Claude Sonnet 5.5 (`claude-sonnet-5-5`) as the coding assistant, and the Hawk Eye collector.
+
+---
+
+## How this was built
+
+**The harness in this repo**
+
+- `.claude/CLAUDE.md` holds the standing rules every Claude Code session here follows; `.claude/settings.json` holds the project settings.
+- Six Wave 1 lanes built the scaffolding in parallel worktrees, each on claude-sonnet-5-5: L4 `engine/llm.py`, L5 `engine/world.py` and `engine/world_tools.py`, L1 `tools/loop.py`, L3 `tools/gen_scale.py`, L2 `data/probes`, L6 `tools/export_history.py`. They were merged in that order, with a gate after each merge (unit tests, server health, a loop smoke run). See `WAVE1_REPORT.md` and `WAVE1_STATUS.md`.
+- `tools/`: `loop.py` (the score loop: proxy, server, harness, one `SCORES.md` row), `gen_scale.py` (175-message generated personas), `validate_probes.py` (the five probe packs), `container_gate.sh` (build, run, live check), `export_history.py` and `redact_private.py` (session export and redaction).
+- `SCORES.md` has a row for each scored run; `DECISIONS_NEEDED.md` lists every default taken and every reading awaiting a decision; `notes/` explains each part (`notes/ENGINE.md` for the engine).
+
+**How I worked with it.** My design decisions were made in my claude.ai chats (`prompt_history/claude-ai/`). Claude wrote the briefs for Claude Code from my decisions. Claude Code's sessions are in `prompt_history/claude-code/` and `session_logs/claude-code/`.
+
+| Path | What it holds |
+|---|---|
+| `session_logs/` | a copy of the exported Claude Code sessions (`claude-code/`) and their `INDEX.md` |
+| `prompt_history/claude-code/` | the exported Claude Code sessions: main sessions, worktree sessions and subagent sessions, scrubbed of keys |
+| `prompt_history/claude-ai/` | my claude.ai chat exports (`design-chat-claude-ai.txt`, `engine-chat-claude-ai.txt`, `orchestration-chat-claude-ai.txt`) |

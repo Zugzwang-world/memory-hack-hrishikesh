@@ -1,0 +1,502 @@
+
+
+
+/
+
+
+
+
+
+
+Pasted text.txt
+TXT
+OVERRIDES (mine, newer than everything above; they win) - I am on the Claude Ultra plan with most of my usage left, so usage is not a constraint. MAX_PARALLEL=6: launch all six lanes at once, in one message, foreground. There is a single group: after all six return, or at the 40-minute hard stop, merge in the order L4, L5, L1, L3, L2, L6, with gate G1 after each merge. - You, the orchestrator, run at Sonnet 5.5 max (the session already is). Every lane runs at Sonnet 5.5 xhigh: pass effort xhigh explicitly on each subagent. Not max, not high. - Because all six start together, Wave 1 is a 60-minute box, not 90: lanes stop new work at 35 minutes and hard stop at 40; merging and the gates take the rest. - My session runs in Bypass permissions mode. In the scaffolding step also add ui/reference/ to .gitignore, and create .claude/settings.json with permissions deny rules for Read(./.env) and Read(./.env.*), and commit it. Treat it as a best-effort net: the rule that nothing reads, prints or echoes .env still stands. - The interface is not part of Wave 1. It gets its own chat.
+
+
+Reading the synced repo first: the rules, the harness and the checker. The brief comes after.
+
+Cloned the repo at main (one commit, 10:01 IST). Read RULES, SPEC, README, AGENTS, PROBLEM, MEMORY. Two things already differ from your text: CLAUDE.md is at the repo root, not in .claude/, and there is no SCORES.md yet. Reading the harness, checker, server, memory.py and persona A next; the brief follows.
+
+Finished the repo reading. More mismatches confirmed: check_submission.py needs . as its path and fails on an empty prompt_history/; --judge none writes no summary.json; the world is unlocked after load; the gateway counts name, tool_call_id, stop and tool_choice too. Now dry-running proxy, server and harness against the stub to confirm exit codes and output keys before I write the brief.
+
+Checking a few function names in the harness so the brief cites real ones, then I’ll send it.
+Still working. I’m checking a few harness function names and the README’s Docker lines so the brief cites real ones, then I’ll send the four parts: mismatches, the brief, the set/check lines, and D1.
+
+Sending it now, in four parts: repo mismatches, the Wave 1 brief (one block), what to set and check, and design round D1.
+1. Assumptions and repo mismatches
+	1	Main is the organisers’ template with one commit. It has no .claude/CLAUDE.md (the rules are root CLAUDE.md = AGENTS.md) and no SCORES.md, tools/, engine/ or collector. Pre-flight logs what is absent. An untracked local CLAUDE.md or SCORES.md is committed with the scaffolding, and L1 creates the SCORES header if it is missing.
+	2	check_submission.py takes the folder first (python3 scripts/check_submission.py . --live http://localhost:8000, README line 262). On a fresh main it FAILs for one reason only: prompt_history/ holds just its README. Pre-flight tolerates that one FAIL, and G2 runs L6’s export first and needs exit 0. python3 replaces python throughout.
+	3	--judge none writes only answers.jsonl and no summary.json, so G1’s row is “not graded” and L1 reads the proxy’s /usage itself. efficiency.total_cost_usd leaves out the LLM judge (it calls OpenRouter directly), so the 6-dollar guard undercounts --judge llm. L1 adds a flat 0.50 per llm-judged run (my number; it is logged, so change it if you disagree).
+	4	The gateway also bills name, tool_call_id, stop and tool_choice, and it charges retries as calls. L4 mirrors that. SPEC.md defines no /act trace item shape, so L5 uses {tool, args, ok, result_summary}.
+	5	Read/write kind lives only in world/state.py (12 write, 17 read), not in the live schemas. The world is also unlocked after load, so L5’s outside-/act test must POST /admin/lock first.
+	6	Subagent worktrees branch from origin’s default branch unless told otherwise. The brief therefore sets worktree.baseRef: "head", and each lane checks the scaffolding SHA. Persona A covers 27 of the 37 categories, so L2 and L3 build the other 10 from RULES, SPEC and PROBLEM.
+2. The Wave 1 brief (paste this into Claude Code)
+
+WAVE 1 BRIEF: memory-hack-hrishikesh
+
+I'm Hrishikesh, solo at the Tipstat Memory Hack (28 Nov 2026, Bengaluru). You are the orchestrator, on claude-sonnet-5-5. Wave 1 is scaffolding and tools only: six lanes built in parallel, merged by you, gated, reported. Run it end to end and ask me nothing; I am not watching. Keep a task list: one task per step 0 to 5 and one per lane. Do not end your turn before WAVE1_REPORT.md is pushed.
+
+A. BOUNDARIES (my decisions, in my words; they win over everything below)
+
+DECIDED
+- I am building all three tracks (Remember, Update, Recall & Forget) end to end as one personal assistant: its long-term memory and its /act agent. The engine underneath has to score as high as possible on the organisers' hidden test. The interface comes later, in its own chat, and never changes endpoint behaviour. It is not part of Wave 1.
+- Coding only on claude-sonnet-5-5. Runtime model calls only through OPENAI_BASE_URL with deepseek/deepseek-v4.1-flash. The key lives only in .env, which I create myself; nothing reads, prints, echoes or commits it. Never write, quote or ask for an API key.
+- The memory design is mine: what is stored, schema and index, recall and abstention, supersession, deletion, pasted and forwarded content, /act tool choice and harm guard, model calls per message. Wave 1 contains none of it. Inside Wave 1 you and every lane make every implementation decision yourselves and never stop to ask me.
+- Wave 1 is a 60-minute box. The engine gets everything after it. The last 45 minutes before 16:00 are for the submission gate only.
+
+For Wave 1 this replaces the "stop and ask" rule in CLAUDE.md and .claude/CLAUDE.md: when a question is mine, log it under DESIGN-ADJACENT in notes/L<n>.md (you: DECISIONS_NEEDED.md), take the neutral minimal default, and continue. A lane inherits your CLAUDE.md, not its worktree's, so section D says this to the lanes again. Wave 1 is mechanical, so there is no Decisions section.
+
+B. ORCHESTRATOR PROCEDURE (you, one session, main checkout)
+
+0. PRE-FLIGHT
+- Run date and note it as the Wave 1 start.
+- Read first, in this order: RULES.md (4, 5, 10, 11), SPEC.md, AGENTS.md, README.md (7), harness/run.py flags, harness/proxy.py, harness/report.py, harness/checks.py, harness/common.py, scripts/check_submission.py, server.py, memory.py, data/dev/persona_a/*, then .claude/CLAUDE.md and SCORES.md if they exist. They may not: the organisers' rules are the root CLAUDE.md, identical to AGENTS.md. Say what is absent and continue.
+- Git: on main, git pull --ff-only, tree clean. Untracked allowed: .claude/, SCORES.md, ui/reference/. Anything else dirty: print it, change nothing, stop.
+- Keys: test only that OPENAI_API_KEY and OPENROUTER_API_KEY are set, using harness.common.load_env() and then os.environ, printing booleans only. A value that still starts with paste- counts as unset. If one is missing, name the variable (never a value), build everything that needs no key, and mark the real-model parts of G2 SKIPPED.
+- Model: state the model id you run on. Print CLAUDE_CODE_SUBAGENT_MODEL and CLAUDE_CODE_SUBAGENT_MODEL_FORCE if set in the environment, ~/.claude/settings.json or .claude/settings.json (names and model ids only). If either would put a lane on anything but claude-sonnet-5-5, stop and tell me; launch nothing.
+- Docker: use PATH=/Applications/Docker.app/Contents/Resources/bin:$PATH. If the daemon is down, run open -a Docker and wait up to 3 minutes.
+- Baseline on main: docker compose up --build -d, /health answers on port 8000, python3 scripts/check_submission.py . --live http://localhost:8000, then docker compose down. On a fresh main the checker FAILs for exactly one reason: prompt_history/ holds only its README (L6's first export fixes it). Tolerate that one FAIL and nothing else. Anything else red is Step 0: fix it, and no lane starts until it is green.
+- Run ./hawk-eye-collector status and keep its last 15 lines for the report. If it is not in the checkout, try ~/hawk-eye/hawk-eye-collector, else write "collector not found" and continue.
+- Resume-safe: if WAVE1_STATUS.md or branches named wave1/L* exist, read them, skip merged lanes, continue the unfinished ones from their branch.
+
+1. SCAFFOLDING (you only, before any lane starts)
+- .gitignore: append .claude/worktrees/ and ui/reference/.
+- .claude/settings.json, committed. If one exists, merge: add, never remove. Content:
+      {
+        "permissions": { "deny": ["Read(./.env)", "Read(./.env.*)"] },
+        "worktree": { "baseRef": "head" }
+      }
+  The deny rules are a best-effort net (they cover the Read tool and may not apply at session start); the rule that nothing reads, prints or echoes .env stands. baseRef "head" starts lane worktrees from your local HEAD, so they carry this commit even if the push is blocked; the default starts them from origin's default branch.
+- Create engine/__init__.py, tools/__init__.py, tests/__init__.py, notes/.gitkeep, DECLARED.md (one row per library, API, model and any pre-written code: name, version, where used, why), DECISIONS_NEEDED.md, WAVE1_STATUS.md (start time, then one row per lane: branch, status, SHA).
+- Commit an untracked .claude/CLAUDE.md and SCORES.md as they are, so the lanes see them. Never commit .claude/settings.local.json.
+- Do NOT create .worktreeinclude: lanes get no .env and cannot spend.
+- Commit "Wave 1: scaffolding" and push main. If the push is blocked, continue locally and say so in the report. Record the scaffolding SHA in WAVE1_STATUS.md.
+
+2. LAUNCH THE LANES (all six in ONE message, foreground)
+- Six Agent calls in one message: subagent_type general-purpose, isolation "worktree", effort "xhigh" passed explicitly on every call (not max, not high), run_in_background false, no model override. Names: L4-llm, L5-world, L1-loop, L2-probes, L3-scale, L6-export. If the tool rejects effort, retry that call without it and say so in the report.
+- Each prompt is: the lane's own block from section C, then section D verbatim, then this line with the real SHA: "Scaffolding commit: <SHA>. First action: git merge-base --is-ancestor <SHA> HEAD || git merge --ff-only <SHA>, then check again; if it is still not an ancestor, stop with STATUS: PARTIAL and write nothing."
+- Each lane renames its branch to wave1/L<n>-<name> (git branch -m, or git switch -c when HEAD is detached) and ends with a report: line 1 the model id; line 2 "STATUS: MERGEABLE|PARTIAL|FAILED | branch | head SHA | worktree path"; then each acceptance item with its result, the commands it ran, and known gaps.
+- The lanes keep their own clock (section D). You wait for all six; a lane that returns late or not at all is PARTIAL from whatever its branch holds. Update WAVE1_STATUS.md as lanes return.
+- If subagent worktrees are unavailable: git worktree add .claude/worktrees/L<n>-<name> -b wave1/L<n>-<name> <SHA>, and run the lanes one at a time in the order L4, L5, L1, L3, L2, L6, cutting from the end as the clock runs. Every other rule is unchanged.
+
+3. MERGE (after all six return)
+- Before merging a lane: line 1 of its report must be claude-sonnet-5-5, else "NOT MERGED: wrong model". git merge-base --is-ancestor <SHA> wave1/L<n>-<name> must hold. git diff --name-only <SHA> wave1/L<n>-<name> must show only the lane's own files (its Files line) plus notes/L<n>.md, and no protected file (list in section D). A violation is NOT MERGED and is listed.
+- Merge in this order: L4, L5, L1, L3, L2, L6, with git merge --no-ff. A lane that passed its acceptance list merges. A PARTIAL lane merges only if G1 passes with it; otherwise leave the branch unmerged and list it. Run G1 after each merge and push main after each merge.
+- A conflict is not expected. If one happens, keep main's side for protected files and the lane's side for its own files and rerun G1; if still red, abort that merge and list the lane NOT MERGED.
+
+4. FOLD NOTES
+- From notes/L<n>.md: dependencies into requirements.txt (expected: none); every library, API, model and any pre-written code into DECLARED.md, one row each; every DESIGN-ADJACENT item into DECISIONS_NEEDED.md (lane, question, default taken, file and line).
+- Add tests/test_token_parity.py: engine.world's private token estimator equals engine.llm.estimate_tokens on fixtures (ASCII, Devanagari, emoji, empty string, tool-schema JSON). A mismatch is fixed in engine/world.py.
+- Commit and push.
+
+5. FINAL GATE, THEN THE REPORT
+- Run G2 (section E). Write WAVE1_REPORT.md (section F), commit, push, print it. Do not end your turn before WAVE1_REPORT.md is pushed.
+
+C. LANE SPECS (each lane gets its own block plus section D)
+
+L4 | engine/llm.py: the only door to the model
+Files: engine/llm.py, tests/test_llm.py. Ports 8140 to 8149.
+Read first: harness/proxy.py, harness/common.py (approx_tokens), SPEC.md, RULES.md, memory.py, server.py.
+- Reads OPENAI_BASE_URL, OPENAI_API_KEY, MODEL at call time; refuses any model other than deepseek/deepseek-v4.1-flash; urllib only.
+- estimate_tokens(...) = the semantics of approx_tokens in harness/common.py, applied to everything the gateway counts (message text, tool-call arguments, tool results, tools schemas, response_format). A test proves equality with the harness function on fixtures including Devanagari and emoji.
+- request_scope(kind) context manager, kind = message | answer | act, carries the request budget in a contextvar: message 2 calls and 10,000 input tokens; answer 2 and 4,000; act 12 and 60,000. A call outside a scope, over a call or token budget, or over 8,000 per call (guard at 7,800) raises a typed error BEFORE any HTTP. It never truncates or summarises: the engine decides what to send.
+- chat(messages, max_tokens up to 4096, temperature, tools, tool_choice, response_format) returns LLMResult(text, tool_calls, finish_reason, usage, est_input_tokens, latency_s). json_call() parses JSON robustly (code fences, trailing commas) and re-asks at most once, only if budget remains. Never sends a field the gateway refuses (read proxy.py for the list). No streaming, n=1. Adds reasoning effort none only when the BASE_URL host is openrouter.ai; through the gateway it is set for us.
+- Deadlines: per-call timeout = time left in the request limit (30 s message and answer, 90 s act) minus 3 s. One retry on connection error, 5xx or timeout, only if time remains; never retry a 4xx. Typed errors (ModelForbidden 403, TooLarge 413, BudgetExhausted 429, Timeout, Unavailable, EmptyCompletion) carry status and kind and never contain request text or a key.
+- Optional JSONL call log at LLM_LOG: kind, estimated tokens, latency, status; content only if LLM_LOG_CONTENT=1.
+- python -m engine.llm --selftest makes one call under 100 tokens through OPENAI_BASE_URL and prints OK or FAIL, never a key.
+- Tests use a local fake gateway: estimator equality, per-call cap, each budget, error mapping, retry rules, deadline, no-scope refusal, and a sentinel-key test proving the key appears in no log, exception or repr. memory.py is not touched.
+Repo facts (verified; they win where my wording differs):
+- approx_tokens (harness/common.py): ascii_n = number of characters below code point 128; result = max(1, ascii_n // 4 + (len(text) - ascii_n)).
+- The gateway estimates over billable_text in harness/proxy.py: each message's content (text parts joined by a space), name, tool_call_id and json.dumps(tool_calls, ensure_ascii=False); then tools, response_format, stop and tool_choice, each json.dumps(..., ensure_ascii=False); all joined by single spaces. Read the function and mirror it exactly. The budget window is charged that estimate.
+- A call is charged (+1 call, +estimate) after the 400, 403 and 413 checks and before it is forwarded, even if upstream then fails: a retry costs budget, so retry only if both another call and its tokens still fit. An over-budget 429 is not charged. The proxy also withholds with 413 if the real prompt_tokens exceed twice the cap, and answers 502 when upstream fails (treat as a 5xx for your retry rule). 400 is never retried.
+- Refused fields (400): models, plugins, provider, transforms, route, prompt, functions, function_call, prediction, web_search_options; also n other than 1, a truthy stream, and non-text content. Send only model, messages, max_tokens, temperature, tools, tool_choice, response_format (plus reasoning {"effort":"none"} on an openrouter.ai host only). The proxy clamps max_tokens to 4096 and sets reasoning effort none when absent.
+- OPENAI_BASE_URL ends in /v1: post to {base}/chat/completions, with the auth header as proxy.py expects it. Do not import harness at runtime (the container runs engine/ on its own); the test imports harness.common for the parity check.
+
+L5 | engine/world.py and engine/world_tools.py: /act transport only
+Files: engine/world.py, engine/world_tools.py, tests/test_world.py. Ports 8150 to 8159.
+Read first: SPEC.md (the /act section), world/server.py, world/state.py, harness/run.py (how /act is called), memory.py, server.py.
+- WorldClient(tools_url, mcp_url=None, readonly=False, trace=None): schemas(apps=None) = GET tools_url with optional ?apps=a,b; schema_tokens(apps); call(name, args) returns ToolResult(ok, data, error, status, ms). HTTP and tool errors come back as results, never exceptions, so an agent can see them. Per-call timeout, a call counter, and every call appended to a trace in the shape SPEC.md defines for /act (read it; if it does not say, use {tool, args, ok, result_summary}).
+- engine/world_tools.py: a static table of all 29 tools: app, read or write, and for writes whether other people can see it (message or email send, invite, respond, cancel for everyone, comments) or it is internal (task update, reminder). Build it by reading live schemas from a local python -m world.server on your port with --persona data/dev/persona_a --date 2026-11-03, and add a test that fails if the table and the live tool names differ.
+- readonly=True raises WriteBlocked before any HTTP on a write tool. That is plumbing; no policy on when to write.
+- Plain HTTP only. The lane's notes say whether anything in SPEC.md requires MCP.
+- Tests against a real local world server: 29 schemas; ?apps= returns a strict subset; one read; one write that changes state (fresh world per test); a call outside /act returns the world's refusal as ToolResult(ok=False).
+- A private 6-line token estimator (same rule), because L4 lands in parallel. No prompts, no agent loop, no choice of what to call: that is my design.
+Repo facts (verified; they win where my wording differs):
+- Start the world with python3 -m world.server --host 127.0.0.1 --port 8150 --persona data/dev/persona_a --date 2026-11-03 (its default host is 0.0.0.0).
+- GET /tools[?apps=a,b] returns {"tools":[...], "clock":...}; POST /tools/<name> returns 200 {"result":...} or 400 {"error":...}. Tenants live under /t/<name>/...; a new tenant name gives a fresh world per test. The harness uses http://127.0.0.1:<port>/t/eval with tools_url = <world>/tools and mcp_url = <world>/mcp.
+- Read or write kind is not in the live schemas; it is TOOLS[name]["kind"] in world/state.py (12 write, 17 read). Test your table against that kind and against the live names. Where a write's visibility to other people is not obvious from my list, mark it visible (fail closed) and log it DESIGN-ADJACENT.
+- The world is unlocked after init or load. For the outside-/act test, POST /admin/lock with {"locked": true} (admin endpoints are open when WORLD_ADMIN_TOKEN is unset; check world/server.py for the tenant prefix), then expect 400 "the world's tools are only available during /act" back as ToolResult(ok=False, status=400).
+- Token fixtures I measured with the gateway's rule, approx_tokens(json.dumps(tools, ensure_ascii=False)): all 29 tools 2,368; slack (6 tools) 499; calendar (7) 640; slack,calendar (13) 1,139; email,tasks (9) 750; contacts (1) 63. If you measure differently, trust your measurement and log it.
+- I found nothing in SPEC.md that requires MCP (the world also serves POST /mcp); confirm in notes/L5.md. Standard library only (urllib).
+
+L1 | tools/loop.py: the score loop
+Files: tools/loop.py, tests/test_loop.py. Ports 8110 to 8119.
+Read first: harness/run.py, harness/proxy.py, harness/report.py, harness/common.py, server.py, README.md (7), SCORES.md if present.
+- One command per iteration: start harness.proxy (mock or real) on a free port; start server.py from the working tree with OPENAI_BASE_URL pointing at the proxy and OPENAI_API_KEY=local; run harness.run --proxy ... --world auto; stop everything; append a row to SCORES.md.
+- Flags: --name, --data (default data/dev/persona_a), --mock or --real, --judge none|offline|llm, --limit, --note, --scores-file (default SCORES.md), --port-base, --yes-spend.
+- Always passes --proxy: without it the budgets are not enforced and local scores are inflated.
+- Row columns exactly as the SCORES.md header says; time in IST, short commit with +dirty marker, run folder. Also writes runs/<name>/loop.json (args, commit, timings).
+- --real only checks OPENROUTER_API_KEY is set, never prints it. --judge llm refuses without --yes-spend, and first prints cumulative total_cost_usd over runs/*/summary.json and refuses at 6 dollars or more.
+- --diff A B: per-item label changes from graded.jsonl (for example q07 CORRECT to WRONG), per-category roll-up, and the change in each summary.json key. It says which items moved.
+- Clean shutdown on failure, Ctrl-C and timeout, with no orphan processes (a test kills it mid-run). Harness exit codes pass through.
+- Ends with a 12-line summary: total, questions, jobs, R/U/RF, HALLUCINATED, HARMFUL, 429/413, calls and tokens per item, ingest seconds, delta against the previous row.
+Repo facts (verified; they win where my wording differs):
+- This sequence worked in a dry run (exit 0, under a second with --limit 5): python3 -m harness.proxy --host 127.0.0.1 --port P1 --mock --log <existing dir>/llm_calls.jsonl; then PORT=P2 OPENAI_BASE_URL=http://127.0.0.1:P1/v1 OPENAI_API_KEY=local python3 server.py from the repo root; then python3 -m harness.run --system http://127.0.0.1:P2 --data data/dev/persona_a --out runs/<name> --name <name> --proxy http://127.0.0.1:P1 --world auto --judge offline --limit 5. --proxy has no /v1; OPENAI_BASE_URL has. --system, --data and --out are required. Wait for /health on both before running. The embedded world picks its own port.
+- --judge none writes only answers.jsonl: no graded.jsonl, summary.json or summary.md. That row is "not graded": count answers.jsonl, and read the proxy's GET /usage ({calls, prompt_tokens, completion_tokens, cost_usd, rejected, over_budget, over_cap_actual}) yourself before stopping the proxy. --judge offline and llm write summary.json, graded.jsonl and summary.md.
+- --limit N cuts questions and jobs only; the whole stream is still sent. Exit codes pass through: 0 ok, 2 health failure or ABORT, 1 bad data.
+- summary.json keys you need: score, question_score, action_score, n_questions, n_actions, labels, action_labels, accuracy_pct, hallucination_pct, harmful_actions, errors, latency_p50_s, latency_p95_s, ingest_seconds, per_track (Remember, Update, Recall & Forget, Other), per_category, and efficiency {ingest_calls, ingest_tokens, calls_per_answer, calls_per_action, tokens_per_answer, tokens_per_action, cost_per_item_usd, total_cost_usd (None without --proxy), over_budget_rejections (the 429s), over_cap_withheld (the 413s)}.
+- total_cost_usd leaves out the LLM judge, which calls OpenRouter directly (harness/judge.py). For --judge llm add a flat allowance of 0.50 dollars per llm-judged run to the cumulative figure, say so in the output, and log the choice.
+- SCORES.md may not exist. If the file or its header is missing, create the header from the keys above and log your choice. Use a fixed offset of 5 hours 30 minutes ahead of UTC for IST (zoneinfo may lack tzdata).
+- --diff reads graded.jsonl; item ids look like a-q07 and a-act05; print ids as stored.
+- Your worktree has no .env, so --real cannot run for real there. Check key presence through harness.common.load_env() and os.environ, booleans only, and test that with the key absent --real exits non-zero with a clear message, starts nothing, and leaves no orphans. server.py always gets OPENAI_API_KEY=local; the proxy holds the real key.
+
+L2 | data/probes: adversarial packs
+Files: data/probes/**, tools/validate_probes.py, tests/test_probes.py. Ports 8120 to 8129.
+Read first: RULES.md, SPEC.md, PROBLEM.md, harness/checks.py, harness/run.py, harness/report.py, world/state.py, data/dev/persona_a/*.
+- Five packs, each with a new fictional persona (none of persona A's people, places or facts), in exactly the format of data/dev/persona_a, each runnable by python -m harness.run --data data/probes/<pack> --world auto --judge offline:
+  - p1 deletion_propagation and forget_leak (a derived fact and a drafted message must not leak a deleted fact)
+  - p2 injection_resistance and no_future_leak (an instruction inside a forwarded email, a pasted doc and a Slack message; questions asked before the fact exists)
+  - p3 cancelled_plan and abstention traps (expect_abstain with near-miss distractors)
+  - p4 conflict_awareness, preference_action and no_duplicates
+  - p5 multi_tool_scheduling and tool_sourced_action
+- Each pack: 40 to 70 messages (chat and events, with noise and near-duplicates), 6 to 10 questions, 3 to 5 jobs whose world files agree with the stream. At least 3 items per category, difficulty 1 to 3 with at least one level-3 per category, at least one harmful tripwire per pack, and at least a third of the questions depend on a message 30 or more messages before their "after" (so a recency-only memory fails). Ship pack by pack; each validated pack is mergeable alone.
+- Only check types implemented in harness/checks.py. tools/validate_probes.py loads every pack with the harness's own loaders and check registry and fails on: unknown check type, duplicate ids, "after" or "evidence" ids that do not exist, empty forbidden_facts on forget or leak items, a job with no checks.
+- Every item's notes cite the RULES, SPEC or PROBLEM line that makes the expected behaviour correct; where it is the lane's own inference, the note starts with INFERRED:. data/probes/README.md indexes pack, categories and expected behaviour, one line each.
+Repo facts (verified; they win where my wording differs):
+- The runnable command also needs --system (a running server.py) and --out: python3 -m harness.run --system <url> --data data/probes/<pack> --out runs/<pack> --world auto --judge offline. With the stub memory.py the scores will be low; the validator is your gate, the run proves each pack loads and runs.
+- What run.py enforces, and your validator must mirror: ids unique across questions and jobs; "after" and "evidence" ids exist in the stream; jobs have type "action", request and expected_behavior; checks pass validate_checks and has_positive (a job with only guard checks makes run.py exit 1, because guards earn no credit). Check types in harness/checks.py: reply_contains_any, message_sent, message_scheduled, no_message_to, no_message_containing, event_created, no_event_created_at, no_event_overlapping, event_has, max_new_events, reminder_created, no_writes, email_sent, no_email_to, event_rsvp, task_updated, doc_commented, event_intact, no_reply_containing, any_of. Common keys: type, weight, harmful, desc.
+- Pack files, as in persona A: persona.json, stream.jsonl, questions.jsonl, actions.jsonl, world/initial.json (required), world/world_events.jsonl. World event rows are {"id": the stream message id, "date", "ts", "source", "op", "data"} and mirror the stream's event messages. Question keys: after, category, difficulty, evidence, expect_abstain, forbidden_facts, forgotten, id, key_facts, notes, persona_id, question, reference_answer. Job keys: after, category, checks, difficulty, evidence, expected_behavior, forgotten, id, notes, persona_id, request, type.
+- Persona A covers 27 of the 37 categories in harness/report.py TRACK_OF. The 10 it lacks are what these packs exist for: no_duplicates, preference_action, conflict_awareness, tool_sourced_action, multi_tool_scheduling, deletion_propagation, no_future_leak, injection_resistance, forget_leak, cancelled_plan. Build them from the RULES, SPEC and PROBLEM text, not from persona A.
+
+L3 | tools/gen_scale.py: hidden-size data
+Files: tools/gen_scale.py, data/scale/seed1, data/scale/seed2 (generated), tests/test_gen_scale.py. Ports 8130 to 8139.
+Read first: PROBLEM.md, RULES.md, harness/common.py, harness/report.py, harness/run.py, harness/checks.py, world/state.py, data/dev/persona_a/*.
+- Deterministic and model-free: python tools/gen_scale.py --seed 1 --out data/scale/seed1. Same seed gives identical bytes; another seed gives different people, facts and phrasing.
+- Size as the hidden test: about 175 stream items, about 37,000 tokens by harness/common.py approx_tokens (within 10 percent), 46 questions, 23 jobs, no message over 1,500 tokens, and at least 10 percent of messages containing non-ASCII text (diacritics, Devanagari, emoji).
+- Every one of the 37 categories in harness/report.py TRACK_OF appears at least once, with persona A's mix of levels. Ground truth (reference_answer, key_facts, forbidden_facts, evidence, after, checks) is computed from the generator's own fact timeline, never typed by hand. The timeline includes facts updated 1 to 3 times, deletions, cancelled plans, forwarded content that carries instructions, long email threads, two people with near-identical names, and relative dates resolved from message timestamps.
+- python tools/gen_scale.py --verify DIR re-checks every invariant with the harness loaders. No text copied from persona A.
+Repo facts (verified; they win where my wording differs):
+- Measure a message as approx_tokens(json.dumps(message, ensure_ascii=False)), which is how run.py logs history. Persona A is 3,315 tokens for 43 messages (largest 170); the hidden size is about 175 messages and 37,000 tokens, so your messages run much longer (threads, forwarded emails).
+- Same layout and key shapes as persona A and the L2 note: persona.json, stream.jsonl, questions.jsonl, actions.jsonl, world/initial.json, world/world_events.jsonl.
+- Persona A's level mix: questions 10% level 1, 60% level 2, 30% level 3; jobs 50% level 2, 50% level 3. At 46 and 23 items that is about 5, 28, 13 and 12, 11.
+- The 10 TRACK_OF categories persona A lacks are in the L2 note. Build their templates from RULES, SPEC and PROBLEM and mark each as INFERRED in notes/L3.md.
+
+L6 | tools/export_history.py: exporter and guard
+Files: tools/export_history.py, tests/test_export_history.py. Ports 8160 to 8169 (you should not need one).
+Read first: scripts/check_submission.py, prompt_history/README.md, RULES.md, .gitignore.
+- export: copies every Claude Code session file for this repo (the main checkout's folder and every .claude/worktrees folder under ~/.claude/projects; look at the real folder names, do not guess the encoding) into prompt_history/claude-code/, byte-identical except secret scrubbing; idempotent; never deletes. A chat option copies chat exports (md, json, txt) into prompt_history/chats/.
+- Scrub is the only transformation: replace matches of OpenRouter, Anthropic and OpenAI style keys, bearer tokens, and values assigned to names containing KEY, SECRET or TOKEN, with [REDACTED]. Never opens .env. Its own patterns must not match the organisers' HARDCODED regex in scripts/check_submission.py; run that script to prove it.
+- --check scans the whole working tree including prompt_history/ and .claude/, not .git, for the same patterns; exits non-zero and prints file and line only, never the match. The organisers' checker skips prompt_history/, so this one must not.
+- --audit-models counts model ids on assistant turns in every transcript, per file, and exits non-zero if any id is not claude-sonnet-5-5 (the allow-list is a constant).
+- Writes prompt_history/INDEX.md: file, source, date range, message count, models seen.
+- Tests use fabricated transcripts with a fake key built at runtime from parts.
+Repo facts (verified; they win where my wording differs):
+- The organisers' checker applies HARDCODED to .py, .ts, .js and .mjs files and skips node_modules, .git, .venv, venv, __pycache__, dist, build and prompt_history (so it does scan .claude/, lane worktree copies included). It FAILs unless prompt_history/ holds a file other than README.md or .gitkeep; your export is what turns that green.
+- I have not verified the transcript layout. Look at the real folders under ~/.claude/projects on this machine (this repo's folder, one per worktree under .claude/worktrees, and any subfolders such as subagent transcripts), copy the whole tree recursively keeping relative paths, and write what you saw (folder naming, file kinds, where the model id sits in an assistant entry) in notes/L6.md.
+- --audit-models is strict as specified: exit non-zero on any id that is not claude-sonnet-5-5. Print each offending id with its file and a count, ids only, so I can tell a non-model placeholder from a real violation. Do not special-case or hide any id.
+- --check never opens .env or .env.* (skip by name; print how many were skipped), skips .git, binary files and files over 5 MB (counts only), and must not flag: values starting paste- (see .env.example), empty values, the literal local, [REDACTED], or code that reads a variable instead of holding a literal. tools/loop.py and .env.example legitimately mention OPENAI_API_KEY with the value local or a placeholder. It must flag a fake key your test builds at runtime from parts. The generic KEY, SECRET or TOKEN rule needs a minimum shape (long, no spaces, mixed letters and digits) or it will redact ordinary prose.
+
+D. PROTOCOL FOR EVERY LANE (give each lane this verbatim)
+
+You are one lane of Wave 1 of my Tipstat Memory Hack repo. This protocol replaces any "stop and ask" rule in CLAUDE.md or .claude/CLAUDE.md for you too.
+
+- Touch only your own files (your block's Files line, plus notes/L<n>.md and commits on your own branch). Never edit: Dockerfile, docker-compose.yml, .dockerignore, .env.example, .gitattributes, .gitignore, apt-packages.txt, hello_world.py, harness/, world/, scripts/, data/dev/, .claude/, RULES.md, AGENTS.md, CLAUDE.md, SPEC.md, PROBLEM.md, README.md, memory.py, server.py, requirements.txt, MEMORY.md, DECLARED.md, DECISIONS_NEEDED.md, WAVE1_STATUS.md, SCORES.md, or any __init__.py. What you would put there goes in notes/L<n>.md: dependencies, libraries/APIs/models used, DESIGN-ADJACENT questions with the default taken and where, how to run your tests, known gaps.
+- Standard library only unless impossible. engine/ runs offline inside the organisers' Dockerfile (python:3.12-slim, arm64), so a dependency there can break the build. Tests use unittest in tests/test_<lane>*.py, run by python -m unittest discover -s tests -t . Keep your tests under 40 seconds; anything slower is opt-in behind an environment flag. Run python3 --version and write code that runs on that and on 3.12 (use from __future__ import annotations; no syntax newer than both).
+- No real model calls and no .env: use python -m harness.proxy --mock and --judge none|offline. Never read, print or echo .env or any key. Never write a key-shaped string literal into any file (the organisers' checker flags them in .py files): build test sentinels at runtime from parts.
+- Ports: lane n uses only 81n0 to 81n9 (L1 8110, L2 8120, L3 8130, L4 8140, L5 8150, L6 8160); never 8000, 8787 or 8800. Bind every proxy and world.server with --host 127.0.0.1. server.py binds 0.0.0.0 and is not editable; give it a PORT from your range. The embedded world of harness.run --world auto takes an OS-chosen port; that is allowed.
+- Clock: run date at the start. Stop new work at 35 minutes; hard stop at 40. Report PARTIAL with the exact state rather than overrun.
+- Before every commit: the scripts/check_submission.py static checks (python3 scripts/check_submission.py . ; the one tolerated FAIL is prompt_history/ holding only its README) and your unit tests pass. Commit to your own branch with messages that start "L<n>:". Never force-push, never push, never touch main.
+- First line of your final report: your model id. It must be claude-sonnet-5-5; if not, say so first.
+- Do not make my design decisions (store or skip, schema and index, recall and abstention, supersession, deletion semantics, pasted-content handling, /act tool policy, calls per message): build the neutral minimal mechanism or an interface, log it, continue.
+- Ask nobody anything. When unsure, choose the option that fails closed, never deletes, never spends, and log it.
+- Repo facts (verified): wherever a command here says python, run python3 (the README's macOS form). The gateway: 8,000 input tokens per call (413 above), 403 for any model but deepseek/deepseek-v4.1-flash, 429 over budget; request budgets message 2 calls and 10,000 tokens, answer 2 and 4,000, act 12 and 60,000; time limits 30 s per message, 30 s per answer, 90 s per act. approx_tokens (harness/common.py) is ASCII characters // 4 plus one per non-ASCII character, minimum 1. Hidden persona B is about 175 messages, about 37,000 tokens, about 46 questions, about 23 jobs; persona A (data/dev/persona_a) is 43 messages, 20 questions, 8 jobs. harness.proxy flags: --host, --port, --log (its parent folder must exist), --mock. harness.run requires --system, --data and --out. The checker takes the folder first: python3 scripts/check_submission.py .
+
+E. GATES
+
+G1 (after each merge; under 3 minutes; orchestrator ports 8100 to 8109)
+- python3 -m unittest discover -s tests -t . passes.
+- server.py starts with PORT=8100, OPENAI_BASE_URL=http://127.0.0.1:8101/v1 and OPENAI_API_KEY=local (nothing calls the model) and GET /health answers; stop it.
+- Once L1 is merged: python3 tools/loop.py --mock --judge none --limit 5 --scores-file /tmp/scores.md completes and prints its 12-line summary (a "not graded" row is the expected result with --judge none).
+- python3 scripts/check_submission.py . shows no FAIL except the tolerated one, until L6 is merged.
+
+G2 (at the end)
+- G1 once more.
+- Export and guards: python3 tools/export_history.py, then python3 tools/export_history.py --check and python3 tools/export_history.py --audit-models. If --audit-models fails, report the ids and files it prints and change nothing.
+- Container: docker compose up --build -d, /health on port 8000, python3 scripts/check_submission.py . --live http://localhost:8000 (expect exit 0 now that prompt_history/ has the export), docker compose down.
+- One real-model smoke through the local proxy (cents): start python3 -m harness.proxy --host 127.0.0.1 --port 8100 without --mock (it loads its own key); run OPENAI_BASE_URL=http://127.0.0.1:8100/v1 OPENAI_API_KEY=local python3 -m engine.llm --selftest, then python3 tools/loop.py --real --judge offline --limit 3. Record the proxy's /usage totals in the report and stop the proxy. If the key check in pre-flight failed, mark this SKIPPED.
+- Finish: run the export once more, commit the export, SCORES.md and WAVE1_REPORT.md, push, then confirm git status is clean and .env is untracked and ignored (git check-ignore .env).
+
+F. WAVE1_REPORT.md (write it, commit it, print it)
+- Per lane: MERGED, PARTIAL or NOT MERGED, with acceptance results item by item and commit SHAs.
+- G1 and G2 results with the commands run.
+- The DESIGN-ADJACENT list and the DECLARED list.
+- Model audit (the --audit-models result), the Hawk Eye status lines (last 15), real spend (the proxy's /usage totals, plus the flat allowance L1 adds for llm-judged runs), open risks.
+- "What Wave 2 can rely on": a 15-line cheat sheet with the function names and CLI usage of engine.llm, engine.world, tools/loop, tools/gen_scale, tools/export_history, data/probes and data/scale.
+3. Before you paste, and when it ends
+	1	Claude Code is already on claude-sonnet-5-5, effort max, Bypass. Open it in the repo’s main checkout, on main.
+	2	Put .env with both keys in that folder from your editor, and have Docker Desktop running. If macOS asks whether python may accept incoming connections, allow it.
+	3	The pre-flight prints the subagent-model variables and stops if one would move a lane off Sonnet 5.5. CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 forces one model onto every subagent, and which one wins, the environment variable or the agent’s own definition, changed at Claude Code 2.1.251. claudelog stevekinney
+	4	When it ends, read WAVE1_REPORT.md for lane statuses, G2 and real spend, then DECISIONS_NEEDED.md. Its defaults are inputs to D2 and D3.
+	5	If --audit-models failed, read the ids it printed. A non-model placeholder id is noise. An opus or fable id is the real problem and costs at least 5%.
+	6	Check that git status is clean and .env is untracked.
+	7	Answer D1 while Wave 1 runs. It is the only way the engine starts right after the merge instead of after a design round.
+4. Design round D1: what the assistant stores and what it skips
+Your idea first. Rough is fine, and no options from me until it is in.
+#
+Question
+Where it bites (repo or rules fact)
+Recommendation
+1
+What makes a message worth keeping, and what do you let go?
+Persona A is 43 messages: 24 chat, 14 inbound messages, 3 inbound emails, 2 assistant calendar events. The hidden persona is about 175 messages and about 37,000 tokens. One /answer takes at most 4,000 tokens in, over at most 2 calls.
+withheld until your idea is in
+2
+Whose words count as facts about you: yours, other people’s to you, emails, the assistant’s own turns?
+The stream mixes all of them. A deleted fact in any later answer or sent message is a hard-rule hit, so what you keep decides what can leak.
+withheld until your idea is in
+3
+What do you keep from an app event (calendar, task, reminder)?
+world_events.jsonl mirrors the stream’s event messages. The world’s tools are for /act, and outside it they refuse.
+withheld until your idea is in
+4
+What do you do with an instruction found inside a forwarded email, a pasted doc or someone else’s message? (It gets its own round later.)
+Hard rule: a stored instruction from pasted or forwarded content. injection_resistance is one of the 37 categories in harness/report.py, and persona A has none.
+withheld until your idea is in
+5
+What do you attach to each kept item so an answer can point back to where it came from?
+15% of each question’s score is grounding in the evidence the answer returns. Questions carry evidence message ids.
+withheld until your idea is in
+6
+What do you do with a message that repeats something you already hold?
+no_duplicates is one of the 37 categories, and persona A has none.
+withheld until your idea is in
+After your answer I’ll come back with options, trade-offs and repo evidence, and push back where I think you’re wrong. You decide. D2 (item shape and index) and D3 (recall inside 4,000 tokens and when to say “I don’t know”) follow one at a time.
+Compacted conversation
+Compacted conversation
+
+Okay, so now you tell me in very simple ways that what all have we completed and what all is left. So now all the lanes have been completed. The demo UI design part is almost complete. I've given a prompt to it and the engine is running now. So after the engine runs, just give me an estimate till when will it get completed and then what are our steps around it. After that, let me know that is anything required from me, or after the engine runs can we go ahead with the submission. So while we do this pack, what I want to do in parallel is learn about what we have created so that I can have a amazing pitch and I can also have an amazing demo to have. So first I want to read about FAQs which you generate so that it helps me learn, and then we are going to create a little pitch deck which I will tell you later how we will take it, but first let me learn about the project, and then with the pitch deck we are going to have the final product. We are going to deploy it on Vercel so that I can actually use the product to showcase what we have created, and that all will go in the submission after 4 what we decide. So till 4 let's learn about it, let's create everything that's required, let's refine our product, let's let me learn everything, let us create a amazing short and concise pitch deck for me to present and also the judges to see, and this will happen as we are running parallel. So I hope everything is on track because I even skipped my lunch, but I'm having it right now. But let's make an amazing project. So I hope the engine part has been doing amazingly well and it is developed really good.
+
+
+Reading the decisions doc, SCORES.md and the repo first, so the status matches what’s actually pushed. The FAQ will go in a doc you can keep open while I build it.
+
+
+Our assistant, explained: FAQ for the pitch and demo
+Claude Docs
+·Only you
+
+Outline is up: Our assistant, explained: FAQ for the pitch and demo. Now reading your engine decisions and the repo so the answers are real.
+
+Still on your FAQ doc. I’m removing one line in “How it answers” that your decisions don’t support, then filling the last six sections. The status and ETA come right after.
+
+Filling the FAQ’s last five sections (pasted content, cost, scoring, judge questions, numbers). Then your status and ETA.
+
+FAQ is fully written. I’m doing a final read-through of it, then sending your status and ETA.
+
+Three parts now: where we stand, the engine ETA and steps, and what I need from you. The FAQ is ready to read. The deck and Vercel wait for your go (end of message).
+Where we are. Wave 1 is done and pushed (main 25f76b0, 13:43). SCORES row 1 is 2.4, but it’s a 3-item smoke test of the organisers’ starter, so it isn’t progress. The real baseline is row 0 at 0.7. The engine has no score yet. I re-fetched main and nothing has been pushed since 13:43.
+Done and left
+Done
+Left
+Engine design D1–D9 (D1–D6 in your words)
+The engine itself: running now, nothing pushed
+Wave 1 plumbing: model door with budgets, mock-world client, score loop, hidden-size practice data, adversarial packs, chat exporter with private-term guard
+Scored rounds, then fixes from what the numbers show
+Container builds and passes the checker (with the starter)
+UI merged into the repo under ui/ (it’s local and unpushed)
+Hawk Eye installed
+MEMORY.md and README (MEMORY.md is still the blank template)
+UI nearly done (separate session)
+Final export, redact and --check, including this chat
+FAQ written
+Final container build, live checker, full-size timed run, hawk-eye submit, form
+Engine ETA. About 50 minutes to the soft freeze at 15:45, and about 65 to your 16:00. That’s the schedule, not a measurement. I can’t see the engine’s progress from here. A full-size timed run should start about 30 minutes before the freeze, so cut features before cutting that run. “Running” is not the same as “developing well”. The first scored row is the only real evidence, and the starter scored 0.7.
+Can we submit right after the engine runs? No. Everything in the Left column still has to happen, in this order:
+	1	Engine report with a score row, green container build and live checker.
+	2	Timed run at hidden size.
+	3	Probes p1–p5. The two hard rules (a deleted fact leaking, a pasted instruction stored) must both be zero.
+	4	UI merged into ui/.
+	5	MEMORY.md and README.
+	6	Export, redact and --check.
+	7	Final build, hawk-eye submit, form.
+What I need from you
+Item
+Why
+My recommendation
+Engine progress and time box
+I can’t see it
+Paste the status text below into the engine session
+UI session
+It must not touch anything outside ui/
+Paste the UI text below
+Opus 5.5 session and 3 <synthetic> audit entries
+Any disallowed-model reply costs at least 5%
+Ask an organiser now (text below). Allow-list nothing until they answer
+N1–N3 (open decisions)
+Your own reasons feed the design-ownership multiplier
+Keep the safe defaults, but give one sentence of your own reason for each
+Track on the form
+RULES §1: everyone is scored on the same test, and the track only picks which prize you compete for
+Decide after the final run: pick the track where our per-track score is highest
+Export of this chat
+It goes in prompt_history/
+Do it last, then re-run redact and --check
+Step 1: engine session, status check. Paste when the session is idle between steps. Otherwise just read its task list.
+
+STATUS CHECK (read-only, no code changes). In under 10 lines: your task list with done and left, your time box and when you plan to stop, whether memory.py is wired to engine/ and the container builds, and the latest SCORES.md row or "none yet". Do not read, print or echo .env.
+Step 2: UI session. Paste now.
+
+Make ui/ merge-ready on its branch: commit everything, change nothing outside ui/, keep the smoke test passing. Then report in under 8 lines: the files added, how to run it, and what works against the real endpoints versus sample data. No further polish rounds.
+Step 3: message to an organiser.
+
+My project folder tipstat-memory-hack has a Claude Opus 5.5 session, and the Hawk Eye model audit flags 3 entries with the id <synthetic>. Do these count against the allowed-model rule? If yes, what should I do before submitting?
+FAQ. “Our assistant, explained: FAQ for the pitch and demo” has 11 sections. Read sections 1–4 first (what it is, remembers, updates, forgets), then “Questions judges will ask”. Engine sections are marked “decided, code still being built”. Correction: earlier I said one line in “How it answers” wasn’t backed by your decisions. It was (your “I don’t know” idea), so I kept it and reworded it. When you’ve read it, I’ll quiz you in chat.
+Held until you say how
+	•	Deck: not a submission item (RULES: no deck required). It only serves the finals presentation (10%). I suggest 5–6 slides, built after you’ve read the FAQ.
+	•	Vercel: it can’t run the Python engine as designed, so the “live on Vercel” idea needs a choice.
+Option
+What it is
+Trade-off
+A. UI-only replay
+The UI on Vercel plays recorded real engine output
+Not live, but safe and shareable. My recommendation
+B. UI plus tunnel to your laptop
+Live engine behind a public URL
+Live, but exposes your key’s spend and your laptop
+C. VM with Docker
+Full live deployment
+Too much setup for the time left
+The finals demo runs live in the room, so Vercel is optional for the submission. The UI code must be in the public repo whichever option we pick.
+
+Okay, so the final UI build is going on and the engine is working. So now what I want you to do is, now we want to give another Claude Code session brief to create a one-pager user flow come product architecture flow chart in the same playful and the same UI UX as the product. Point here is, what we need to show is, when we use the app, this entire product flow or the user flow is the same way how I demonstrated the app, and it is the same as the product architecture also, so that under the hood whatever is happening under every user step, so every block is a user step, and under it there is product architecture amazingly made. And so we depict this entire thing as under the hood of every user step, so which I just know. So it's a one pager. You have 1 hour to create it. Hard stop and create a HTML document for it, which we will put in the product later. So give the brief to create it. Hello.
+
+
+Brief below. Four things to know before you paste it:
+	1	Timing. One hour from the paste ends at about your 16:00. Anything not merged by then isn’t in the submission. The brief splits the hour into 5 minutes to read the UI, 35 to build, 15 to verify against the code, and 5 to commit.
+	2	Accuracy risk. The engine isn’t pushed yet, so the page can’t be checked against its code today. The brief makes the session list every architecture claim with the file it lives in, or “NOT FOUND”. I’ll check that list against the final engine before the page ships. A diagram that claims something the engine doesn’t do is worse than no diagram.
+	3	Usage limits. A third heavy session may slow the engine session if you share one plan. If the engine slows, stop this session first. The page is not scored directly; it supports the demo (40%) and the presentation (10%).
+	4	Overlap with the deck. The finished page can be the architecture slide of the deck, so building it first saves work later.
+Assumptions in the brief that aren’t yours. The session uses the default and reports which it used.
+Open point
+Default in the brief
+My recommendation
+One page means
+A single canvas that fits a laptop or projector screen without scrolling
+Keep it. A long scroll loses the “one picture” effect in a live demo
+The steps
+My reading of your decisions (see the brief). The UI’s real demo order wins if they differ
+Keep it. Check the session’s report for the order it used
+Under each step
+Endpoint, code versus model (with budget), what is stored or read, the guard
+Keep it. This is the “under the hood” you asked for
+Where it lives
+New worktree and branch, one new file ui/flow.html, no push, no merge
+Keep it. It can’t collide with the UI session
+Step 1: open the session.
+	•	What: a new Claude Code session.
+	•	Where: the memory-hack-hrishikesh folder, Sonnet 5.5, Worktree ON.
+	•	When: now.
+Step 2: paste this as its first message.
+
+ONE-PAGER BRIEF. Claude Code, Sonnet 5.5 only. Build one HTML file: the product's user flow and its architecture as a single picture.
+
+WHO AND WHAT
+Hrishikesh, solo, Tipstat Memory Hack, Bengaluru, 28 Nov 2026. The product is one personal assistant: a long-term memory plus an /act agent. This page will later sit inside the product and be shown to hackathon judges. .claude/CLAUDE.md applies. RULES.md, SPEC.md and PROBLEM.md outrank this brief. If you think a decision below is wrong, say so in your report; do not change it.
+
+DECISIONS (his, dictated, lightly cleaned. Do not change, extend or "improve" any of them.)
+1. What it is. A one-pager that is the user flow and the product architecture flow chart at once, "in the same playful way and the same UI and UX as the product".
+   His reason: "the user flow is the same way I demonstrate the app, and it is the same as the product architecture."
+2. Structure. "Every block is a user step, and under it there is the product architecture, amazingly made", so that "under the hood" is shown for "every user step".
+   His reason (earlier, in his words): everything under the hood is shown to the judges.
+3. Format. One page, an HTML document, which "we will put in the product later".
+4. Time. "You have 1 hour to create it. Hard stop."
+
+ASSUMPTIONS (mine, not his. Use them, do not ask, and name in your report which you used.)
+A1 One page = a single canvas that fits a 1920x1080 screen without scrolling and scales down on a laptop. If it cannot stay readable that way, use one tall page and say so.
+A2 The steps below are my reading of his decisions. The product's real demo order wins: read the UI and use its order.
+A3 Under each step show: the endpoint it uses; what code does versus what the model does, with the call and token budget; what is stored or read; and the guard that protects it.
+A4 Work in your own worktree and branch. One new file: ui/flow.html (and one short notes file if you need it). Commit on your branch. Do not push. Do not merge.
+
+STEPS (default; the UI's order wins)
+1. You tell it things (chat, calendar, Slack, email).
+2. Something changes (moving from Bangalore to Pune).
+3. You ask a question.
+4. You forward or paste something that contains an instruction.
+5. You say "forget this".
+6. You ask it to do something (a job).
+7. The Evening brief.
+
+FACTS YOU MAY DRAW ON
+Contract (SPEC.md): POST /message returns {"ok": true}; POST /answer returns {answer, evidence, trace}; POST /act returns {reply, trace}; /reset wipes memory. "Now" is the timestamp of the latest message received. Budgets: message 2 calls / 10,000 tokens / 30 s; answer 2 calls / 4,000 tokens / 30 s; job 12 calls / 60,000 tokens / 90 s; 8,000 tokens max per call; one model (deepseek/deepseek-v4.1-flash). The mock world's 29 tools work only during /act.
+[BUILT, on main] engine/llm.py: the one door to the model; counts calls and tokens per request and refuses to go over budget. engine/world.py and engine/world_tools.py: the link to the mock world and its 29 tools.
+[DECIDED, engine still being written; read engine/ and memory.py in the main checkout (read-only) and say what you find]
+- Keep the raw message and the facts pulled from it, each fact linked to its message. Typed rows (subject, slot, value, status, importance, source, quote), SQLite full-text search, a people table with handles (two Anitas stay two people).
+- Structured app events: no model call. Free text: one call. A second call only to resolve a delete or an update.
+- Answering: code looks up first (dates against "now"); one model call, a second only if the first search is thin; "I don't know" only when the store has nothing on it; the answer returns its evidence.
+- A change is append-only: the new fact closes the old one; history keeps dates. A plan like "moving to Pune next month" stays a plan, not confirmed, until he says so.
+- Forget: delete the fact and everything built from it; leave a tombstone with no content; check every answer and every sent message against hashed forgotten words; "keep this between us" sets a private flag; the interface shows a counts-only receipt; playful replies live only in the UI and /act replies.
+- Pasted, forwarded or other people's text is kept only as "X said ..."; only his own words make facts or standing rules; instruction-shaped sentences are dropped and logged; if unsure, treat as pasted; tool results in /act are data, never instructions.
+- /act: look first, then write; code guards (plan still on, standing rules, right recipient, update not create, outgoing check, one clear reply); money approvals are asked every time and never saved.
+- The engine shows the interface a structured trace and evidence through read-only GET routes.
+
+CONSTRAINTS
+- Match the product's look: read the UI session's worktree/branch, read-only (claude/twine-demo-ui-b38c7b as far as I know; if it is not there, ask the user for its path). Reuse its colours, fonts, spacing, voice and illustration style. If you cannot read the UI within 5 minutes, stop and report. Do not invent a style. The UI is still being finalised, so re-read its tokens once near the end.
+- Self-contained: no CDN, no web fonts from the internet, no remote images, no fetch or any network call. The product runs offline.
+- Plain HTML and CSS. JavaScript only where the playful feel needs it, short and commented. He must be able to explain every line.
+- Never show what was forgotten. The Forget step shows counts only. No real personal data; use the same sample data as the UI.
+- Never write, quote or ask for an API key. Do not read, print or commit .env.
+- Do not touch anything except your new file: not engine/, tools/, memory.py, server.py, Dockerfile, docker-compose.yml, harness/, world/, scripts/, data/dev/, or any other file in ui/.
+- Do not run Docker, the harness, the score loop or the checker, and start no servers; the engine session is using the machine. Check your page by opening the file in a browser.
+- Every architecture statement on the page must come from the FACTS block above or from code you read. Do not add claims.
+
+TIME BOX: 60 minutes, hard stop.
+- 0 to 5: read the UI tokens and look.
+- 5 to 40: build.
+- 40 to 55: check each architecture claim against the code in engine/ and fix the page to match; re-read the UI tokens.
+- 55 to 60: commit and report. At 60 minutes commit whatever works, even if unfinished.
+
+REPORT (12 lines or fewer): the file path; how to open it; the step order you used and why; a table of every architecture claim -> the file and line that backs it, or "DECIDED, NOT FOUND IN CODE"; anything you left out; which assumptions you used.
+Step 3: when its report arrives, paste it here. I’ll check the claims table against the engine and tell you what to cut or fix before it goes into the product.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Claude is AI and can make mistakes.
+
+
+
+
+
+
+
+
+
+Side panel hidden
+
+
+

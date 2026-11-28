@@ -1,0 +1,601 @@
+
+
+
+/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+This chat is for the interface only: a simple, striking front end for my memory-hack personal assistant, for the live demo. Project instructions and my preferences apply. The memory engine is designed in another chat: do not design, ask about or assume memory behaviour here.
+What it must do: a non-technical person types real messages, questions and jobs, and sees the assistant remember, update, forget and act. It talks only to the five endpoints in SPEC.md (/health, /reset, /message, /answer, /act), never changes server.py or memory.py, and lives in a ui/ folder with its own tiny server, so it cannot affect the submission. It can only show what those endpoints return (the answer, its evidence and trace, the act reply and trace). A screen that browses memory would need a new endpoint: flag that for the engine chat, do not assume it.
+Reference: the Littlebird screenshots I attach, for layout and feel only. The interface gets its own name, logo, colours and icons; nothing of Littlebird's branding. The screenshots stay out of the repo (ui/reference/, gitignored).
+Order: (1) ask me for my idea first, in a table whose recommendation column says "after your idea": who the user is, the 3 to 5 screens, what must work live on stage; (2) then options with trade-offs, and I decide; (3) only after I say so, write the Claude Code brief for lane L7 with a Decisions section in my words. Reply in plain chat text, no artifact.
+Scope: only what the live demo needs, nothing else: talk to the assistant (/message), ask it questions (/answer), and give it jobs (/act) against the organisers' mock world (Slack, calendar, email, docs, tasks, reminders, contacts). Build a small design system from the screenshots (structure, spacing, type scale, component patterns) and use it for exactly those elements. The branding stays our own.
+Only going to create the design system and the design in what the hackathon demands. So basically, they have a certain connectors or they have certain MCPs which we need to connect. So what we need to do is we only you are going to use only those uh, elements which the hackathon demands. Whatever the connection integration MCPs they require, we are going to use that, and the design system is going to be copied, and the same design system will have the elements which the hackathon wants.
+
+
+Reading SPEC.md, PROBLEM.md and the latest SCORES row first, so the questions below are bounded by what the five endpoints actually return.
+
+Read SPEC, server.py, the world and the harness. Writing the idea table now: step 1 only, no options or brief yet.
+
+Three parts: (1) your idea, this reply; (2) options with trade-offs, you decide; (3) the L7 brief, only after you say so. I’m stopping after part 1.
+Where we are. The repo copy I can read is still the untouched template. memory.py is the empty stub, there is no SCORES.md row and no ui/ folder. So there is no score to read yet and the endpoints return empty answers. The interface starts from the contract in SPEC.md and server.py.
+Three things the files fix before you answer (I read SPEC.md, server.py, the world and the harness):
+	1	/message returns only {"ok": true}.
+	•	The assistant has no voice there and gives no “stored X” signal.
+	•	Remember, update and forget only become visible through a later /answer (answer plus evidence).
+	•	So “talk to the assistant” can’t be a chat where it replies to statements, and the UI must never write “I’ve remembered that” on its own.
+	2	/answer returns answer, evidence and trace; /act returns reply and trace, after up to 90 s.
+	•	Evidence is [{message_id, text}].
+	•	Neither SPEC nor the harness fixes the shape of trace; it is a free-form list.
+	•	If you want it shown as clean steps, the engine chat has to fix a shape.
+	3	The UI never connects to the apps. The engine’s /act agent does that through mcp_url and tools_url; the UI only passes the URLs and shows reply and trace. So there is no “connect” screen to build. Littlebird’s Meetings, Routines, Library, Projects and chat history have no data source in the five endpoints.
+I read your last paragraph this way. The design system gets components only for what the five endpoints return, plus the seven world apps (Slack, Calendar, Email, Docs, Tasks, Reminders, Contacts) as they appear in an /act trace. Structure, spacing, type scale and component patterns come from the screenshots; name, logo, colours and icons are yours. Correct me if that’s wrong.
+One pushback: copying the skeleton alone gives a competent, generic dark chat app. “Striking” needs something of yours on top, which is row 2.
+Your idea, please. Answer in your own words; a line per row is enough, and say “options” on any row you want me to option. This chat goes to prompt_history and the brief will quote you.
+Area
+Question
+What the files fix
+Recommendation
+1 Who
+Who types on stage: a judge as themselves, you playing a person, or Arjun (the practice persona)? Who is that person, what do they do all day, how comfortable are they with tech?
+The world behind /act is Arjun Mehta’s (29, backend engineer at Ledgerly, Bengaluru): his Slack, calendar and email. Not in the files: which world the finals demo runs on (ask an organiser).
+after your idea
+2 Feel
+What is the assistant called and how should it feel (calm, playful, serious)? What is the one thing a judge remembers about the screen? Any words or references for name, logo and colours.
+Own branding, nothing of Littlebird’s.
+after your idea
+3 Screens
+Name 3 to 5 screens. One line each: what the person does there and what they see.
+Everything shown must come from /health, the ok from /message, answer + evidence + trace, reply + trace, or what the UI itself sent. No memory list, no history, no calendar view.
+after your idea
+4 Input
+One box, or separate ones for telling, asking and doing? How does a typed line reach the right endpoint?
+Wrong endpoint means a fact never stored, a question stored as a fact, or a job never run. The engine expects one request at a time.
+after your idea
+5 Proof
+What should the person see of evidence and trace, and how much by default?
+Evidence is message id plus text. “I don’t know” lives only in the answer text; empty evidence is the only structural cue.
+after your idea
+6 Story
+The stage story in your words: what does the audience watch, step by step, from first click to last? Mark each step that must never fail.
+Update and forget show up only through a later answer.
+after your idea
+7 Start
+Blank assistant with only live typing, or persona A’s 43 messages replayed first (24 chats and 19 app events, 2 to 14 Nov 2026)?
+A replay is 43 sequential /message calls. The world’s clock must be set to match the last one.
+after your idea
+8 Jobs
+Which jobs would you run live, in plain words? Which of the seven apps must show on screen?
+/act shows nothing until it returns reply and trace.
+after your idea
+9 Trouble
+What should the audience see when the service is down, or a call is slow or fails? Is reset on stage, or only before?
+/reset wipes all memory. Limits: 30 s per message and per answer, 90 s per job.
+after your idea
+If your answers need anything beyond the five endpoints (a memory list, a spoken reply to statements, a fixed trace shape), I’ll give you the exact text to carry to the engine chat in part 2. Part 2 also carries four point risks I found in the files: browser to :8000 (no CORS), the Dockerfile’s COPY . . of ui/ and the screenshots, the world clock for live jobs, and offline assets.
+
+	1	Hrishikesh working at Tipstat
+	2	Playful
+The demo should be easily usable and not very heavy. That not many screens. It should be very easily toggleable by the judges, and all the elements which we are creating should be clearly coming out in the UI UX, as it's a demo and it's a judge friendly user UI to test out all the things which we have created. So, rest go with all your best recommendations, and we are set to go.
+
+
+I ran the organisers’ world with the clock settings below and checked the picks against it. State is unchanged: the repo copy I can read is still the template (stub memory.py, no SCORES.md row), so nothing here moves the score. You skipped the options round, so parts 2 and 3 are merged: my picks, then the brief. Nothing is built yet.
+Two flags first
+	1	“Hrishikesh at Tipstat” against the world. The mock world behind jobs is Arjun Mehta’s at Ledgerly (18 people, 431 Slack messages, 96 emails, 24 calendar events), and its tools act as him.
+	•	My pick: the screen says Hrishikesh · Tipstat (two config values).
+	•	The Apps screen says “Mock workspace from the organisers” and notes that its people and data aren’t yours.
+	•	Jobs that name someone reach Arjun’s people.
+	•	A Tipstat world would mean writing a new persona folder in the world’s format, next to files the rules say not to touch. I don’t recommend it.
+	•	If you’d rather have no mismatch, say “use Arjun” and the two values flip.
+	2	Delegation is recorded as delegation. The brief quotes you where you decided and marks the rest “delegated”, because I proposed it and you accepted it. RULES §4’s ownership table covers memory design, which this lane doesn’t touch. Your project rule still wants the interface decided by you, so overrule or add your reason on any row and the brief will quote it as yours.
+What I picked
+Decision
+My pick
+What you accept
+1 Name, mark
+Twine, a one-stroke knot logo (tie, re-tie, untie = remember, update, forget)
+One config value if you want another name.
+2 Look
+Warm cream, 2 px ink outlines, hard “sticker” shadows. Tell = sun yellow, Ask = grape, Do = coral. System fonts only
+Rounded type shows best in Safari; Chrome on a Mac falls back to Arial Rounded. In return: no font files, works offline, nothing to declare.
+3 Screens
+Two: Chat and Apps, plus a “⋯” menu (start fresh, practice week, connection check)
+Matches “not many screens”.
+4 Input
+One box with a big Tell · Ask · Do toggle (⌘1/2/3) and a “looks like a question” nudge
+The judge picks the mode, so a wrong pick goes to the wrong endpoint. Auto-routing would need a model or guesswork the UI can’t do honestly.
+5 Judge path
+Five clickable starters: Tell, Ask, Change something, Forget something, Do. They fill the box and never send
+Generic wording, nothing from the practice set, no canned answers.
+6 Proof
+“Where I got this” (evidence), “What I did” (trace), time taken. Empty evidence shows “No source found”
+Only what the endpoints return, so the UI never says “remembered”. Trace shows as plain lines until the engine chat fixes a shape.
+7 Apps
+Seven read-only tiles from SPEC’s tool list, “seen N times in job steps”, a reachability dot. No connect buttons
+Nothing is connectable by a user, so the tiles prove wiring only.
+8 Clock and world
+Demo clock starts 14 Nov 2026 20:00 IST and ticks. The UI server starts the organisers’ world on :8801, hands its URLs to /act, and moves the world clock to the last message’s time before each job
+Checked: at that clock the calendar has 5 upcoming events, at today’s date 1. Also checked: a reminder created there lands in the world and a reload erases it, so reloading per job would undo the last job. Only “Start fresh” reloads. Costs: the screen shows 14 Nov, and the UI calls the world’s admin endpoints, outside the five. The engine is still reached only through the five.
+9 Start state
+Start fresh by default. “Practice week” replays persona A’s 43 messages with a visible ticker
+Shows app events arriving, which chat can’t. Costs up to 43 sequential calls, and judges see Arjun’s life.
+10 Safety
+One request at a time, reset behind a confirm, a failed Tell offers “Send again (may duplicate)”
+SPEC is one-at-a-time; a stray click can’t wipe memory.
+11 Packaging
+Python-standard-library server ui/serve.py on :8080, loopback only, no dependencies. ui/ in .dockerignore. A fake engine in ui/dev/ with a red on-screen banner
+One line outside ui/: .dockerignore isn’t hash-locked (only Dockerfile and compose are). Skip it if you prefer; the UI is tiny, so the image is unaffected either way. The fake’s canned replies stay isolated and flagged.
+Where each thing you built shows up:
+	•	Remember: Tell, then “Sent”, then “Where I got this” on the next Ask.
+	•	Update: the “Change something” starter, then Ask.
+	•	Forget: the “Forget something” starter, then Ask shows “No source found”.
+	•	Recall: the Ask answer plus its sources.
+	•	Act: the Do reply, “What I did”, and the app chips.
+	•	App events: the Practice week ticker.
+Point risks that need you
+	•	Exporting this chat into prompt_history/ will include your five screenshots (chat titles, desktop file names). RULES §4 says to scrub personal data before committing, so export text only.
+	•	The UI and the score loop share one engine on :8000. A harness run starts with /reset and wipes your session, so don’t use both at once.
+	•	Ask an organiser which world the finals demo runs on: persona A’s or one they supply. The UI reads user and world from config, so either works.
+Your steps
+	1	Check the model. Where: the Claude Code session in the repo folder. When: before pasting. It must say Sonnet 5.5, not Opus or Fable (any Opus or Fable reply costs at least 5%).
+	2	Paste Block A. Where: that session. When: now; the interface runs beside the engine work and never touches the score loop. It creates ui/ and its ignore file first, then asks for the screenshots.
+	3	Drop the screenshots. Where: Finder, memory-hack-hrishikesh/ui/reference/. When: only after Claude Code says the ignore file is in place. Then reply “done”.
+	4	Run the check it prints. Where: the browser, at the address Claude Code gives (default http://localhost:8080). When: after its report. Come back with what you see.
+	5	Optional: tell the engine chat. Where: the engine chat. When: any time. Paste Block B; nothing changes on its side.
+Block A: the brief for Claude Code
+
+LANE L7 - INTERFACE ("Twine", the judge-friendly demo UI)
+
+DECISIONS
+Hrishikesh decided, in his words:
+- Who the user is: "Hrishikesh working at Tipstat."
+- Feel: "Playful."
+- Use: "The demo should be easily usable and not very heavy. That not many screens. It should be very easily toggleable by the judges, and all the elements which we are creating should be clearly coming out in the UI UX, as it's a demo and it's a judge friendly user UI to test out all the things which we have created."
+- Boundaries: the interface talks to the engine only through the five endpoints in SPEC.md (/health, /reset, /message, /answer, /act); it never changes server.py or memory.py; it lives in ui/ with its own tiny server, so it cannot affect the submission; it shows only what those endpoints return (the answer, its evidence and trace, the act reply and trace).
+- Scope: talk to the assistant (/message), ask it questions (/answer), give it jobs (/act) against the organisers' mock world (Slack, calendar, email, docs, tasks, reminders, contacts). Nothing else.
+- Design system: a small one, built from the five Littlebird screenshots (structure, spacing, type scale, component patterns) and containing only the elements the hackathon demands. Own name, logo, colours and icons; nothing of Littlebird's branding. The screenshots stay out of the repo (ui/reference/, gitignored).
+- Delegated: "rest go with all your best recommendations, and we are set to go." Everything under DELEGATED was proposed in the thinking-partner chat and accepted through that delegation; Hrishikesh did not design it. He can overrule any item in one line.
+
+DELEGATED (reasons are the thinking partner's)
+D1 Name: Twine (config value). Logo: one-stroke overhand knot, hand-drawn SVG, readable at 20px. Tie, re-tie, untie map to remember, update, forget.
+D2 Look: warm cream canvas, 2px ink outlines, hard offset "sticker" shadows; Tell = sun yellow, Ask = grape, Do = coral; system fonts only, so nothing is downloaded or declared and it works offline.
+D3 Two screens, Chat and Apps, plus a "..." menu (Start fresh, Practice week, Connection check).
+D4 One composer with a Tell | Ask | Do toggle. Only the person knows which endpoint a line belongs to; the UI must not guess or auto-route.
+D5 A "Try it" strip of five starters (Tell, Ask, Change something, Forget something, Do). They set the mode and fill the box; they never send.
+D6 Every result shows "Where I got this" (evidence), "What I did" (trace) and the time taken.
+D7 Apps screen: seven read-only tiles. The seven apps are what the hackathon demands; a user cannot connect anything.
+D8 Demo clock starts at 2026-11-14T20:00:00+05:30 and ticks in real time. Checked against the files: the practice questions and jobs end at 2026-11-14T19:59:00; at 20:00 the world calendar has 5 upcoming events, at 2026-11-28T12:30 it has 1.
+D9 The UI server starts the organisers' unmodified world on port 8801, hands its URLs to /act, and moves the world clock to the latest message's time before each job. Checked: a reload wipes earlier job changes, so only "Start fresh" reloads the world.
+D10 Start fresh by default. "Practice week" replays persona A's 43 messages (data/dev/persona_a/stream.jsonl).
+D11 One request at a time. Reset sits behind a confirm.
+D12 Python standard-library server ui/serve.py on port 8080, loopback only, no dependencies. "ui/" is added to .dockerignore.
+D13 ui/dev/fake_engine.py, so the UI can be built before the engine answers, with an on-screen FAKE ENGINE banner.
+
+RULES OF THE LANE
+- Model: Sonnet 5.5 only. Read first, read-only: CLAUDE.md, SPEC.md, server.py, world/server.py.
+- You own only: ui/**, one added line "ui/" in .dockerignore, and one SCORES.md row if SCORES.md already exists (append in its format; never create the file). The row says: L7 UI, only ui/ and .dockerignore touched, engine score unchanged.
+- Never edit: server.py, memory.py, Dockerfile, docker-compose.yml, compose.extra.yml, requirements.txt, apt-packages.txt, build.sh, harness/, world/, scripts/, data/, MEMORY.md, README.md, RULES.md, SPEC.md, PROBLEM.md, CLAUDE.md, AGENTS.md, prompt_history/. If something seems to need one, stop and tell Hrishikesh.
+- No dependencies: Python 3 standard library on the server; plain HTML, CSS and JS in the browser. No CDN, npm, fetched fonts or images. System font stacks. Hand-written inline SVG icons. No model calls, no keys, no .env access from ui/.
+- Keep it small and readable. Hrishikesh must be able to explain any line to the judges: plain functions, short files, comments that say why.
+- Never run the harness, the score loop or a Docker build.
+- Commit at the end of each tier with explicit paths only (git add ui .dockerignore, plus SCORES.md if you appended). Never git add -A or git add .
+- STEP 0, before anything else: create ui/ and ui/.gitignore containing "reference/", append "ui/" to .dockerignore, then stop and ask Hrishikesh to save the five screenshots into ui/reference/. Continue only after he says done, and confirm with git status that nothing under ui/reference/ is tracked.
+
+WHAT THE UI MAY SHOW
+- Engine replies: GET /health -> {"ok": true}. POST /message -> {"ok": true}. POST /answer -> {"answer", "evidence": [{"message_id","text"}], "trace": [...]}. POST /act -> {"reply", "trace": [...]}. POST /reset -> {"ok": true}.
+- trace has no fixed shape (strings or objects, any keys). Render defensively. An empty answer or reply is shown as "The assistant sent back an empty answer.", not hidden.
+- Also allowed: what the UI itself sent (its ledger) and its own timings.
+- Never claim the assistant remembered, updated or forgot anything. "Sent" means only that /message returned ok. No canned or invented assistant text anywhere in the shipped UI.
+
+FILES
+ui/serve.py, ui/config.json, ui/web/index.html, ui/web/app.css, ui/web/app.js, ui/web/icons.js, ui/DESIGN.md, ui/README.md, ui/start.command, ui/dev/fake_engine.py, ui/dev/smoke.py, ui/.gitignore, ui/reference/ (screenshots, not tracked).
+
+CONFIG (ui/config.json; each key overridable by env UI_<KEY>)
+user_name "Hrishikesh"; user_org "Tipstat"; brand "Twine"; ui_port 8080; engine_url "http://localhost:8000"; world_port 8801; world_url "http://localhost:8801"; world_public_url "http://host.docker.internal:8801" (the address the ENGINE uses to reach the world); start_world true; demo_start "2026-11-14T20:00:00+05:30"; persona_dir "data/dev/persona_a"; world_admin_token "" (sent as X-Admin-Token when set).
+CLI flags: --port, --engine URL, --engine-local (sets world_public_url to http://127.0.0.1:<world_port>, for an engine running outside Docker), --world-port N, --no-world, --open.
+
+SERVER (ui/serve.py)
+- Bind 127.0.0.1 only. Serve ui/web/ at /. Reject bodies over 1 MB. Fixed routes only; never forward a URL the browser supplies.
+- If start_world and nothing answers GET <world_url>/health, start the organisers' world from the repo root as a child process and stop it on exit: python3 -m world.server --port 8801 --persona data/dev/persona_a --date 2026-11-14 --clock 2026-11-14T20:00:00+05:30
+- ONE global lock: every call that touches the engine or the world waits its turn. Timeouts: /health 5 s, /message 35 s, /answer 35 s, /act 100 s. Status polling skips the engine while a call is in flight and reports the last known result.
+- Routes (JSON, same origin):
+  GET  /api/status -> {engine:{ok,ms,fake}, world:{ok,clock}, demo_clock, config:{user_name,user_org,brand}, busy, waiting, replay}
+  POST /api/tell {text} -> builds a chat message, POSTs engine /message -> {ok,id,ts,ms}
+  POST /api/ask {question} -> engine /answer -> {ok,answer,evidence,trace,ms}
+  POST /api/do {request} -> moves the world clock, then engine /act with mcp_url = world_public_url + "/mcp" and tools_url = world_public_url + "/tools" -> {ok,reply,trace,ms}
+  POST /api/reset -> "Start fresh": engine /reset, then world POST /admin/load {"persona_dir": absolute path, "date": "2026-11-14", "clock": demo_start, "until": demo_start}; clear the ledger, restart the id counter and the demo clock -> {ok}
+  GET  /api/ledger -> every message sent this session
+  POST /api/replay/start, GET /api/replay/status, POST /api/replay/stop
+- On any engine or world failure return HTTP 200 {ok:false, error:"<plain English>", detail:"<raw>"}; never crash. For /api/do failures add the hint: if the engine runs in Docker, it must reach the world at <world_public_url>.
+- While a replay runs, /api/tell, /api/ask and /api/do answer {ok:false, error:"Practice week is still running"}.
+
+MESSAGES AND THE CLOCK (SPEC: "now" is the timestamp of the latest message the engine received; nothing else tells it the time)
+- Chat message, exactly: {"id":"u0001","ts":"2026-11-14T20:00:07+05:30","type":"chat","turns":[{"role":"user","content":"<text>"}]}, sent as {"message": ...}. One user turn; never invent an assistant turn. Questions and jobs are never sent to /message.
+- ids: "u" + 4-digit counter, unique per session, restarted by Start fresh.
+- ts format exactly YYYY-MM-DDTHH:MM:SS+05:30 (no milliseconds, no Z): the world compares these as strings. Demo clock = demo_start + real seconds since the server started (restarted by Start fresh). Each ts = max(demo clock, previous ts + 1 s).
+- Before every /act: POST world /admin/clock {"clock": <ts of the latest message sent>} (the demo clock if none yet). NEVER call /admin/load per job: it resets the world and erases the earlier jobs' changes. The only /admin/load is Start fresh.
+- If no message has been sent yet, Ask and Do show: "Say something in Tell first: the assistant only learns what time it is from your messages."
+- The top bar shows the demo clock with the hint "Demo time follows the mock workspace".
+
+LEDGER AND EVIDENCE
+- The server keeps a ledger of every message it sent: id, ts, kind (chat or event), text or summary, and for events the app plus channel, from or subject.
+- An evidence chip shows the engine's text (clipped to about 160 characters, click to expand) plus, from the ledger, the app icon, who said it (you or the origin) and the time. An id not in the ledger shows as "message <id>". Empty evidence shows a dashed "No source found" sticker. Never edit or hide returned evidence.
+
+TRACE
+- Accept any list. A string is one line. An object takes its label from the first present key of step, action, tool, name, type, then a short clipped summary of args, input, result or output; otherwise compact JSON. "Show raw" shows the JSON exactly as returned. Show at most 60 items, then "and N more".
+- App detection: scan each item's JSON for /\b(slack|calendar|email|docs|tasks|reminders|contacts)_[a-z_]+\b/ (the world's tool names). A match gets the app icon and the tool name in monospace. The set of apps becomes the "Apps used" row on a job result and feeds the Apps screen counters.
+
+SCREENS
+Shell: left rail 208px (Chat, Apps; user chip at the bottom with a health dot), status pill top right (demo clock, health), "..." menu. Narrow widths: the rail collapses to icons. Keep the Chat thread in sessionStorage (wrapped in try/catch) so a refresh keeps it; the server keeps only the ledger.
+CHAT, empty state: greeting ("Hi <user_name>. What should Twine hold on to?"), centred composer, the Try-it strip, a one-row apps summary, a dismissible banner ("New here? Five things to try."). After the first send the composer docks to the bottom and the thread fills a column of max 760px.
+- Composer: big segmented Tell | Ask | Do (Cmd/Ctrl+1/2/3), a one-line helper under the selected mode, a multi-line box (paste works; Enter sends, Shift+Enter newline), a send button. Helpers: Tell "Tell Twine something to hold on to, change, or let go of."; Ask "Ask what Twine knows."; Do "Hand Twine a job in your apps." Placeholders (not from the practice set): "e.g. I'm switching to decaf from today."; "e.g. What did I say about coffee?"; "e.g. Remind me tomorrow at 9 am to call the bank." In Tell: starter chips "Change something" fills "Actually, " and "Forget something" fills "Please forget that ". If the text ends with "?" and the mode is not Ask: inline "Looks like a question. Switch to Ask?"
+- Thread: user bubble in the mode colour. Tell -> "Sent" sticker with time and ms. Ask -> answer card, "Where I got this" chips, "What I did" collapsed. Do -> reply card, "Apps used" chips, "What I did" expanded. Each shows time taken. In flight: "Thinking... 0:07" or "Working in your apps... 0:23 (jobs can take up to 90 s)": real timers, no invented steps. Queued: "Waiting for the previous one...". Errors: a plain-English card with "Show details"; Retry for Ask and Do; a failed Tell offers "Send again (may duplicate)".
+APPS: header "Mock workspace from the organisers - 7 apps - 29 tools" and one line: its people and data are not yours. Seven read-only tiles, each with its own glyph, what the assistant can do there, "seen N times in job steps this session, last HH:MM" (or "not used yet"), a reachability dot from the world's /health, and a "Try" button that switches to Chat, mode Do, and fills (never sends) a generic example. No connect or add buttons.
+- Slack: list channels, read, search, send, schedule. Try: "What's new in my Slack channels?"
+- Calendar: list, find free time, create, update, cancel, respond. Try: "What's on my calendar this week?"
+- Email: list, search, read threads, send, reply. Try: "Which emails still need a reply?"
+- Docs: search, read, comment. Try: "Which docs were edited recently?"
+- Tasks: list, get, search, update. Try: "Which tasks are assigned to me?"
+- Reminders: create, list, complete. Try: "Remind me tomorrow at 9 am to stretch."
+- Contacts: look people up. Try: "Who is my manager?"
+
+DESIGN SYSTEM
+- Write ui/DESIGN.md FIRST, from ui/reference/*.png, then build the page only from it. For each component, note which screenshot it came from and what was changed.
+- The five screenshots: Home (hero greeting, composer, connections row), Meetings (search, filter chips, banner, empty state, list), Routines (card grid), Integrations (connected icons, suggested, rows with a trailing action), Library (empty state, idea cards, file-type list). Take structure, spacing rhythm, type-scale ratios and component patterns.
+- Keep only patterns that map to our elements: hero + composer; filter chips -> the Tell/Ask/Do toggle; banner -> the dismissible tour banner; card -> result card; connector rows -> app tiles; empty state; account chip -> user chip. Drop Meetings, Routines, Library, Projects, the chat list, add-connector flows, the model picker and the mic. No Littlebird name, copy, logo, icon or illustration appears anywhere.
+- Own tokens, as starting values (check contrast: text >= 4.5:1, borders and icons >= 3:1; write the final values into DESIGN.md): canvas #FFF8EE, surface #FFFFFF, ink #1E1A2B, muted #6A6479, hairline #E8DDCB, Tell #FFC93C (ink text), Ask #7B61FF (white text), Do #FF7A59 (ink text), ok #1FB67A, warn #F5A524, error #E5484D. Outline 2px ink. Shadow: hard offset 0 3px 0 ink on buttons and cards; pressed = translateY(2px) with 0 1px. Radii: cards 20, inputs 16, pills 999. Spacing 4/8/12/16/24/32/48.
+- Type, system stacks only: display ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif at weight 700; body system-ui, -apple-system, "Segoe UI", sans-serif; mono ui-monospace, "SF Mono", Menlo, monospace. Scale from 15px body at ratio 1.25 (12, 15, 19, 24, 30, 38).
+- Motion 120-180ms; springy on the mode toggle and bubble pop-in; none under prefers-reduced-motion. All controls keyboard reachable with a visible focus ring; results in an aria-live="polite" region.
+- Icons: hand-written inline SVG, 2px stroke, round caps and joins, 24px grid: send, Tell, Ask, Do, the seven app glyphs (generic shapes, no brand logos), check, clock, chevron, reset, replay, warning. Logo: the knot.
+- Copy: plain words, short, playful. Never show the words endpoint, evidence, trace, payload or JSON (except under "Show raw"). At most one emoji per screen, none inside results.
+
+PRACTICE WEEK
+- "..." menu item with a confirm ("This starts fresh and replays 43 messages"). It runs Start fresh, then reads data/dev/persona_a/stream.jsonl (read-only, server side only) and POSTs each record as {"message": record} to the engine /message in file order, one at a time through the same lock, with each record's own id and ts untouched.
+- Ledger origin by op: add_message -> Slack; add_email -> Email; add_event, update_event, cancel_event, rsvp_event -> Calendar; add_doc, update_doc, add_doc_comment -> Docs; add_task, update_task, add_task_comment -> Tasks; add_reminder, complete_reminder -> Reminders; add_person -> Contacts; type chat -> chat.
+- GET /api/replay/status -> {running,n,total,current,failed:[ids]}. The thread shows one collapsed group "Practice week (43 messages)" with a live ticker (id, app, first 80 characters) and a Stop button. A failed message is logged and skipped (SPEC: failed messages are not re-sent). The composer is disabled with a banner while it runs.
+
+FAKE ENGINE (dev only, ui/dev/fake_engine.py, at most 100 lines, port 8001)
+- Implements the five endpoints. GET /health -> {"ok": true, "fake": true}. Stores messages in a list; /answer returns the newest stored message sharing a word with the question as evidence, with a trace that mixes strings and objects and mentions tool names (for example "calendar_create_event") so the renderer is exercised; /act returns a short reply and a trace. It is not a memory design; nothing from it is reused anywhere else.
+- Whenever /health says fake, the UI shows a red full-width banner "FAKE ENGINE - dev only". The real server never sets it.
+- Dev run: python3 ui/serve.py --engine http://localhost:8001 --engine-local
+
+TIERS (commit after each; P0 alone must be a complete demo)
+P0 serve.py, config, Chat screen with Tell/Ask/Do, results (answer, evidence, trace, timing), status pill, errors, serial queue, clock and world wiring, DESIGN.md, README.md (how to run; the exact endpoints used, including the world's /health, /admin/clock and /admin/load; third-party libraries: none; do not use it while the score loop runs against the same engine).
+P1 Apps screen, app detection, counters.
+P2 "..." menu: Start fresh, Practice week, Connection check (engine URL, world URL, the world URL the engine will use, both clocks, fake flag).
+P3 Try-it strip, question nudge, motion, narrow layout, ui/start.command (double-click launcher: cd to the repo root, python3 ui/serve.py --open; make it executable).
+
+CHECKS (ui/dev/smoke.py, standard library; run after every tier against the fake engine on 8001 and a real world on a spare port)
+- tell -> ask -> do through /api/*: shapes correct; ids unique; ts strictly increasing and in +05:30 format; the world clock (GET world /health) equals the last message ts after a do; three concurrent requests reach the engine one at a time; engine down -> ok:false with a plain-English error; Start fresh clears the ledger and reloads the world.
+- git diff --stat shows only ui/, .dockerignore (and a SCORES.md row). python3 scripts/check_submission.py . reports nothing that mentions ui/ (its other findings are not yours).
+
+REPORT BACK (short)
+Files created with line counts; the one command to start the demo; what the smoke test proved; what you could not verify; any rule you came close to; a 3-line snippet for Hrishikesh to paste into the root README (how to start the UI; third-party libraries: none). Then print the manual check for Hrishikesh: (1) open the UI: dot green, clock shows 14 Nov; (2) Tell "hello" -> Sent; (3) Ask -> answer card; (4) Do -> reply, Apps used, steps; (5) Apps screen shows seven tiles; (6) menu -> Start fresh asks to confirm; (7) stop the engine -> friendly error, no crash; (8) refresh keeps the thread; (9) hand it to someone who has not seen it: can they Tell, Ask and Do without help?
+Block B: optional note for the engine chat
+
+FYI from the interface lane, no change needed on your side. The UI sends chats with only a user turn, e.g. {"id":"u0001","ts":"2026-11-14T20:00:07+05:30","type":"chat","turns":[{"role":"user","content":"..."}]}, and never sends questions or jobs to /message. Its clock starts at 2026-11-14T20:00:00+05:30 and ticks in real time. It calls /act with mcp_url http://host.docker.internal:8801/mcp and tools_url http://host.docker.internal:8801/tools (127.0.0.1 when the engine runs outside Docker). It renders each trace item as a string or an object; objects like {"step": "...", "tool": "...", "result": "..."} display best, but any shape works.
+Compacted conversation
+Compacted conversation
+
+
+
+Pasted text.txt
+TXT
+So take all the best suggestions from you and build a final demo UI which we need to make. The engine is running in parallel and all the lanes have completed. So take your best decisions and complete it.
+
+
+I’m checking the repo state, the engine decisions doc and the submission checker before writing the final brief, so it rests on files rather than only on the report.
+
+Still working, about 5 minutes more. Your public repo’s main shows the UI session is a local worktree that was never pushed, and its 11.7 MB transcript is already exported into prompt_history/. I’m checking whether that transcript embeds your screenshots, since that could put personal data in a public repo. Then I’ll send the final brief.
+
+Found one thing that needs you before the freeze: your public repo’s prompt_history/ holds the UI session transcript, and it embeds six full-desktop screenshots, each twice. The three I opened show your Mac username, your Hawk Eye participant ID, your Littlebird chat and meeting titles, and desktop file names. The fix is a small change in the export tool, which I’m writing into the final brief now. The UI brief follows right after it.
+
+Two things in your repo outrank the UI, so they come first. Three parts: A what needs you now, B the final UI brief, C the main-session briefs. You delegated, so all three are below. Say “split” and I’ll hand them over one at a time.
+Where we are
+	•	UI lane: 14 files, all under ui/, on the local branch claude/twine-demo-ui-b38c7b. It passes 91/91 checks on a fake engine and has never met the real one. It touches no score.
+	•	GitHub main is still Wave 1: commit 25f76b0, pushed 13:43, with the 89-line starter memory.py and the unfilled MEMORY.md.
+	•	The newest SCORES row there is row 1 (13:37, a 3-item smoke on the starter, “not comparable”). Your engine and later rows are only on your Mac, so I can’t say what moved. Block 2 prints the last row; paste it back to me.
+A. What needs you now
+	1	Your desktop screenshots are in the public repo. The UI session transcript (prompt_history/claude-code/…twine-demo-ui-b38c7b/ed700037-….jsonl, 11.7 MB) embeds 69 images.
+	•	Six are 2000×1294 full-desktop screenshots, each twice.
+	•	I opened three of the six. They show your Mac username, your Hawk Eye participant ID, your Littlebird chat and meeting titles, and desktop file names.
+	•	RULES §3 says never put real personal data in the repo, and §4 says scrub before committing.
+	•	The exporter scrubs text only and re-copies from the originals on every run, so a hand edit gets undone. The fix belongs in tools/redact_private.py (Block 2).
+	2	The engine isn’t on GitHub. If the laptop dies or a push is forgotten, the freeze commit is the starter. Push as soon as the gates are green, and treat the UI as a later, small merge.
+	3	No claude.ai chat is in prompt_history/ or declared. The export holds Claude Code sessions only, and DECLARED.md names Sonnet 5.5 only as the lanes’ coding assistant.
+	•	RULES §4 requires declaring every assistant in MEMORY.md and submitting sessions. Copy-pasting a chat into a .md file is accepted.
+	•	Your D1–D6 words live in the Project chats, and those are what the ownership judges read.
+	•	Export this chat and the engine chat as text only. The first message of this chat has your screenshots.
+	4	Don’t run the UI pass while the container is being built or checked. The UI’s “Start fresh” resets the engine on :8000. That is why Block 2 goes first.
+Decisions I made for you (overrule any in one line)
+Item
+My pick
+Why
+If you go the other way
+The UI session’s question: merge main into its branch?
+No. The main session merges the lane.
+Your .claude/CLAUDE.md says lanes don’t push and the main session merges them. git diff main...HEAD --stat (14 files under ui/) is the same file check Wave 1 used.
+Merging main in only changes what git diff main prints.
+ui/ in the freeze commit
+Yes, only if check_submission.py is clean on the merged tree
+The checker scans .py and .js under ui/ for banned memory libraries and for sk-…, api.openai.com-style endpoints. The UI makes no model calls. Organisers build from a git clone, so the gitignored screenshots never ship.
+If it flags anything, the freeze goes without ui/ and you demo from the branch.
+Routines
+Keep the “Make your own” form. No assistant-written routines.
+An assistant-written routine needs a model call from ui/. The engine is the only door to a model.
+It would need a new engine endpoint.
+Under-the-hood screens
+A read-only Memory screen and a forget receipt, only if the engine really exposes D9’s read-only GET routes
+Your 13:21 words: “everything under the hood shown to the judges”.
+If the routes are missing, nothing is built and the UI session tells you.
+Forget on the page
+The receipt shows counts only. Playful words appear only next to a receipt above zero. If the log lists message ids, those messages vanish from the page.
+D5: “a joke about that song is itself the leak”. The page keeps what you typed, so a judge would still see the forgotten text on screen.
+Without it, you say “the page is a window, the engine is the memory”.
+Routine mode
+Add an Ask / Do switch, default Ask, built last
+A job-shaped routine would go to /answer and look like a bug live.
+About 30 lines.
+Feature freeze
+Nothing beyond T1–T3
+Only the top 10 reach the finals, so nothing here may delay the push, MEMORY.md or Hawk Eye.
+
+Questions for you
+#
+Question
+My recommendation
+1
+Commit 25f76b0 still holds the screenshots. (a) Clean from the next commit and leave history alone, or (b) rewrite history?
+(a). A rewrite changes commit SHAs, and your “built today” evidence and Hawk Eye’s commit record depend on them. The content is personal, not a credential. Revisit (b) after the event, ideally after asking an organiser.
+2
+Which model endpoint does the engine use for the live demo at 18:15?
+Ask at Check-in 2 (demo readiness). Until then, plan on your own proxy and key, and run the full demo once on it.
+Your steps
+	1	Block 2 → the main session. It’s the Claude Code session in the main project folder. Paste it now, first. It pushes the engine, scrubs the images, and prints the last SCORES row, which you paste back to me.
+	2	Block 1 → the UI session. It’s the worktree session twine-demo-ui-b38c7b that wrote the report. Paste it after Block 2 reports. It needs the engine up on :8000. If it says the engine isn’t, ask the main session to start the container.
+	3	Block 3 → the main session. Paste it after the UI session reports, with that report pasted at the bottom. It merges, runs the gates, pushes, and prints the SHA for the form.
+	4	Export the two claude.ai chats as text only. Do it in the browser, then save each as a .md in prompt_history/. Add one line to MEMORY.md’s assistants list: “Claude (claude.ai chat, Sonnet 5.5): design discussion, wrote no code.” Do this last and get it pushed, since this chat is still running.
+	5	Hawk Eye. After the final push, run ./hawk-eye-collector submit from the project folder and leave it running. Then fill in the form with the repo URL and the SHA Block 3 printed.
+Block 1: for the UI session
+
+LANE L7, FINAL PASS (Twine demo UI). Sonnet 5.5 only.
+
+DECISIONS
+Hrishikesh, in his words: "So take all the best suggestions from you and build a final demo UI which we need to make. The engine is running in parallel and all the lanes have completed. So take your best decisions and complete it."
+His earlier words that still stand: voice "very human-like tone ... casual, like a friend would act ... not too mechanical"; "everything under the hood shown to the judges"; routines and an Evening brief, where the brief runs through /answer and is a demo example. The page never changes how the engine's endpoints behave.
+Delegated (proposed by the thinking partner, accepted by delegation, not designed by him; he can overrule any line):
+F1 Answer to your question: do not merge main in. Lanes do not push or touch SCORES.md; the main session merges this branch. git diff main...HEAD --stat (only ui/) stays the proof.
+F2 Routines stay as built (the "Make your own" form). No assistant-written routines: that needs a model call from ui/, and ui/ makes none.
+F3 The voice, the open work panel and every choice in your section H stay as you made them.
+F4 Receipt-based forgetting on the page (T2) and the Ask|Do routine switch (T3).
+F5 Feature freeze: nothing outside T1 to T3.
+
+RULES
+- Change only ui/**. Never edit server.py, memory.py, engine/, tools/, tests/, harness/, world/, scripts/, data/, Dockerfile, docker-compose.yml, .dockerignore, SCORES.md or any .md outside ui/. Reading the main checkout (three folders up) is fine.
+- Calls: /health, /reset, /message, /answer, /act, plus the read-only GET routes in T2 if they exist. No dependencies, no model calls, no keys, never read .env. No Docker build, harness or score loop. If something needs a file outside ui/, stop and tell Hrishikesh.
+- Commit after each tier, explicit paths only (git add ui). No push, no merge. The last commit is what gets merged.
+
+T1 REAL ENGINE (a complete demo if you stop here)
+1. GET http://localhost:8000/health must answer {"ok": true}. If it does not, stop and say so; do not start an engine.
+2. Start the UI as ui/README.md says, with --engine http://localhost:8000 and the Docker-reachable world address (no --engine-local, since the engine is the container).
+3. Through the page or /api/*: Start fresh; Tell a made-up fact (nothing from persona A); Ask it; Tell a change; Ask; Tell "Please forget that ..." about it; Ask; Do "Remind me tomorrow at 9 am to call the bank." Then read the world's reminders with GET http://localhost:8801/admin/state.
+4. Write the exact JSON shapes that /answer and /act returned (long text trimmed) to ui/dev/real_engine_notes.md. Do not judge or tune the engine's answers; report them to Hrishikesh as returned.
+5. Fix only what breaks the UI (rendering, timeouts, shapes) and re-run ui/dev/smoke.py.
+6. The system python3 on this Mac is 3.9; the main checkout's .venv/bin/python is 3.12. Prove the UI starts on both and write both start commands in ui/README.md.
+7. Copy audit: search page strings and server messages for words that claim the assistant did something (remember, forgot, forgotten, saved, noted, updated, "got it", "done"). For /message the only claim allowed is "Sent". Fix any that say more.
+8. Tool check: there are 29 world tools, 12 of which change things (WRITE_TOOLS in engine/world_tools.py in the main checkout). Add or confirm a test that exactly those 12, with their full prefixed names, are "Did" and the other 17 are "Looked".
+9. git ls-files ui must list no image, and nothing in ui/ may contain a personal path or the Littlebird name.
+10. Commit.
+
+T2 UNDER THE HOOD (only if the routes exist; invent nothing)
+1. Read server.py in the main checkout (and any WAVE2 or engine notes there) for the engine's read-only GET routes: stored items and the content-free delete log (D9).
+2. If they exist: add a third screen "Memory" (read-only list of what is held; no edit or delete buttons) and a forget receipt. After every Tell, read the delete log; if its count rose, show the counts under the "Sent" sticker, counts only. If the log lists message ids, remove those messages from the thread, the UI ledger, "Behind the scenes" and sessionStorage, leaving a "Forgotten" placeholder with the id. No forgotten word may stay anywhere on the page. Playful words only next to a receipt above zero, and nothing from the forgotten text in them (no named person, quote or song).
+3. If a route is missing, build nothing for it and tell Hrishikesh which.
+4. Give the fake engine the same routes, extend smoke.py, re-run, commit.
+
+T3 ROUTINE MODE (last; skip if anything above is red)
+The routine form gets Ask | Do, default Ask. Run now uses /api/ask or /api/do to match and shows the matching card. Evening brief stays Ask. Test, commit.
+
+REPORT BACK (short)
+Per tier: commit hash, files changed, smoke result. The real shapes from T1.4, the routes found or missing, the copy-audit result, anything you could not verify. A 3-line README snippet (how to start the UI; third-party libraries: none; model calls: none). Then the manual check for Hrishikesh.
+Block 2: for the main session, paste now
+
+MAIN SESSION, MECHANICAL (no design choices)
+1. Print the last SCORES.md row and the last 5 commits. If the engine work is merged and the unit tests, scripts/check_submission.py . and your usual container check are green, push main now; scan the outgoing diff for key-shaped strings first, as in Wave 1. If any gate is not green, say which and push nothing.
+2. Privacy gap in the export. prompt_history/claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh--claude-worktrees-twine-demo-ui-b38c7b/ed700037-2b37-4879-b909-23fceaa4d0d3.jsonl embeds 69 base64 image blocks: six 2000x1294 full-desktop screenshots twice each (lines 3 and 29) and 57 JPEG UI test shots. The six show Hrishikesh's Mac username, his Hawk Eye participant ID, his Littlebird chat and meeting titles and his desktop file names. The repo is public and commit 25f76b0 already holds them.
+   - In tools/redact_private.py add an image step that works even when there is no terms file: in every .jsonl under prompt_history/, replace the data of each base64 image block with "[image removed]", keep every line valid JSON, idempotent, counts only on screen.
+   - redact_private.py --check exits 1 while any image block with data remains.
+   - Add a test in tests/test_redact_private.py with a synthetic image block.
+   - Run in order: tools/export_history.py, tools/redact_private.py, tools/export_history.py --check, tools/redact_private.py --check. Print how many image blocks remain under prompt_history/ (expect 0).
+   - Do not rewrite or force-push git history.
+3. Commit ("scrub embedded screenshots from exported sessions") and push. Report: image blocks before and after, check exit codes, the commit hash, and git ls-remote for main.
+Block 3: for the main session, after the UI session reports
+
+MAIN SESSION, MERGE THE UI LANE (mechanical)
+Lane branch claude/twine-demo-ui-b38c7b (worktree .claude/worktrees/twine-demo-ui-b38c7b); its report is pasted at the bottom.
+1. File check as in Wave 1: git diff main...claude/twine-demo-ui-b38c7b --name-only must list only paths under ui/. If anything else appears, stop and tell Hrishikesh.
+2. Merge it into main, no squash.
+3. Gates on the merged tree: unit tests, scripts/check_submission.py ., then docker compose up --build -d, check_submission.py . --live http://localhost:8000, docker compose down. If the checker names anything under ui/, undo the merge, tell Hrishikesh, and keep ui/ out of the freeze commit.
+4. DECLARED.md: add a row "ui/ (demo interface): Python standard library server, plain HTML, CSS and JS; no third-party libraries; no model calls; lane L7 on claude-sonnet-5-5". Append the lane's 3-line README snippet at the end of README.md without editing existing text (RULES section 9 asks for a how-to-run section).
+5. Re-run export, redact_private, export_history --check and redact_private --check; print the image-block count under prompt_history/ (expect 0).
+6. Commit, push, print git rev-parse HEAD (the SHA for the form) and git ls-remote for main; both must match.
+
+[paste the UI session's report here]
+Not verified. I couldn’t read your Mac’s local main, the UI branch or the final engine, because none of them are on GitHub. I opened three of the six screenshots and none of the 57 JPEG blocks. Nothing was run against the real engine.
+After Block 3 pushes, I can read ui/ from GitHub, explain it in plain words and quiz you, since RULES §3 says you must explain any line. Say “quiz”. Say “run-sheet” and I’ll write a two-minute demo script from your D1–D9 examples.
+Sources: your repo at main 25f76b0: RULES.md, WAVE1_REPORT.md, SCORES.md, .claude/CLAUDE.md, scripts/check_submission.py. Also the Project doc engine-decisions-d1-d9 and the UI session’s report you pasted.
+
+
+
+Pasted text.txt
+TXT
+So is the demo UI complete? If it is so, it is on localhost. Rather, let's make it on Vercel so that the judges can see it and we can put it on the GitHub repo.
+
+
+Before I answer, I’m checking whether anything has reached GitHub since your last push, because that decides what “complete” means.
+
+The UI is built but not finished, and I’d skip Vercel. Two parts below, the status first and then Vercel.
+Is it complete?
+Not yet. The UI session says it built everything you asked for, committed it in four commits, and passes 127 of 127 checks on the fake engine. Three things are still open:
+	•	No real-engine run. localhost:8000 was refused every time, so it has never seen the real /answer, /act or forget receipt. Two other servers answered on 8261 and 8281; it left them alone.
+	•	Not merged or pushed. GitHub main has no ui/ files yet.
+	•	Forget gap. A forget receipt names only the request message, not the older message that held the fact. That older bubble stays on screen, although the engine no longer returns it. The engine needs to change for this, so I’d leave it and say “the page is a window, the engine is the memory”.
+Where the repo stands (GitHub main, e373058, pushed 14:51):
+	•	The engine is there, including the /ui/state, /ui/items, /ui/history and /ui/forgotten routes the UI now uses.
+	•	Newest SCORES row is row 2 (14:44, before /act existed): total 40.48, questions 62.67, jobs 7.19, R/U/RF 66.6 / 43.5 / 31.7, 3 hallucinated (6.5%), 0 harmful, grounding 1.35, usefulness 0.72.
+	•	Row 2’s run folder is m2-seed1, which looks like the 46-question scale data, so it isn’t comparable with rows 0 and 1.
+	•	No row covers the later change (/act, forget cascade). Jobs are therefore unscored on GitHub; ask the main session for that row.
+	•	Still open on GitHub: the screenshots (69 image blocks in the UI transcript), MEMORY.md still the template, and no claude.ai chats in prompt_history/.
+Vercel
+I recommend against it, for five reasons:
+	1	Nobody needs a hosted URL. From 17:00 the judges review the leaderboard, your code, MEMORY.md and session logs. The finals are a live demo in the room, and RULES §10 says no video or deck is required.
+	2	It has nothing to talk to. The page needs ui/serve.py, which proxies to the engine container on your Mac, starts the mock workspace on :8801 as a child process, and runs one request at a time. Vercel’s serverless functions can’t do any of that, and localhost isn’t reachable from it.
+	3	The only live route is a public tunnel to your laptop. That exposes /reset (anyone can wipe memory) and /act (anyone can write to the workspace), and it spends your model budget on every click. It’s unauthenticated, and I wouldn’t build it in 20 minutes.
+	4	A canned or recorded version breaks your own rule. The UI never shows invented assistant text. A judge who sees fixed replies could read it as a fake demo.
+	5	It costs time and adds risk. Deploying needs a Vercel login, which is a Terminal step, and a vercel.json or package.json is one more file for the checker to scan. You’re 20 minutes from your own deadline.
+Option
+Trade-off
+Recommendation
+A. Live from your laptop at 18:15
+The UI is built for exactly this. No new risk.
+Yes
+B. Add 3–4 screenshots of the page only to ui/README.md, taken after the real run
+Reviewers of the code see the UI before the finals. Capture only the page, never the desktop, as with the leaked screenshots.
+Yes, if the real run works
+C. A Vercel page of a recorded session, labelled as a recording, added after the freeze
+Extra work. It adds nothing to the freeze commit and can’t be live.
+Not today
+D. A public tunnel so judges can click live
+Highest wow, highest risk.
+No
+Your steps
+	1	Main session. Paste Block 2 from my last reply now if you haven’t (it pushes the scrub and prints what’s missing). Then paste this to start the engine:
+
+MAIN SESSION, MECHANICAL
+Start the container on :8000 now, the same way your container gate starts it, and confirm GET /health answers {"ok": true}. Leave it running. Do not run check_submission --live, the score loop or docker compose down until Hrishikesh says the UI session has finished its real-engine run. Tell me when it is up. Also report whether a SCORES.md row exists for the latest engine change (act, forget closure, ui routes); if not, say so, and run it only after the UI run.
+	2	UI session. Paste this once the main session says the engine is up:
+
+The engine is now answering on http://localhost:8000. Run T1.2 to T1.5: start the UI as ui/README.md says, run python3 ui/dev/real_run.py, and let it write ui/dev/real_engine_notes.md. Do not judge or tune the engine's answers; report them as returned. Also try the Memory screen and the forget receipt against the real /ui/ routes and report anything that differs from the fake. Fix only what breaks the UI, inside ui/. Re-run ui/dev/smoke.py, commit with explicit paths, no push, no merge. Report short: commit hash, the real /answer, /act and receipt shapes, anything that broke.
+	3	Main session. Paste Block 3 with the UI report at the bottom. If the real run shows the UI can’t work against the engine in time, the freeze commit goes without ui/ and you demo from the branch.
+	4	Before the freeze. The submit path still comes first: MEMORY.md filled, the claude.ai chats exported as text only into prompt_history/, the push, then Hawk Eye and the form with the SHA.
+Sources: your repo at main e373058, including SCORES.md and RULES.md (§2 schedule, §10 submission), and the UI session report you pasted.
+
+So the engine is still running. Should I still paste the prompt in between, or should I wait for it to complete? So if the UI is built, what if we are not putting it on Vercel? Rather we can, have these screenshots put on the GitHub for the judges to see. Or if you have created such a UI, rather it's better that we use those amazing screenshots and explain the workflows. So that is easy, let's do that. And all good. So I am waiting for
+
+
+Waiting or pasting. I’m assuming “the engine is still running” means the main session is busy with a task. If so, wait until it prints its final report and returns to a prompt, then paste. A container start or a UI run in the middle of a score loop or container gate can clash on :8000, and I don’t want to interrupt the work that decides your ranking. Nothing is lost by waiting. The engine is already on GitHub (pushed 14:51), so the next paste only adds the UI and the scrub.
+What “still running” means
+What to do
+The main session is mid-task (score loop, container gate, build)
+Wait for it to finish. Then paste the container block from my last reply. Then paste the UI block below.
+The container is already up on :8000 and the main session is idle
+Skip the container block. Paste the UI block below now. It checks /health first and stops if the engine isn’t answering.
+The UI session is the one still running
+Don’t paste anything until it reports.
+Screenshots instead of Vercel: yes, that’s the right call. It’s honest, it costs no new risk, and judges reviewing the repo before the finals will see the real UI. Three conditions:
+	•	Real engine only. Shots taken against the fake engine would be fake, so none are allowed while the FAKE ENGINE banner shows.
+	•	Page only. The leaked screenshots were full-desktop captures. These must show the page and nothing else.
+	•	Rule change. I told the UI session earlier that ui/ may hold no images, and its test enforces that. The block below replaces that rule with “images only under ui/docs/”.
+This replaces the UI block from my last reply. It is the same T1 plus the new walkthrough task, so you paste once.
+
+The engine is now answering on http://localhost:8000.
+Hrishikesh's decision, in his words: "rather it's better that we use those amazing screenshots and explain the workflows." No Vercel, no hosted copy.
+
+T1 (finish)
+Start the UI as ui/README.md says, run python3 ui/dev/real_run.py and let it write ui/dev/real_engine_notes.md. Do not judge or tune the engine's answers; report them as returned. Also try the Memory screen and the forget receipt against the real /ui/ routes and report anything that differs from the fake. Fix only what breaks the UI, inside ui/. Re-run ui/dev/smoke.py. Commit with explicit paths.
+
+T4 (only after T1 is green): walkthrough captures for the judges
+Delegated (the thinking partner's proposal, accepted by delegation; Hrishikesh can overrule any line): the file layout and the eight shots.
+- Real engine only. Never capture while the FAKE ENGINE banner shows.
+- Capture the page only: never the desktop, browser tabs, other windows, a path or a key. The workspace data is the organisers' mock data. No personal data anywhere.
+- Use a made-up fact (a pet's name) so the forget shot is harmless. After the forget, no later shot may show the forgotten text anywhere.
+- At most 8 images, each under 300 KB, PNG or JPEG, saved under ui/docs/ as 01-start ... 08-brief. Unedited: no annotations, no retouching.
+- Shots: 1 start screen with the Try-it strip; 2 Tell, then "Sent"; 3 Ask with the answer, "Where I got this" and the work panel; 4 a change, then Ask; 5 the forget receipt; 6 the Memory screen after the forget; 7 a Do job card with "Apps I used"; 8 the Evening brief.
+- Write ui/WALKTHROUGH.md. For each shot: what was typed, what the engine returned (exact words as captured), and one plain sentence on what it shows (remember, update, forget, recall, act, under the hood). Add the date and time of capture and the words "captured from the real engine". Claim no more than the shot shows. If an answer was wrong or empty, say so.
+- Update the suite: images are allowed only under ui/docs/ and nowhere else in ui/. This replaces the earlier no-image rule. Still no personal path and no Littlebird name.
+- Add one line to the README snippet that points to ui/WALKTHROUGH.md.
+- Commit with explicit paths. No push, no merge.
+
+REPORT BACK (short)
+Commit hashes, the real /answer, /act and receipt shapes, anything that broke, the list of images with sizes, and what you could not verify.
+When the UI session reports, paste the report here before Block 3. I’ll check the real shapes, the receipt gap and the walkthrough text against what was captured. The captures will also land in that session’s transcript as image blocks. The scrub in Blocks 2 and 3 strips every image block from the exported copies, so that part is covered.
+
+Just asking, like, my word cell is connected, so what's the problem in hosting on word cell? Like, is there any problem to do that? It doesn't take much time, it just takes 5 minutes, so just like answer why not, and like there is no harm in doing it. We will also add the screenshots, that is alright, but why not word cell?
+
+
+I’ll check what “connected” gives us here before I answer, since that changes one of my earlier reasons.
+
+Connectors that could help
+		
+		 Vercel Vercel MCP is Vercel’s official MCP server, allowing you to search and navigate documentation, manage projects and deployments, and analyze deployment logs—all in one place. 
+Hosting a static page on Vercel is harmless, but a live copy of the UI there would be a page that looks live and can’t work. The version that does work is a static walkthrough page of the screenshots, which is the same idea as your screenshots plan.
+Why not a live copy
+	•	No engine behind it. The page’s buttons call ui/serve.py, which proxies to the engine container on your Mac and starts the mock workspace itself. Vercel can’t reach your laptop and can’t run serve.py.
+	•	A judge who clicks Tell gets an error. Between 17:00 and 18:10 the judges review the repo and the leaderboard. A link that errors on the first click is worse than no link.
+	•	The only way to make it work is a public tunnel to your laptop. That exposes /reset and /act to anyone and spends your model budget on every click. This is the risk I’d avoid.
+One correction to my earlier answer. I said deploying needs a login in the Terminal. That’s true for the CLI, but not for importing a repo folder in the Vercel dashboard. Your Vercel isn’t connected to this chat, though, and the connector that exists here can’t deploy. Its tools only list projects and deployments and search the docs. A card to connect it appears with this reply, but it wouldn’t change what I can do. If you have it connected elsewhere, you deploy it yourself.
+What I’d do instead
+	1	The UI session captures the screenshots and writes ui/WALKTHROUGH.md (the block I gave you).
+	2	After that, deploy only ui/docs/ as a static site, with the screenshots and the captions and no buttons. In the dashboard that’s “Import” the repo with root directory ui/docs, or you drag the folder in. It takes about 5 minutes.
+	3	The page says “captured from the real engine on 28 Nov” and links to the repo. It makes no claim to be live.
+Timing. The URL only exists after the deploy, and the README line with it has to be committed before the freeze. So do the Vercel step after the UI session reports and before Block 3.
+If you want it, I’ll write the small index.html for ui/docs/ once the screenshots exist. It’s plain HTML, with no package.json and nothing for the checker to flag.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Claude is AI and can make mistakes.
+
+
+
+
+
+
+
+
+
+
+
+

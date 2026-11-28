@@ -1,0 +1,14 @@
+{
+  "user_name": "Hrishikesh",
+  "user_org": "Tipstat",
+  "brand": "Twine",
+  "ui_port": 8080,
+  "engine_url": "http://localhost:8000",
+  "world_port": 8801,
+  "world_url": "http://localhost:8801",
+  "world_public_url": "http://host.docker.internal:8801",
+  "start_world": true,
+  "demo_start": "2026-11-14T20:00:00+05:30",
+  "persona_dir": "data/dev/persona_a",
+  "world_admin_token": ""
+}

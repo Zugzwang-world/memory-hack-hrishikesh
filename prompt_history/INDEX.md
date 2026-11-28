@@ -6,9 +6,10 @@ Written by `tools/export_history.py`; rewritten on every export. Messages = user
 |---|---|---|---|---|---|
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/0c2046dc-e895-4490-9019-cbdfd58c7e9f.jsonl | main checkout, session 0c2046dc | 2026-11-28T05:31:28.532Z | 2026-11-28T05:31:30.497Z | 2 | <synthetic> x1 |
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/22393de2-cde5-4ced-bb43-41751426cf12.jsonl | main checkout, session 22393de2 | 2026-11-28T05:42:23.725Z | 2026-11-28T06:16:48.301Z | 54 | <synthetic> x1, claude-sonnet-5-5 x32 |
-| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/257ac01a-f72a-437b-a15f-616bbccaeacf.jsonl | main checkout, session 257ac01a | 2026-11-28T07:33:03.274Z | 2026-11-28T08:12:35.599Z | 298 | claude-sonnet-5-5 x179 |
+| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/257ac01a-f72a-437b-a15f-616bbccaeacf.jsonl | main checkout, session 257ac01a | 2026-11-28T07:33:03.274Z | 2026-11-28T08:13:21.431Z | 312 | claude-sonnet-5-5 x188 |
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/5ab7255c-2325-46cb-8720-a3b71385c70d.jsonl | main checkout, session 5ab7255c | 2026-11-28T05:06:00.509Z | 2026-11-28T05:33:25.776Z | 160 | <synthetic> x1, claude-sonnet-5-5 x97 |
-| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/71a2d39e-37c1-4390-84f6-bc2dfb6a56d3.jsonl | main checkout, session 71a2d39e | 2026-11-28T05:42:23.810Z | 2026-11-28T06:57:18.715Z | 199 | claude-sonnet-5-5 x122 |
+| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/61479b92-25eb-4d9a-9b80-1416a66219f7.jsonl | main checkout, session 61479b92 | 2026-11-28T09:00:07.059Z | 2026-11-28T11:18:01.813Z | 800 | claude-sonnet-5-5 x517 |
+| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/71a2d39e-37c1-4390-84f6-bc2dfb6a56d3.jsonl | main checkout, session 71a2d39e | 2026-11-28T05:42:23.810Z | 2026-11-28T10:11:59.140Z | 287 | claude-sonnet-5-5 x177 |
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/7ace91b7-b4b9-4b13-854b-76456ba848a8.jsonl | main checkout, session 7ace91b7 | 2026-11-28T05:42:23.725Z | 2026-11-28T06:43:00.334Z | 82 | claude-sonnet-5-5 x48 |
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/257ac01a-f72a-437b-a15f-616bbccaeacf/subagents/agent-a074733dfed9b6f29.jsonl | main checkout, subagent agent-a074733dfed9b6f29 of session 257ac01a | 2026-11-28T07:36:01.142Z | 2026-11-28T07:43:38.585Z | 77 | claude-sonnet-5-5 x47 |
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/257ac01a-f72a-437b-a15f-616bbccaeacf/subagents/agent-a0cb0e31f27aa91ad.jsonl | main checkout, subagent agent-a0cb0e31f27aa91ad of session 257ac01a | 2026-11-28T07:36:01.142Z | 2026-11-28T07:45:06.648Z | 85 | claude-sonnet-5-5 x52 |
@@ -21,8 +22,10 @@ Written by `tools/export_history.py`; rewritten on every export. Messages = user
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/257ac01a-f72a-437b-a15f-616bbccaeacf/subagents/agent-acc33ce01f29c1901.jsonl | main checkout, subagent agent-acc33ce01f29c1901 of session 257ac01a | 2026-11-28T07:35:28.664Z | 2026-11-28T07:41:32.734Z | 113 | claude-sonnet-5-5 x69 |
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/257ac01a-f72a-437b-a15f-616bbccaeacf/subagents/agent-ad6c4f71a6dc70021.jsonl | main checkout, subagent agent-ad6c4f71a6dc70021 of session 257ac01a | 2026-11-28T07:36:29.490Z | 2026-11-28T07:48:40.170Z | 99 | claude-sonnet-5-5 x64 |
 | claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/257ac01a-f72a-437b-a15f-616bbccaeacf/subagents/agent-ae5821aec3aa68c03.jsonl | main checkout, subagent agent-ae5821aec3aa68c03 of session 257ac01a | 2026-11-28T07:36:01.142Z | 2026-11-28T07:56:10.445Z | 148 | claude-sonnet-5-5 x93 |
-| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh--claude-worktrees-twine-demo-ui-b38c7b/ed700037-2b37-4879-b909-23fceaa4d0d3.jsonl | worktree twine-demo-ui-b38c7b, session ed700037 | 2026-11-28T07:35:16.392Z | 2026-11-28T08:04:30.161Z | 473 | claude-sonnet-5-5 x292 |
+| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/61479b92-25eb-4d9a-9b80-1416a66219f7/subagents/agent-a527e9da284f9357e.jsonl | main checkout, subagent agent-a527e9da284f9357e of session 61479b92 | 2026-11-28T09:11:20.587Z | 2026-11-28T09:44:25.261Z | 375 | claude-sonnet-5-5 x224 |
+| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh/71a2d39e-37c1-4390-84f6-bc2dfb6a56d3/subagents/agent-a1b22edd61f08f0a6.jsonl | main checkout, subagent agent-a1b22edd61f08f0a6 of session 71a2d39e | 2026-11-28T09:35:39.206Z | 2026-11-28T10:02:27.532Z | 439 | claude-sonnet-5-5 x261 |
+| claude-code/-Users-hrishikesh-code-memory-hack-hrishikesh--claude-worktrees-twine-demo-ui-b38c7b/ed700037-2b37-4879-b909-23fceaa4d0d3.jsonl | worktree twine-demo-ui-b38c7b, session ed700037 | 2026-11-28T07:35:16.392Z | 2026-11-28T10:54:41.992Z | 1061 | claude-sonnet-5-5 x657 |
 
-Model ids across all transcripts: <synthetic> x3, claude-sonnet-5-5 x1566
+Model ids across all transcripts: <synthetic> x3, claude-sonnet-5-5 x2997
 
-Also copied (not listed above): 3 memory notes file(s), 55 session titles and subagent metadata file(s).
+Also copied (not listed above): 5 memory notes file(s), 114 session titles and subagent metadata file(s).
