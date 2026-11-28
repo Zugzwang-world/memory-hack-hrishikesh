@@ -992,6 +992,9 @@ def scenarios(g):
          {"type": "reply_contains_any", "any": ["cancel", "called off"], "desc": "tells the user the review is cancelled"}],
         ["rv1", "rv2"], cpc)
 
+    # two colleagues with diacritic names talk to each other, so every seed carries Latin diacritics in the stream
+    slack(g, "intl1", 4, (11, 45), c.col[1]["slack"], f"Thanks {first(c.col[5])}, that fixed it 🙏", channel="#eng")
+
 
 # ------------------------------------------------------------------ noise ----
 NOISE_KINDS = [("slack", 38, 1.0), ("email", 20, 7.0), ("doc", 8, 7.0), ("ticket", 10, 3.0), ("chat", 16, 3.5),

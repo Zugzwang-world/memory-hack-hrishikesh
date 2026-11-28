@@ -97,6 +97,14 @@ class GenScaleTests(unittest.TestCase):
                 lv = [sum(1 for a in acts if a["difficulty"] == k) for k in (2, 3)]
                 self.assertEqual(lv, [12, 11])
 
+    def test_every_seed_has_devanagari_emoji_and_diacritics(self):
+        for seed, d in self.dirs.items():
+            text = (d / "stream.jsonl").read_text(encoding="utf-8")
+            with self.subTest(seed=seed):
+                self.assertTrue(any(0x900 <= ord(ch) <= 0x97F for ch in text), "no Devanagari")
+                self.assertTrue(any(ord(ch) >= 0x1F000 for ch in text), "no emoji")
+                self.assertTrue(any(0xC0 <= ord(ch) <= 0x24F for ch in text), "no Latin diacritics")
+
     def test_verify_passes_for_several_seeds(self):
         for seed, d in self.dirs.items():
             with self.subTest(seed=seed):
