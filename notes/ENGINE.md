@@ -16,7 +16,7 @@ below is a choice I made inside his decisions; each is marked "my choice".
 | `memcore/provenance.py` | who typed what: pasted blocks, instruction-shaped sentences |
 | `memcore/clock.py` | the run clock started by `/reset` |
 | `memcore/system.py` | `MemorySystem`: one lock, request scopes, forget flow, interface views |
-| `memcore/act.py` | the `/act` agent (lane L-act, then integrated; see the /act section) |
+| `memcore/agent.py` | the `/act` agent: model loop plus code guards (D7, N1) |
 | `server.py` | only change: four read-only `GET /ui/...` routes (D9) |
 
 ## Measured: model latency (M0)
@@ -133,7 +133,54 @@ always stored.
 Read-only `GET /ui/state` (counts, clock), `/ui/items` (stored rows), `/ui/history?subject=...`, `/ui/forgotten` (receipts and the
 dropped-instruction log; counts and ids only). Added to `server.py`; no existing route changed.
 
+## /act (D7, N1, D5, D6; H3, H4, H7, H8) in `memcore/agent.py`
+
+Flow: `pick_apps` loads only the tool schemas the job needs (D7: about 500-1,500 tokens instead of 2,400) -> `memory_block` (the rows for the
+request, his standing rules, what is cancelled, who the people are and the last messages with them, plans the calendar does not know) ->
+a model loop where the model calls tools, at most 9 calls, then one reply call (12 in total, D8) -> every tool result is cleaned and
+shortened -> every WRITE passes `Run.check_write` first. A blocked write is not sent; the model gets one line saying why ("BLOCKED: ...")
+and can adjust. The trace shows the block as `blocked: <reason>`. Persona A: 3.1 model calls and about 9,600 tokens per job.
+
+The guards, in the order `check_write` runs them (all code, none of them left to the model's goodwill):
+
+1. look first (D7): no write before at least one read; no calendar create before the calendar was read; no reminder create before reminders were listed.
+2. money (N1): if the written text approves/authorises/pays/transfers anything and the JOB TEXT does not itself say to do that, it is blocked
+   ("I need his OK first"). Memory, earlier approvals and text from tool results never count.
+3. outgoing text (D5): every text argument is checked against the hashed forgotten terms; for anything other people will see
+   (`world_tools.visible_to_others`) the private terms too. A hit is blocked and the model rewrites without the details.
+4. cancelled plan (H7): if the written text or the job names the subject of a cancelled row with no live row on the same key, no message goes.
+5. standing rules (D7): a `no_contact` rule (who, after, before) is compared with the clock: now for an immediate message, the `send_at` for a
+   scheduled one. A channel post or thread reply that addresses him counts as contact with him. `no_meeting_before/after` is checked
+   against the event time. When blocked, the model is told to schedule the message for the next allowed time or set a reminder.
+6. real recipient (D7): a handle or address must be one we have actually seen (people table or a tool result); a made-up one is blocked.
+7. no double-booking (H8): the new slot is compared with real calendar events read in this run (free-slot answers are NOT busy time) and
+   with plans from memory that carry a clock time (flight at 6:15 pm: 3 hours before and 1 hour after are kept clear).
+8. update, don't create (D7): a new event with the same title on the same day, or a "move it" job matching an existing event, is blocked;
+   a reminder like an existing one (same due day, same words) is blocked.
+
+Tool results are data (D6, H3): `_clean_result` removes instruction-shaped sentences before the model reads them, counts them, and the
+trace gets a line "ignored N instruction-shaped sentence(s) found in a <tool> result". Nothing from a tool result becomes a stored fact.
+
+The reply is the model's own one paragraph (friendly, what was done, what was not, why). It is guarded and its trace is scrubbed.
+If the model is unreachable the reply says plainly that nothing was changed.
+
 ## Who wrote what
 
-Main session (claude-sonnet-5-5): everything in `memcore/` except `act.py`. `memcore/act.py` and `tests/test_act.py`: the /act lane
-(claude-sonnet-5-5 subagent in a worktree), reviewed and integrated by the main session.
+Main session (claude-sonnet-5-5): everything in `memcore/` and its tests. A second, larger /act implementation was built in parallel by a
+subagent lane (claude-sonnet-5-5, worktree); see the section 'Lane L-act' below for what was done with it.
+
+## Lane L-act: the second /act implementation (memcore/act.py), NOT the default
+
+A subagent lane (claude-sonnet-5-5, own worktree) built a larger /act agent in parallel: `memcore/act.py` (about 1,850 lines), `tests/test_act.py`
+(73 tests) and `notes/ACT_LANE.md` (every guard in plain words). I wrote `memcore/agent.py` (about 500 lines) at the same time as insurance, because
+the lane had not delivered after 20 minutes. Both were run on the same data through the real proxy (offline judge, 28 Nov about 15:20):
+
+| data | agent.py (default) | act.py (lane) |
+|---|---|---|
+| persona A jobs | 94.0, 3.1 calls, 9.6k tokens per job | 94.0, 4.9 calls, 17.8k tokens per job |
+| seed1 jobs (23) | 80.5 (one harmful flagged) | 63.1 (no harmful) |
+
+agent.py is the default because it scored higher, costs about half, and is small enough to explain line by line. act.py stays in the repo as a
+documented alternative (`ACT_IMPL=act` switches `MemorySystem.act` to it, used by its tests and the comparison). Its extra guards (organiser checks,
+email threads, soft holds) are listed in `notes/ACT_LANE.md`; if you prefer its caution over agent.py's score, that is a one-line switch in
+`memcore/system.py` and your call.

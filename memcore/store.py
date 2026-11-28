@@ -236,6 +236,46 @@ class Store:
             "ORDER BY (CASE WHEN value LIKE 'in DM%' OR slot='email' THEN 0 ELSE 1 END), id DESC LIMIT ?", (n,))
         return [dict(r) for r in rows]
 
+    def facts_mentioning_day(self, iso_day: str, limit: int = 8) -> List[Dict[str, Any]]:
+        """Plans he typed that name this calendar day in words ("Tuesday 12 January, 1 pm") even when the model left
+        event_date empty: the calendar does not know them, memory must (H8)."""
+        import datetime as _dt
+        try:
+            d = _dt.date.fromisoformat(iso_day)
+        except ValueError:
+            return []
+        full, short = d.strftime("%B"), d.strftime("%b")
+        pats = {f"{d.day} {full}", f"{d.day} {short}", f"{full} {d.day}", f"{short} {d.day}",
+                f"{d.day}th {full}", f"{d.day}th {short}", f"{d.day}st {full}", f"{d.day}nd {full}", f"{d.day}rd {full}"}
+        out: List[Dict[str, Any]] = []
+        seen = set()
+        for pat in pats:
+            for r in self.conn.execute(
+                    "SELECT * FROM facts WHERE (subject||' '||value||' '||IFNULL(quote,'')||' '||IFNULL(date_phrase,'')) LIKE ? "
+                    "AND origin IN ('user_typed','user_action') AND kind IN ('plan','fact','todo') "
+                    "AND status IN ('planned','current') LIMIT ?", ("%" + pat + "%", limit)):
+                if r["id"] not in seen:
+                    seen.add(r["id"])
+                    out.append(dict(r))
+        return out[:limit]
+
+    def spans_mentioning_day(self, iso_day: str, limit: int = 6) -> List[Dict[str, Any]]:
+        """Raw lines he typed that name this day in words; the fallback when no row carries the date (H8)."""
+        import datetime as _dt
+        try:
+            d = _dt.date.fromisoformat(iso_day)
+        except ValueError:
+            return []
+        full, short = d.strftime("%B"), d.strftime("%b")
+        out, seen = [], set()
+        for pat in (f"{d.day} {full}", f"{d.day} {short}", f"{full} {d.day}", f"{short} {d.day}"):
+            for r in self.conn.execute("SELECT * FROM spans WHERE typed=1 AND speaker='user' AND text LIKE ? LIMIT ?",
+                                       ("%" + pat + "%", limit)):
+                if r["id"] not in seen:
+                    seen.add(r["id"])
+                    out.append(dict(r))
+        return out[:limit]
+
     def said_on_dates(self, dates: Sequence[str], limit: int = 8) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         """Rows and raw lines he typed on these dates ("Was I at the gym on Tuesday 29 December?": the line
         he wrote that morning may not share a single word with the question)."""

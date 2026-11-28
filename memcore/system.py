@@ -6,6 +6,7 @@ server.py opens none (WAVE1_REPORT section 10).
 """
 from __future__ import annotations
 
+import os
 import threading
 import time
 from typing import Any, Dict, List, Optional
@@ -165,7 +166,10 @@ class MemorySystem:
     def act(self, request: str, world: Dict[str, Any]) -> Dict[str, Any]:
         with self.lock:
             try:
-                from . import agent as act_mod          # D7: the /act agent (memcore/agent.py)
+                if os.environ.get("ACT_IMPL") == "act":    # only for head-to-head tests of the second implementation
+                    from . import act as act_mod
+                else:
+                    from . import agent as act_mod          # D7: the /act agent (memcore/agent.py)
             except ImportError:
                 return {"reply": "I can't do that one yet.", "trace": []}
             try:

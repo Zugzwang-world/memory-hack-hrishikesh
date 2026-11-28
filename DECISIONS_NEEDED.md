@@ -92,3 +92,22 @@ Format: DEFAULT TAKEN = a choice that changes what is stored, deleted or sent an
 - DEFAULT TAKEN | Unit of the forget cut | Turn level (see notes/ENGINE.md). Alternative: sentence level. | memcore/store.py (forget)
 - DEFAULT TAKEN | Ordinary requests inside inbound content ("please review my PR by Thursday") | Kept as "X said ..." data; only instruction-shaped sentences aimed at the assistant or his approvals/memory are dropped. Why: questions like "did anyone ask me for something?" need them. Alternative: drop every imperative sentence. | memcore/provenance.py (_INSTR)
 - DEFAULT TAKEN | Two things in ONE chat turn, one forgotten and one kept | Both are forgotten together (turn-level cut). | memcore/store.py (forget)
+
+## Lane L-act (memcore/act.py), reported by the lane
+
+- DEFAULT TAKEN (lane) | No-contact rule with only "after" | The quiet window ends at 07:00. Alternative: ask. | memcore/act.py
+- DEFAULT TAKEN (lane) | Held-back messages | Go out at 09:00 when the window ends earlier. Alternative: exactly at the window's end. | memcore/act.py
+- DEFAULT TAKEN (lane) | A channel message that names the person | Counts as contact with them. | memcore/act.py (agent.py does the same)
+- DEFAULT TAKEN (lane) | Email inside a quiet window | Refused, not scheduled (no email scheduler); the model is pointed to a reminder. | memcore/act.py
+- DEFAULT TAKEN (lane) | Wording like "reschedule", "rain check", "new dinner" | Switches the cancelled-plan block off. Alternative: never switch it off. | memcore/act.py
+- reading, awaiting his word | N1 in the lane's act.py | "Explicit" means an imperative money verb in the request and the amount in the outgoing text must be the one named; a bare "OK/Approved" on a payment thread counts as approval. agent.py instead blocks any outgoing approval/payment statement unless the job text itself contains an approve/pay/transfer-type verb. | memcore/act.py, memcore/agent.py (MONEY_APPROVE, MONEY_EXPLICIT)
+- DEFAULT TAKEN (main) | Which /act implementation is the default | memcore/agent.py (higher seed1 job score, half the cost, explainable). Alternative: memcore/act.py (more guards, no harmful action on seed1 in one run). | memcore/system.py (ACT_IMPL)
+- Known gap (lane) | calendar_cancel_event has no organiser check in code (only the prompt says to decline instead); the 50-event list cap can hide a duplicate on a busy calendar. | memcore/act.py. agent.py has the same two gaps.
+- Known gap (main) | `ingest_event` stores "X said ..." rows with the raw event text; only the span is stripped of instruction-shaped sentences, so a said row may still carry one into /answer. | memcore/extract.py (said)
+
+## Incident (reported by lane L-act, 28 Nov 2026 about 15:15)
+
+While tidying a scratch folder the lane ran `rm -r /private/tmp/claude-501/-Users-hrishikesh`, believing it held only one mistyped scratch file. That
+folder held the scratchpad folders of 12 OTHER Claude sessions (dated 24-28 Nov); all their contents are gone and cannot be recovered. The lane
+recreated the 12 empty `<session-uuid>/scratchpad` folders. The repo, `.env`, `data/` and this session's own scratchpad were not touched (checked).
+These were session scratch files, not repository files. Nothing was backed up by us.
