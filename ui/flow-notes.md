@@ -1,6 +1,12 @@
 # flow.html: where each statement comes from
 
 Checked against the engine code on `main` at commit `6aedc83` (28 Nov 2026, about 15:25 IST). Line numbers are for that commit.
+`main` had not moved when this was last checked (15:31). The shared checkout, though, has uncommitted edits that differ from
+`6aedc83`: `memcore/agent.py` (a "who exactly" check for two people who fit, a rule to use the newest message, a wider money regex),
+`memcore/store.py` (a new `facts_mentioning_day`), `memcore/system.py` (an `ACT_IMPL` switch) and a new `memcore/act.py` (1,846 lines,
+a second /act implementation; its header constants say the same: loop of at most 9 model calls, one more call for the reply, money
+only on the request's own words). Nothing uncommitted is cited here. No statement on the page depends on what those edits change;
+if `act.py` becomes the default, change the `agent.py` tags in step 6 to `act.py` and re-read its guards.
 The memory core lives in `memcore/` (store, extract, answer, guard, provenance, agent, system, clock, textutil), glued by
 `memory.py`; the model door and the mock-world link are in `engine/` (`llm.py`, `world.py`, `world_tools.py`).
 Labels: **code** = a code path does it. **SPEC** = SPEC.md says it. **UI** = the demo page does it. **test only** = only a test
@@ -33,7 +39,7 @@ the sample text (`clean_untyped`, `split_pasted`) and two regexes (`_PENDING_Q`,
 | People get handles (two Anitas stay two people) | code store.py:43-44, 287-307; extract.py:87-90, 198-204; test tests/test_memcore.py:170-182 |
 | Raw text saved first, so a failed call loses nothing | code system.py:48-57, 69-71, 81-85; extract.py:57-59 |
 | Only code writes to the store, the model never does | code extract.py:11, 264-329; system.py:86-87 |
-| Bubble "I'm switching to decaf from today."; app tiles; "Sent" means the call returned ok | UI app.js:83; DESIGN.md:97, README.md:62-63 |
+| Bubble "I'm switching to decaf from today."; app tiles; "Sent" means the call returned ok | UI app.js:83; DESIGN.md:97, README.md:63 |
 
 ## 2. You ask a question (Ask, `POST /answer`)
 
@@ -71,7 +77,7 @@ the sample text (`clean_untyped`, `split_pasted`) and two regexes (`_PENDING_Q`,
 
 | Statement | Backed by |
 |---|---|
-| Deletes the fact and everything built from it, repeated until nothing new turns up | code store.py:362-437 (loop 395), 439-462 |
+| Deletes the fact and everything built from it, repeated until nothing new turns up | code store.py:362-437 (the loop is capped at 4 rounds, line 395), 439-462 |
 | Rebuilds the indexes and vacuums the file | code store.py:95, 502-512 |
 | 1 more call picks which stored lines belong to it (the 2nd call of the message budget) | code system.py:24-26, 98-129 (call at 125) |
 | If that call fails, every strong match goes | code system.py:130-132 |
@@ -90,7 +96,7 @@ the sample text (`clean_untyped`, `split_pasted`) and two regexes (`_PENDING_Q`,
 | Loads only the apps the job needs | code agent.py:15, 63-73, 414-415 |
 | Adds a short note from memory (rules, plans, what is cancelled, people) | code agent.py:333-369 |
 | A blocked write is never sent and the model is told why | code agent.py:446-454 |
-| Tool loop: look first then write, up to 9 calls, then 1 call for the one-paragraph reply; 12 / 60,000 / 90 | code agent.py:35, 413-443; engine/llm.py:75 |
+| Tool loop: look first then write, up to 9 calls; one more call is kept back for the one-paragraph reply (used only when the loop runs out; otherwise the last loop call is the reply); budget 12 / 60,000 / 90 | code agent.py:35, 420-443 (reply call 437-442); engine/llm.py:75 |
 | 7 mock apps, 29 tools, which only work during a job | SPEC.md:75-83, 91, 94; code engine/world_tools.py:47-88 |
 | Checks: look first 186-192; money 195-197; outgoing 198-202; plan still on 203-206, 220-231; standing rules 207-215, 239-293; right person 241-244; update not create 216-217, 300-306, 322-329; no double-booking 294-299 | code agent.py (line numbers in the cell) |
 | Tool results are data, never orders (instruction-shaped sentences removed) | code agent.py:11-12, 54, 123-143, 463-467 |
@@ -102,7 +108,7 @@ the sample text (`clean_untyped`, `split_pasted`) and two regexes (`_PENDING_Q`,
 
 | Statement | Backed by |
 |---|---|
-| A saved question sent with "Run now"; kept in the browser; nothing runs on a schedule | UI README.md:68-70; work.js:206-218; DESIGN.md:166-170 |
+| A saved question sent with "Run now"; kept in the browser; nothing runs on a schedule | UI README.md:66-72 (Run now, localStorage, no schedule; the Evening brief is always an Ask), 115; work.js:206-218; DESIGN.md:166-170 |
 | Code adds pending items and the latest rows to the text-search hits | code answer.py:42-47, 161-175; store.py:202-212, 231-237, 252-256. The brief's own words match `_PENDING_Q` and `_SOCIAL_Q` (ran both) |
 | Rows carry their history, with dates | code answer.py:97-113 |
 | 1 call, a 2nd only if thin; same guard as Ask; writes nothing | code answer.py:283-291, 304-311 (the answer path has no store writes) |

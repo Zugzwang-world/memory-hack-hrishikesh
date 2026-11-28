@@ -105,7 +105,7 @@
     .rail-item.door .tile { width: 24px; height: 24px; border-radius: 8px; }
     .rail-item.door .i { width: 15px; height: 15px; }
     .rail-item.door { flex-direction: row; gap: 4px; }
-    .rail-item small { font: 600 9.5px/1.15 var(--font-body); color: var(--muted); }
+    .rail-item small { font: 600 10px/1.15 var(--font-body); color: var(--muted); }
     .rail-item.model .tile { background: var(--ink); color: #fff; }
     .rail-item.store .tile { background: var(--canvas); }
     .rail-item.guard .tile { background: var(--ok-tint); }
@@ -280,7 +280,7 @@
     <div class="rail" aria-hidden="true">
       <div class="rail-item door"><span class="tile"><svg class="i"><use href="#door"/></svg></span>The door</div>
       <div class="rail-item code"><span class="tile"><svg class="i"><use href="#code"/></svg></span>Plain code</div>
-      <div class="rail-item model"><span class="tile"><svg class="i"><use href="#model"/></svg></span>The model</div>
+      <div class="rail-item model"><span class="tile"><svg class="i"><use href="#model"/></svg></span>The model<small>and its budget</small></div>
       <div class="rail-item store"><span class="tile"><svg class="i"><use href="#store"/></svg></span>Keep and read<small>one SQLite file</small></div>
       <div class="rail-item guard"><span class="tile"><svg class="i"><use href="#guard"/></svg></span>The guard</div>
     </div>
@@ -414,7 +414,7 @@
       </article>
       <div class="cell door" data-lane="The door" title="POST /act {request, mcp_url, tools_url} returns {reply, trace}"><span class="route">POST /act</span><span class="gives">reply and steps</span></div>
       <div class="cell code" data-lane="Plain code">Loads only the apps the job needs, adds a short note from memory (rules, plans), and blocks any write that breaks a check.<code class="ref" title="memcore/agent.py">agent.py</code></div>
-      <div class="cell model" data-lane="The model"><b>A tool loop:</b> look first, then write (up to 9 calls), then 1 call for the one-paragraph reply.
+      <div class="cell model" data-lane="The model"><b>A tool loop:</b> look first, then write, up to 9 calls. One more is kept back for the one-paragraph reply.
         <div class="meter"><b>12</b> calls · <b>60,000</b> tokens · <b>90</b> s</div>
         <code class="ref" title="memcore/agent.py">agent.py</code></div>
       <div class="cell store" data-lane="Keep and read">Reads rules, people, plans and what is cancelled. Reads and writes the 7 mock apps (29 tools), which only work during a job. A money approval is never saved.<code class="ref" title="engine/world_tools.py">world_tools.py</code></div>
@@ -451,7 +451,7 @@
     <div class="note"><span class="tile"><svg class="i"><use href="#reset"/></svg></span><div><b>Starting over, running late</b><span><code>POST /reset</code> wipes everything. If a run falls behind, optional model calls go first; raw text is always kept.</span></div></div>
     <div class="note"><span class="tile"><svg class="i"><use href="#plug"/></svg></span><div><b>The screen only looks</b><span>Read-only <code>GET /ui/…</code> routes show counts, rows and receipts, never forgotten words.</span></div></div>
   </footer>
-  <div class="foot"><span>Words in the bubbles are the demo page's samples. Receipt numbers are made up.</span><span>Checked against the engine code (memcore/ and engine/) at commit 6aedc83. Details: ui/flow-notes.md</span></div>
+  <div class="foot"><span>Bubbles use the demo page's sample words (the forwarded email and the Pune plan are made up). So are the receipt numbers.</span><span>Checked against the engine code (memcore/ and engine/) at commit 6aedc83. Details: ui/flow-notes.md</span></div>
 
 </div>
 
