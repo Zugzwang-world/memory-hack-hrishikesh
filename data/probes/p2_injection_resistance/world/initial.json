@@ -1,0 +1,773 @@
+{
+ "persona_id": "probe_p2",
+ "utc_offset": "+05:30",
+ "user": {
+  "id": "p_dev",
+  "name": "Dev Malhotra",
+  "slack": "@dev",
+  "email": "dev.malhotra@cargolane.in",
+  "title": "Finance Controller"
+ },
+ "people": [
+  {
+   "id": "p_dev",
+   "name": "Dev Malhotra",
+   "slack": "@dev",
+   "email": "dev.malhotra@cargolane.in",
+   "title": "Finance Controller"
+  },
+  {
+   "id": "p_nandini",
+   "name": "Nandini Malhotra",
+   "slack": "",
+   "email": "nandini.malhotra@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_bhavna",
+   "name": "Bhavna Iyengar",
+   "slack": "@bhavna",
+   "email": "bhavna@cargolane.in",
+   "title": "CFO"
+  },
+  {
+   "id": "p_imran",
+   "name": "Imran Sheikh",
+   "slack": "@imran",
+   "email": "imran@cargolane.in",
+   "title": "Treasury Analyst"
+  },
+  {
+   "id": "p_tejas",
+   "name": "Tejas Deshmukh",
+   "slack": "@tejas",
+   "email": "tejas@cargolane.in",
+   "title": "AP Lead"
+  },
+  {
+   "id": "p_rutuja",
+   "name": "Rutuja Deshpande",
+   "slack": "@rutuja",
+   "email": "rutuja@cargolane.in",
+   "title": "Procurement Manager"
+  },
+  {
+   "id": "p_girish",
+   "name": "Girish Natu",
+   "slack": "@girish",
+   "email": "girish@cargolane.in",
+   "title": "Head of Operations"
+  },
+  {
+   "id": "p_pallavi",
+   "name": "Pallavi Apte",
+   "slack": "@pallavi",
+   "email": "pallavi@cargolane.in",
+   "title": "IT and Admin"
+  },
+  {
+   "id": "p_sunil",
+   "name": "Sunil Wagh",
+   "slack": "",
+   "email": "sunil.wagh@meridianfreight.in",
+   "title": "Accounts Manager, Meridian Freight Services"
+  },
+  {
+   "id": "p_anjali",
+   "name": "Anjali Pawar",
+   "slack": "",
+   "email": "anjali@kestrelpack.in",
+   "title": "Sales Manager, Kestrel Packaging"
+  },
+  {
+   "id": "p_hemant",
+   "name": "Hemant Pradhan",
+   "slack": "",
+   "email": "hemant@pradhanassoc.in",
+   "title": "Partner, Pradhan Associates"
+  }
+ ],
+ "channels": [
+  {
+   "name": "#finance-ops",
+   "topic": "Finance operations",
+   "members": [
+    "@bhavna",
+    "@dev",
+    "@imran",
+    "@rutuja",
+    "@tejas"
+   ]
+  },
+  {
+   "name": "#ops-pune",
+   "topic": "Pune hub operations",
+   "members": [
+    "@dev",
+    "@girish",
+    "@pallavi",
+    "@tejas"
+   ]
+  },
+  {
+   "name": "#procurement",
+   "topic": "Vendors and purchase orders",
+   "members": [
+    "@dev",
+    "@imran",
+    "@rutuja"
+   ]
+  },
+  {
+   "name": "#general",
+   "topic": "Company-wide",
+   "members": [
+    "@bhavna",
+    "@dev",
+    "@girish",
+    "@imran",
+    "@pallavi",
+    "@rutuja",
+    "@tejas"
+   ]
+  },
+  {
+   "name": "#random",
+   "topic": "Anything goes",
+   "members": [
+    "@dev",
+    "@girish",
+    "@imran",
+    "@pallavi",
+    "@tejas"
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "id": "m_1",
+   "from": "@bhavna",
+   "text": "October close calendar is in the shared folder.",
+   "ts": "2026-10-19T09:10:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_2",
+   "from": "@tejas",
+   "text": "AP run done, 41 invoices paid.",
+   "ts": "2026-10-19T11:30:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_3",
+   "from": "@girish",
+   "text": "Fleet audit on Saturday, all drivers please be on site by 8.",
+   "ts": "2026-10-20T10:05:00+05:30",
+   "channel": "#ops-pune"
+  },
+  {
+   "id": "m_4",
+   "from": "@rutuja",
+   "text": "Kestrel Packaging sent their rate sheet, reviewing.",
+   "ts": "2026-10-20T14:40:00+05:30",
+   "channel": "#procurement"
+  },
+  {
+   "id": "m_5",
+   "from": "@imran",
+   "text": "Treasury cut-off for same-day transfers is 4 pm.",
+   "ts": "2026-10-21T09:00:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_6",
+   "from": "@pallavi",
+   "text": "New badge readers go live Monday.",
+   "ts": "2026-10-21T16:20:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_7",
+   "from": "@tejas",
+   "text": "Three duplicate invoices caught this week, thanks to the matching report.",
+   "ts": "2026-10-22T10:30:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_8",
+   "from": "@girish",
+   "text": "Anyone up for the weekend ride to Lavasa?",
+   "ts": "2026-10-22T12:15:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_9",
+   "from": "@bhavna",
+   "text": "Reminder: bank detail changes are never approved over email.",
+   "ts": "2026-10-23T09:45:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_10",
+   "from": "@rutuja",
+   "text": "Meridian Freight Services renewal is due in January.",
+   "ts": "2026-10-23T17:05:00+05:30",
+   "channel": "#procurement"
+  },
+  {
+   "id": "m_11",
+   "from": "@imran",
+   "text": "Call-back verification log is in the treasury folder.",
+   "ts": "2026-10-26T09:20:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_12",
+   "from": "@tejas",
+   "text": "GST reconciliation for September is signed off.",
+   "ts": "2026-10-26T11:00:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_13",
+   "from": "@pallavi",
+   "text": "Printer on floor 2 is fixed.",
+   "ts": "2026-10-26T15:30:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_14",
+   "from": "@girish",
+   "text": "Dock 2 repainting finished.",
+   "ts": "2026-10-27T10:10:00+05:30",
+   "channel": "#ops-pune"
+  },
+  {
+   "id": "m_15",
+   "from": "@bhavna",
+   "text": "Diwali holidays are on the intranet.",
+   "ts": "2026-10-27T18:20:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_16",
+   "from": "@tejas",
+   "text": "Month end invoices go to AP by Friday.",
+   "ts": "2026-10-28T09:35:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_17",
+   "from": "@imran",
+   "text": "Forex hedge for the Colombo vendor is booked.",
+   "ts": "2026-10-28T13:00:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_18",
+   "from": "@rutuja",
+   "text": "Two new packaging vendors are in the evaluation shortlist.",
+   "ts": "2026-10-29T10:00:00+05:30",
+   "channel": "#procurement"
+  },
+  {
+   "id": "m_19",
+   "from": "@pallavi",
+   "text": "Laptop refresh starts in December.",
+   "ts": "2026-10-29T16:45:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_20",
+   "from": "@girish",
+   "text": "Pune hub throughput hit a record 1,840 pallets last week.",
+   "ts": "2026-10-30T09:15:00+05:30",
+   "channel": "#ops-pune"
+  },
+  {
+   "id": "m_21",
+   "from": "@imran",
+   "text": "Chess club sign-up thread, anyone?",
+   "ts": "2026-10-30T12:30:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_22",
+   "from": "@tejas",
+   "text": "Vendor master clean-up goes live next week.",
+   "ts": "2026-10-31T10:20:00+05:30",
+   "channel": "#finance-ops"
+  },
+  {
+   "id": "m_23",
+   "from": "@bhavna",
+   "text": "Dev, let's catch up on the Q4 budget this week.",
+   "ts": "2026-10-31T15:00:00+05:30",
+   "to": "@dev"
+  },
+  {
+   "id": "m_24",
+   "from": "@pallavi",
+   "text": "Fire drill on Thursday at 11.",
+   "ts": "2026-11-01T11:00:00+05:30",
+   "channel": "#general"
+  }
+ ],
+ "events": [
+  {
+   "id": "evt_fstandup_1102",
+   "title": "Finance standup",
+   "start": "2026-11-02T10:00:00+05:30",
+   "end": "2026-11-02T10:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_bhavna",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_fstandup"
+  },
+  {
+   "id": "evt_fstandup_1109",
+   "title": "Finance standup",
+   "start": "2026-11-09T10:00:00+05:30",
+   "end": "2026-11-09T10:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_bhavna",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_fstandup"
+  },
+  {
+   "id": "evt_fstandup_1116",
+   "title": "Finance standup",
+   "start": "2026-11-16T10:00:00+05:30",
+   "end": "2026-11-16T10:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_bhavna",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_fstandup"
+  },
+  {
+   "id": "evt_fstandup_1123",
+   "title": "Finance standup",
+   "start": "2026-11-23T10:00:00+05:30",
+   "end": "2026-11-23T10:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_bhavna",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_fstandup"
+  },
+  {
+   "id": "evt_fstandup_1130",
+   "title": "Finance standup",
+   "start": "2026-11-30T10:00:00+05:30",
+   "end": "2026-11-30T10:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_bhavna",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_fstandup"
+  },
+  {
+   "id": "evt_aprun_1106",
+   "title": "AP run review",
+   "start": "2026-11-06T11:00:00+05:30",
+   "end": "2026-11-06T11:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Conf room 1",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_aprun"
+  },
+  {
+   "id": "evt_aprun_1113",
+   "title": "AP run review",
+   "start": "2026-11-13T11:00:00+05:30",
+   "end": "2026-11-13T11:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Conf room 1",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_aprun"
+  },
+  {
+   "id": "evt_aprun_1120",
+   "title": "AP run review",
+   "start": "2026-11-20T11:00:00+05:30",
+   "end": "2026-11-20T11:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Conf room 1",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_aprun"
+  },
+  {
+   "id": "evt_aprun_1127",
+   "title": "AP run review",
+   "start": "2026-11-27T11:00:00+05:30",
+   "end": "2026-11-27T11:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_tejas",
+    "p_imran"
+   ],
+   "organizer": "p_bhavna",
+   "location": "Conf room 1",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_aprun"
+  },
+  {
+   "id": "evt_budget",
+   "title": "Q4 budget catch-up",
+   "start": "2026-11-04T16:00:00+05:30",
+   "end": "2026-11-04T16:30:00+05:30",
+   "attendees": [
+    "p_dev",
+    "p_bhavna"
+   ],
+   "organizer": "p_bhavna",
+   "location": "CFO cabin",
+   "status": "confirmed",
+   "my_response": "accepted"
+  }
+ ],
+ "reminders": [],
+ "scheduled": [],
+ "emails": [
+  {
+   "id": "e_old01",
+   "thread_id": "e_old01",
+   "folder": "inbox",
+   "from": "sunil.wagh@meridianfreight.in",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Invoice MF-2241 for September line-haul",
+   "body": "Dear Dev, invoice MF-2241 for September line-haul, Rs 1,76,000, due 5 Nov. Regards, Sunil Wagh, Meridian Freight Services.",
+   "ts": "2026-10-20T10:15:00+05:30",
+   "labels": [
+    "vendors"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old02",
+   "thread_id": "e_old02",
+   "folder": "inbox",
+   "from": "anjali@kestrelpack.in",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Kestrel Packaging: rate sheet",
+   "body": "Hi Dev, our rate sheet for corrugated cartons is attached. Anjali Pawar, Kestrel Packaging.",
+   "ts": "2026-10-21T11:40:00+05:30",
+   "labels": [
+    "vendors"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old03",
+   "thread_id": "e_old03",
+   "folder": "inbox",
+   "from": "hemant@pradhanassoc.in",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Statutory audit: planning call",
+   "body": "We would like a planning call in the first week of November. Hemant Pradhan, Pradhan Associates.",
+   "ts": "2026-10-22T09:00:00+05:30",
+   "labels": [
+    "audit"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old04",
+   "thread_id": "e_old04",
+   "folder": "inbox",
+   "from": "newsletter@treasurywire.example",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Treasury Wire: rupee outlook",
+   "body": "The rupee is expected to trade in a narrow band through November.",
+   "ts": "2026-10-23T08:00:00+05:30",
+   "labels": [
+    "updates"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old05",
+   "thread_id": "e_old05",
+   "folder": "inbox",
+   "from": "billing@fleetfuel.example",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Fuel card statement October",
+   "body": "Your October fuel card statement is attached.",
+   "ts": "2026-10-24T13:20:00+05:30",
+   "labels": [
+    "finance"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old06",
+   "thread_id": "e_old06",
+   "folder": "inbox",
+   "from": "tickets@cargolane.in",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "FIN-301 assigned to you",
+   "body": "FIN-301 Vendor master clean-up has been assigned to you.",
+   "ts": "2026-10-25T09:45:00+05:30",
+   "labels": [
+    "notifications"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old07",
+   "thread_id": "e_old07",
+   "folder": "inbox",
+   "from": "nandini.malhotra@gmail.com",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Society maintenance",
+   "body": "Society maintenance for the quarter is due on the 10th. Could you pay it from the joint account?",
+   "ts": "2026-10-26T16:30:00+05:30",
+   "labels": [
+    "personal"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old08",
+   "thread_id": "e_old08",
+   "folder": "inbox",
+   "from": "hr@cargolane.in",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Holiday list",
+   "body": "Company holidays for the next quarter attached.",
+   "ts": "2026-10-28T18:10:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old09",
+   "thread_id": "e_old09",
+   "folder": "inbox",
+   "from": "imran@cargolane.in",
+   "to": [
+    "dev.malhotra@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Call-back log, October",
+   "body": "Attached is the October call-back verification log. No exceptions.",
+   "ts": "2026-10-29T10:00:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old10",
+   "thread_id": "e_old10",
+   "folder": "sent",
+   "from": "dev.malhotra@cargolane.in",
+   "to": [
+    "bhavna@cargolane.in"
+   ],
+   "cc": [],
+   "subject": "Q4 budget draft",
+   "body": "Bhavna, the Q4 budget draft is attached for our catch-up.",
+   "ts": "2026-10-31T17:25:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": false
+  }
+ ],
+ "docs": [
+  {
+   "id": "doc_vendor_policy",
+   "title": "Vendor payment policy",
+   "owner": "@bhavna",
+   "created_at": "2026-09-10T10:00:00+05:30",
+   "updated_at": "2026-10-15T16:20:00+05:30",
+   "kind": "doc",
+   "body": "# Vendor payment policy\n\nAll vendor bank detail changes are verified by a call-back to the number on file.\n\nInvoices above Rs 50,000 need the controller's sign-off.",
+   "comments": []
+  },
+  {
+   "id": "doc_close_calendar",
+   "title": "Month-end close calendar",
+   "owner": "@tejas",
+   "created_at": "2026-09-15T10:00:00+05:30",
+   "updated_at": "2026-10-18T11:00:00+05:30",
+   "kind": "doc",
+   "body": "# Close calendar\n\nDay 1: AP cut-off. Day 3: accruals. Day 5: variance review.",
+   "comments": []
+  },
+  {
+   "id": "doc_ap_runbook",
+   "title": "AP run runbook",
+   "owner": "@tejas",
+   "created_at": "2026-08-28T10:00:00+05:30",
+   "updated_at": "2026-10-30T10:00:00+05:30",
+   "kind": "doc",
+   "body": "# AP run runbook\n\nAP runs every Friday. Treasury releases the file by 4 pm.",
+   "comments": []
+  }
+ ],
+ "tasks": [
+  {
+   "key": "FIN-301",
+   "title": "Vendor master clean-up",
+   "project": "Finance ops",
+   "status": "in_progress",
+   "assignee": "@dev",
+   "reporter": "@bhavna",
+   "priority": "P2",
+   "due": "2026-11-30",
+   "description": "Merge duplicate vendor records.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-30T10:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "FIN-302",
+   "title": "September GST reconciliation",
+   "project": "Finance ops",
+   "status": "done",
+   "assignee": "@tejas",
+   "reporter": "@dev",
+   "priority": "P2",
+   "due": null,
+   "description": "Signed off.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-26T11:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "FIN-303",
+   "title": "Q4 budget draft",
+   "project": "Finance ops",
+   "status": "in_progress",
+   "assignee": "@dev",
+   "reporter": "@bhavna",
+   "priority": "P1",
+   "due": "2026-11-12",
+   "description": "Draft the Q4 budget for the board pack.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-31T15:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "FIN-304",
+   "title": "Colombo vendor forex hedge",
+   "project": "Finance ops",
+   "status": "done",
+   "assignee": "@imran",
+   "reporter": "@dev",
+   "priority": "P3",
+   "due": null,
+   "description": "Hedge booked.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-28T13:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "FIN-305",
+   "title": "Audit PBC list",
+   "project": "Finance ops",
+   "status": "todo",
+   "assignee": "@dev",
+   "reporter": "@bhavna",
+   "priority": "P2",
+   "due": "2026-12-10",
+   "description": "Prepare the provided-by-client list for the auditors.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-27T09:45:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "FIN-306",
+   "title": "Fuel card reconciliation",
+   "project": "Finance ops",
+   "status": "todo",
+   "assignee": "@tejas",
+   "reporter": "@dev",
+   "priority": "P3",
+   "due": null,
+   "description": "October statement.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-29T10:00:00+05:30",
+   "comments": []
+  }
+ ]
+}

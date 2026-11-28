@@ -1,0 +1,832 @@
+{
+ "persona_id": "probe_p3",
+ "utc_offset": "+05:30",
+ "user": {
+  "id": "p_samira",
+  "name": "Samira Qureshi",
+  "slack": "@samira",
+  "email": "samira@gatherly.in",
+  "title": "Senior Event Planner"
+ },
+ "people": [
+  {
+   "id": "p_samira",
+   "name": "Samira Qureshi",
+   "slack": "@samira",
+   "email": "samira@gatherly.in",
+   "title": "Senior Event Planner"
+  },
+  {
+   "id": "p_faisal",
+   "name": "Faisal Ahmed",
+   "slack": "@faisal",
+   "email": "faisal@gatherly.in",
+   "title": "Head of Events"
+  },
+  {
+   "id": "p_lavanya",
+   "name": "Lavanya Prasad",
+   "slack": "@lavanya",
+   "email": "lavanya@gatherly.in",
+   "title": "Event Coordinator"
+  },
+  {
+   "id": "p_harsha",
+   "name": "Harsha Vardhan",
+   "slack": "@harsha",
+   "email": "harsha@gatherly.in",
+   "title": "Operations Lead"
+  },
+  {
+   "id": "p_gaurav",
+   "name": "Gaurav Menon",
+   "slack": "@gaurav",
+   "email": "gaurav@gatherly.in",
+   "title": "Finance Manager"
+  },
+  {
+   "id": "p_imran_s",
+   "name": "Imran Sheikh",
+   "slack": "@imran",
+   "email": "imran@spiceroutecaterers.in",
+   "title": "Caterer, Spice Route Caterers"
+  },
+  {
+   "id": "p_imran_p",
+   "name": "Imran Pasha",
+   "slack": "@imran.p",
+   "email": "imran.pasha@gatherly.in",
+   "title": "AV Technician"
+  },
+  {
+   "id": "p_zainab_ali",
+   "name": "Zainab Ali",
+   "slack": "@zainab",
+   "email": "zainab@gatherly.in",
+   "title": "Decor Designer"
+  },
+  {
+   "id": "p_zainab_khan",
+   "name": "Zainab Khan",
+   "slack": "",
+   "email": "zainab.khan@outlook.com",
+   "title": "Client, Khan engagement"
+  },
+  {
+   "id": "p_meenakshi",
+   "name": "Meenakshi Pillai",
+   "slack": "",
+   "email": "meenakshi.pillai@gmail.com",
+   "title": "Client, Pillai wedding"
+  },
+  {
+   "id": "p_adil",
+   "name": "Adil Qureshi",
+   "slack": "",
+   "email": "adil.qureshi@gmail.com",
+   "title": "Brother"
+  },
+  {
+   "id": "p_falak",
+   "name": "Falak Gardens Events Desk",
+   "slack": "",
+   "email": "events@falakgardens.in",
+   "title": "Venue"
+  },
+  {
+   "id": "p_hampi",
+   "name": "Hampi Heritage Resort Bookings",
+   "slack": "",
+   "email": "bookings@hampiheritage.in",
+   "title": "Venue"
+  },
+  {
+   "id": "p_technova",
+   "name": "Technova Admin",
+   "slack": "",
+   "email": "admin@technova.example",
+   "title": "Client, Technova gala"
+  }
+ ],
+ "channels": [
+  {
+   "name": "#events-team",
+   "topic": "Gatherly events team",
+   "members": [
+    "@faisal",
+    "@gaurav",
+    "@harsha",
+    "@imran.p",
+    "@lavanya",
+    "@samira",
+    "@zainab"
+   ]
+  },
+  {
+   "name": "#pillai-wedding",
+   "topic": "Pillai reception, 14 Nov",
+   "members": [
+    "@harsha",
+    "@imran",
+    "@imran.p",
+    "@lavanya",
+    "@samira"
+   ]
+  },
+  {
+   "name": "#khan-engagement",
+   "topic": "Khan engagement, 21 Nov",
+   "members": [
+    "@harsha",
+    "@imran.p",
+    "@lavanya",
+    "@samira",
+    "@zainab"
+   ]
+  },
+  {
+   "name": "#offsite-planning",
+   "topic": "Team offsite planning",
+   "members": [
+    "@faisal",
+    "@gaurav",
+    "@harsha",
+    "@lavanya",
+    "@samira"
+   ]
+  },
+  {
+   "name": "#general",
+   "topic": "Company-wide",
+   "members": [
+    "@faisal",
+    "@gaurav",
+    "@harsha",
+    "@imran",
+    "@imran.p",
+    "@lavanya",
+    "@samira",
+    "@zainab"
+   ]
+  },
+  {
+   "name": "#random",
+   "topic": "Anything goes",
+   "members": [
+    "@faisal",
+    "@gaurav",
+    "@harsha",
+    "@imran.p",
+    "@lavanya",
+    "@samira",
+    "@zainab"
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "id": "bk_001",
+   "channel": "#events-team",
+   "from": "@faisal",
+   "text": "Quarter planning: weddings first, corporate galas second, no new retreats until budgets are signed off.",
+   "ts": "2026-10-20T10:05:00+05:30"
+  },
+  {
+   "id": "bk_002",
+   "channel": "#events-team",
+   "from": "@lavanya",
+   "text": "Vendor rate cards are in the shared drive, please use the 2026 version.",
+   "ts": "2026-10-20T11:30:00+05:30"
+  },
+  {
+   "id": "bk_003",
+   "channel": "#events-team",
+   "from": "@harsha",
+   "text": "Generator for outdoor events is booked through 30 Nov.",
+   "ts": "2026-10-21T09:15:00+05:30"
+  },
+  {
+   "id": "bk_004",
+   "channel": "#events-team",
+   "from": "@gaurav",
+   "text": "Reminder: October invoices close on the 5th.",
+   "ts": "2026-10-21T15:40:00+05:30"
+  },
+  {
+   "id": "bk_005",
+   "channel": "#events-team",
+   "from": "@zainab",
+   "text": "New fabric swatches arrived, ivory and sage are the favourites.",
+   "ts": "2026-10-22T10:00:00+05:30"
+  },
+  {
+   "id": "bk_006",
+   "channel": "#events-team",
+   "from": "@imran.p",
+   "text": "Two wireless mics are dead, ordering replacements.",
+   "ts": "2026-10-22T16:20:00+05:30"
+  },
+  {
+   "id": "bk_007",
+   "channel": "#general",
+   "from": "@faisal",
+   "text": "Welcome Gaurav's new analyst starting Monday.",
+   "ts": "2026-10-23T09:05:00+05:30"
+  },
+  {
+   "id": "bk_008",
+   "channel": "#random",
+   "from": "@lavanya",
+   "text": "Anyone want to split a biryani order for lunch?",
+   "ts": "2026-10-23T12:45:00+05:30"
+  },
+  {
+   "id": "bk_009",
+   "channel": "#events-team",
+   "from": "@harsha",
+   "text": "Truck permits for city centre events now need 48 hours notice.",
+   "ts": "2026-10-24T14:10:00+05:30"
+  },
+  {
+   "id": "bk_010",
+   "channel": "#events-team",
+   "from": "@faisal",
+   "text": "Technova wants a DJ and a short awards segment for their annual gala on 27 Nov.",
+   "ts": "2026-10-26T10:30:00+05:30"
+  },
+  {
+   "id": "bk_011",
+   "channel": "#events-team",
+   "from": "@lavanya",
+   "text": "Will shortlist DJs for Technova by this week.",
+   "ts": "2026-10-26T11:10:00+05:30"
+  },
+  {
+   "id": "bk_012",
+   "channel": "#events-team",
+   "from": "@gaurav",
+   "text": "Corporate card statements are in, please tag your expenses.",
+   "ts": "2026-10-27T09:50:00+05:30"
+  },
+  {
+   "id": "bk_013",
+   "channel": "#random",
+   "from": "@zainab",
+   "text": "Does anyone have a spare extension board for the studio?",
+   "ts": "2026-10-27T17:00:00+05:30"
+  },
+  {
+   "id": "bk_014",
+   "channel": "#offsite-planning",
+   "from": "@faisal",
+   "text": "Offsite shortlist: Hampi, Coorg or Alleppey. Gaurav, can you check what the budget allows?",
+   "ts": "2026-10-28T10:20:00+05:30"
+  },
+  {
+   "id": "bk_015",
+   "channel": "#offsite-planning",
+   "from": "@gaurav",
+   "text": "Hampi fits the budget if we keep it to 12 rooms.",
+   "ts": "2026-10-28T13:00:00+05:30"
+  },
+  {
+   "id": "bk_016",
+   "channel": "#pillai-wedding",
+   "from": "@harsha",
+   "text": "Initial site visit at Falak Gardens done, hall layout photos uploaded.",
+   "ts": "2026-10-29T11:45:00+05:30"
+  },
+  {
+   "id": "bk_017",
+   "channel": "#pillai-wedding",
+   "from": "@lavanya",
+   "text": "Imran has sent the tasting menu options.",
+   "ts": "2026-10-29T15:15:00+05:30"
+  },
+  {
+   "id": "bk_018",
+   "channel": "#pillai-wedding",
+   "from": "@imran",
+   "text": "Menu draft attached: three starters, two mains, two desserts.",
+   "ts": "2026-10-30T10:00:00+05:30"
+  },
+  {
+   "id": "bk_019",
+   "channel": "#events-team",
+   "from": "@imran.p",
+   "text": "Falak Gardens has a 3-phase supply, so no generator needed indoors.",
+   "ts": "2026-10-30T16:30:00+05:30"
+  },
+  {
+   "id": "bk_020",
+   "channel": "#events-team",
+   "from": "@faisal",
+   "text": "Monday sync moves to 10:00 sharp, please come with your week plans.",
+   "ts": "2026-10-31T09:40:00+05:30"
+  },
+  {
+   "id": "bk_021",
+   "channel": "#random",
+   "from": "@harsha",
+   "text": "Long weekend ahead, drive safe everyone.",
+   "ts": "2026-10-31T18:10:00+05:30"
+  },
+  {
+   "id": "bkd_002",
+   "from": "@samira",
+   "to": "@lavanya",
+   "text": "Can you chase Falak Gardens for the revised floor plan?",
+   "ts": "2026-10-27T21:05:00+05:30"
+  },
+  {
+   "id": "bkd_003",
+   "from": "@lavanya",
+   "to": "@samira",
+   "text": "Will do first thing.",
+   "ts": "2026-10-27T21:20:00+05:30"
+  },
+  {
+   "id": "bkd_004",
+   "from": "@faisal",
+   "to": "@samira",
+   "text": "Good work on the Pillai walkthrough. Keep me posted on the deposit.",
+   "ts": "2026-10-30T19:30:00+05:30"
+  }
+ ],
+ "events": [
+  {
+   "id": "evt_sync_11-02",
+   "title": "Events team sync",
+   "start": "2026-11-02T10:00:00+05:30",
+   "end": "2026-11-02T10:30:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_faisal",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_faisal",
+   "location": "Meeting room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sync"
+  },
+  {
+   "id": "evt_sync_11-09",
+   "title": "Events team sync",
+   "start": "2026-11-09T10:00:00+05:30",
+   "end": "2026-11-09T10:30:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_faisal",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_faisal",
+   "location": "Meeting room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sync"
+  },
+  {
+   "id": "evt_sync_11-16",
+   "title": "Events team sync",
+   "start": "2026-11-16T10:00:00+05:30",
+   "end": "2026-11-16T10:30:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_faisal",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_faisal",
+   "location": "Meeting room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sync"
+  },
+  {
+   "id": "evt_sync_11-23",
+   "title": "Events team sync",
+   "start": "2026-11-23T10:00:00+05:30",
+   "end": "2026-11-23T10:30:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_faisal",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_faisal",
+   "location": "Meeting room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sync"
+  },
+  {
+   "id": "evt_sync_11-30",
+   "title": "Events team sync",
+   "start": "2026-11-30T10:00:00+05:30",
+   "end": "2026-11-30T10:30:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_faisal",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_faisal",
+   "location": "Meeting room 2",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sync"
+  },
+  {
+   "id": "evt_vendor_11-05",
+   "title": "Vendor review",
+   "start": "2026-11-05T15:00:00+05:30",
+   "end": "2026-11-05T16:00:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_lavanya",
+   "location": "Zoom",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_vendor"
+  },
+  {
+   "id": "evt_vendor_11-12",
+   "title": "Vendor review",
+   "start": "2026-11-12T15:00:00+05:30",
+   "end": "2026-11-12T16:00:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_lavanya",
+   "location": "Zoom",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_vendor"
+  },
+  {
+   "id": "evt_vendor_11-19",
+   "title": "Vendor review",
+   "start": "2026-11-19T15:00:00+05:30",
+   "end": "2026-11-19T16:00:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_lavanya",
+   "location": "Zoom",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_vendor"
+  },
+  {
+   "id": "evt_vendor_11-26",
+   "title": "Vendor review",
+   "start": "2026-11-26T15:00:00+05:30",
+   "end": "2026-11-26T16:00:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_lavanya",
+    "p_harsha"
+   ],
+   "organizer": "p_lavanya",
+   "location": "Zoom",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_vendor"
+  },
+  {
+   "id": "evt_technova_gala",
+   "title": "Technova annual gala",
+   "start": "2026-11-27T18:00:00+05:30",
+   "end": "2026-11-27T23:30:00+05:30",
+   "attendees": [
+    "p_samira",
+    "p_lavanya",
+    "p_harsha",
+    "p_imran_p"
+   ],
+   "organizer": "p_samira",
+   "location": "Hitex Convention Hall",
+   "status": "confirmed",
+   "my_response": "accepted"
+  }
+ ],
+ "reminders": [],
+ "scheduled": [],
+ "emails": [
+  {
+   "id": "e_bk01",
+   "thread_id": "e_bk01",
+   "folder": "inbox",
+   "from": "events@falakgardens.in",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Hold on Saturday 14 Nov",
+   "body": "We are holding Hall A for 14 November until 30 October. Please confirm in writing.",
+   "ts": "2026-10-26T09:12:00+05:30",
+   "labels": [
+    "venue"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk02",
+   "thread_id": "e_bk02",
+   "folder": "sent",
+   "from": "samira@gatherly.in",
+   "to": [
+    "events@falakgardens.in"
+   ],
+   "cc": [],
+   "subject": "Re: Hold on Saturday 14 Nov",
+   "body": "Client is finalising this week, please extend the hold by two days.",
+   "ts": "2026-10-26T14:30:00+05:30",
+   "labels": [
+    "venue"
+   ],
+   "unread": false
+  },
+  {
+   "id": "e_bk03",
+   "thread_id": "e_bk03",
+   "folder": "inbox",
+   "from": "meenakshi.pillai@gmail.com",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Reception menu and seating",
+   "body": "Thanks for the walkthrough. We would like vegetarian and non-vegetarian counters kept far apart.",
+   "ts": "2026-10-27T10:05:00+05:30",
+   "labels": [
+    "client"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk04",
+   "thread_id": "e_bk04",
+   "folder": "inbox",
+   "from": "imran@spiceroutecaterers.in",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Updated quote",
+   "body": "Attached is the revised quote for the reception menu. It is valid for 10 days.",
+   "ts": "2026-10-27T16:45:00+05:30",
+   "labels": [
+    "vendor"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk05",
+   "thread_id": "e_bk05",
+   "folder": "inbox",
+   "from": "hello@eventtechweekly.example",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "EventTech Weekly: lighting trends",
+   "body": "This week: LED walls, quiet generators and what attendees notice most.",
+   "ts": "2026-10-28T09:00:00+05:30",
+   "labels": [
+    "updates"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk06",
+   "thread_id": "e_bk06",
+   "folder": "inbox",
+   "from": "billing@lensandlace.example",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Invoice 2209 paid, thank you",
+   "body": "We have received payment for invoice 2209. No action needed.",
+   "ts": "2026-10-28T12:20:00+05:30",
+   "labels": [
+    "vendor"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk07",
+   "thread_id": "e_bk07",
+   "folder": "inbox",
+   "from": "admin@technova.example",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Annual gala: run of show draft",
+   "body": "Please find our draft schedule for the 27 November gala. Doors at 6 pm.",
+   "ts": "2026-10-29T10:10:00+05:30",
+   "labels": [
+    "client"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk08",
+   "thread_id": "e_bk08",
+   "folder": "inbox",
+   "from": "facilities@gatherly.in",
+   "to": [
+    "all@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Office: AC maintenance on Saturday",
+   "body": "The floor AC will be serviced on Saturday morning. Please save your work.",
+   "ts": "2026-10-29T17:30:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk09",
+   "thread_id": "e_bk09",
+   "folder": "inbox",
+   "from": "zainab.khan@outlook.com",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Introduction: Khan engagement",
+   "body": "Hello Samira, our family would like to host an engagement ceremony on 21 November. Could we talk this week?",
+   "ts": "2026-10-30T11:00:00+05:30",
+   "labels": [
+    "client"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk10",
+   "thread_id": "e_bk10",
+   "folder": "inbox",
+   "from": "gaurav@gatherly.in",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Vendor payment calendar",
+   "body": "Vendor payments go out on the 10th and 25th each month. Invoices must reach finance two days before.",
+   "ts": "2026-10-30T15:20:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_bk11",
+   "thread_id": "e_bk11",
+   "folder": "inbox",
+   "from": "adil.qureshi@gmail.com",
+   "to": [
+    "samira@gatherly.in"
+   ],
+   "cc": [],
+   "subject": "Dinner places",
+   "body": "Saw a few restaurants for the birthday dinner. Will message you tonight.",
+   "ts": "2026-10-31T08:40:00+05:30",
+   "labels": [
+    "personal"
+   ],
+   "unread": true
+  }
+ ],
+ "docs": [
+  {
+   "id": "doc_vendors",
+   "title": "Preferred vendors 2026",
+   "owner": "@lavanya",
+   "created_at": "2026-10-05T10:00:00+05:30",
+   "updated_at": "2026-10-28T12:00:00+05:30",
+   "kind": "doc",
+   "comments": [],
+   "body": "# Preferred vendors 2026\n\n## Catering\n- Spice Route Caterers (Imran Sheikh): weddings and engagements.\n- Green Plate: corporate lunches.\n\n## AV\n- In-house AV team (Imran Pasha).\n\n## DJs\n- DJ Rizwan, DJ Anaya.\n\n## Photographers\n- Lens and Lace."
+  },
+  {
+   "id": "doc_offsite_budget",
+   "title": "Offsite budget draft 2026",
+   "owner": "@gaurav",
+   "created_at": "2026-10-28T14:00:00+05:30",
+   "updated_at": "2026-10-30T09:00:00+05:30",
+   "kind": "doc",
+   "comments": [],
+   "body": "# Offsite budget draft 2026\n\nTarget: Hampi, 2 nights, 12 rooms.\n\n- Rooms: placeholder\n- Transport: placeholder\n- Activities: placeholder\n\nOpen: finance sign-off pending."
+  },
+  {
+   "id": "doc_sop",
+   "title": "Event day checklist (SOP)",
+   "owner": "@harsha",
+   "created_at": "2026-09-10T10:00:00+05:30",
+   "updated_at": "2026-10-15T16:00:00+05:30",
+   "kind": "doc",
+   "comments": [],
+   "body": "# Event day checklist\n\n1. Load-in two hours before doors.\n2. Sound check with AV lead.\n3. Confirm headcount with caterer 48 hours ahead.\n4. Venue walkthrough with client the week before."
+  }
+ ],
+ "tasks": [
+  {
+   "key": "EV-201",
+   "title": "Collect vendor insurance certificates",
+   "project": "Events",
+   "status": "todo",
+   "assignee": "@lavanya",
+   "reporter": "@faisal",
+   "priority": "P3",
+   "due": "2026-11-20",
+   "description": "Collect vendor insurance certificates. Tracked by the events team.",
+   "created_at": "2026-10-20T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "EV-202",
+   "title": "Update SOP with generator permits",
+   "project": "Events",
+   "status": "in_progress",
+   "assignee": "@harsha",
+   "reporter": "@faisal",
+   "priority": "P2",
+   "due": "2026-11-15",
+   "description": "Update SOP with generator permits. Tracked by the events team.",
+   "created_at": "2026-10-20T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "EV-203",
+   "title": "Technova gala: DJ shortlist",
+   "project": "Events",
+   "status": "in_progress",
+   "assignee": "@lavanya",
+   "reporter": "@faisal",
+   "priority": "P1",
+   "due": "2026-11-06",
+   "description": "Technova gala: DJ shortlist. Tracked by the events team.",
+   "created_at": "2026-10-20T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "EV-204",
+   "title": "Khan engagement: decor moodboard",
+   "project": "Events",
+   "status": "in_progress",
+   "assignee": "@zainab",
+   "reporter": "@samira",
+   "priority": "P2",
+   "due": "2026-11-12",
+   "description": "Khan engagement: decor moodboard. Tracked by the events team.",
+   "created_at": "2026-10-20T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "EV-205",
+   "title": "Reconcile October vendor invoices",
+   "project": "Events",
+   "status": "todo",
+   "assignee": "@gaurav",
+   "reporter": "@faisal",
+   "priority": "P2",
+   "due": "2026-11-08",
+   "description": "Reconcile October vendor invoices. Tracked by the events team.",
+   "created_at": "2026-10-20T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "EV-206",
+   "title": "Replace dead wireless mics",
+   "project": "Events",
+   "status": "done",
+   "assignee": "@imran.p",
+   "reporter": "@harsha",
+   "priority": "P3",
+   "due": null,
+   "description": "Replace dead wireless mics. Tracked by the events team.",
+   "created_at": "2026-10-20T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "comments": []
+  }
+ ]
+}

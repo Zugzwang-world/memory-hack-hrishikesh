@@ -1,0 +1,875 @@
+{
+ "persona_id": "probe_p1",
+ "utc_offset": "+05:30",
+ "user": {
+  "id": "p_ananya",
+  "name": "Ananya Iyer",
+  "slack": "@ananya",
+  "email": "ananya.iyer@brightloom.in",
+  "title": "Product Designer"
+ },
+ "people": [
+  {
+   "id": "p_ananya",
+   "name": "Ananya Iyer",
+   "slack": "@ananya",
+   "email": "ananya.iyer@brightloom.in",
+   "title": "Product Designer"
+  },
+  {
+   "id": "p_karthik",
+   "name": "Karthik Raman",
+   "slack": "@karthik",
+   "email": "karthik.raman@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_divya",
+   "name": "Divya Raman",
+   "slack": "",
+   "email": "divya.raman@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_amma",
+   "name": "Lakshmi Iyer",
+   "slack": "@amma",
+   "email": "lakshmi.iyer@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_suresh",
+   "name": "Suresh Iyer",
+   "slack": "@suresh",
+   "email": "suresh.iyer@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_sheela",
+   "name": "Sheela Kannan",
+   "slack": "@sheela",
+   "email": "sheela.kannan@gmail.com",
+   "title": ""
+  },
+  {
+   "id": "p_meenakshi",
+   "name": "Meenakshi Sundaram",
+   "slack": "@meenakshi",
+   "email": "meenakshi@brightloom.in",
+   "title": "Design Director"
+  },
+  {
+   "id": "p_harish",
+   "name": "Harish Kumar",
+   "slack": "@harish",
+   "email": "harish.kumar@brightloom.in",
+   "title": "Product Manager"
+  },
+  {
+   "id": "p_harish_s",
+   "name": "Harish Subramanian",
+   "slack": "@harish.s",
+   "email": "harish.s@brightloom.in",
+   "title": "Backend Engineer"
+  },
+  {
+   "id": "p_zubin",
+   "name": "Zubin Dastur",
+   "slack": "@zubin",
+   "email": "zubin@brightloom.in",
+   "title": "Product Designer"
+  },
+  {
+   "id": "p_lavanya",
+   "name": "Lavanya Rajan",
+   "slack": "@lavanya",
+   "email": "lavanya@brightloom.in",
+   "title": "Frontend Engineer"
+  },
+  {
+   "id": "p_gokul",
+   "name": "Gokul Anand",
+   "slack": "@gokul",
+   "email": "gokul@brightloom.in",
+   "title": "Engineer"
+  },
+  {
+   "id": "p_nithya",
+   "name": "Nithya Chandran",
+   "slack": "@nithya",
+   "email": "nithya@brightloom.in",
+   "title": "People Ops"
+  },
+  {
+   "id": "p_bala",
+   "name": "Balasubramanian K",
+   "slack": "@bala",
+   "email": "bala@brightloom.in",
+   "title": "CEO"
+  },
+  {
+   "id": "p_rekha",
+   "name": "Rekha Prasad",
+   "slack": "@rekha",
+   "email": "rekha@brightloom.in",
+   "title": "Customer Support"
+  }
+ ],
+ "channels": [
+  {
+   "name": "#design",
+   "topic": "Design team",
+   "members": [
+    "@ananya",
+    "@harish",
+    "@lavanya",
+    "@meenakshi",
+    "@zubin"
+   ]
+  },
+  {
+   "name": "#product",
+   "topic": "Product and engineering",
+   "members": [
+    "@ananya",
+    "@gokul",
+    "@harish",
+    "@harish.s",
+    "@lavanya",
+    "@meenakshi"
+   ]
+  },
+  {
+   "name": "#general",
+   "topic": "Company-wide",
+   "members": [
+    "@ananya",
+    "@bala",
+    "@gokul",
+    "@harish",
+    "@harish.s",
+    "@lavanya",
+    "@meenakshi",
+    "@nithya",
+    "@rekha",
+    "@zubin"
+   ]
+  },
+  {
+   "name": "#random",
+   "topic": "Anything goes",
+   "members": [
+    "@ananya",
+    "@gokul",
+    "@harish.s",
+    "@lavanya",
+    "@rekha",
+    "@zubin"
+   ]
+  },
+  {
+   "name": "#design-crit",
+   "topic": "Weekly crit notes",
+   "members": [
+    "@ananya",
+    "@lavanya",
+    "@meenakshi",
+    "@zubin"
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "id": "m_1",
+   "from": "@meenakshi",
+   "text": "New design system v4 tokens land next sprint, please skim the doc.",
+   "ts": "2026-10-19T10:00:00+05:30",
+   "channel": "#design"
+  },
+  {
+   "id": "m_2",
+   "from": "@harish",
+   "text": "Sprint 31 goals are pinned. Onboarding is the big one.",
+   "ts": "2026-10-20T11:20:00+05:30",
+   "channel": "#product"
+  },
+  {
+   "id": "m_3",
+   "from": "@zubin",
+   "text": "Crit notes from this week are in the folder.",
+   "ts": "2026-10-20T15:45:00+05:30",
+   "channel": "#design-crit"
+  },
+  {
+   "id": "m_4",
+   "from": "@nithya",
+   "text": "Insurance enrolment closes on 30 Oct, please submit the form.",
+   "ts": "2026-10-21T09:30:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_5",
+   "from": "@gokul",
+   "text": "Anyone up for a table tennis tournament on Friday?",
+   "ts": "2026-10-21T17:10:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_6",
+   "from": "@bala",
+   "text": "Great month, thanks everyone. Details at the all-hands.",
+   "ts": "2026-10-22T10:40:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_7",
+   "from": "@lavanya",
+   "text": "Staging deploy at 4 pm, expect a minute of downtime.",
+   "ts": "2026-10-22T13:00:00+05:30",
+   "channel": "#product"
+  },
+  {
+   "id": "m_8",
+   "from": "@rekha",
+   "text": "Support is seeing confusion around the invite emails.",
+   "ts": "2026-10-23T09:50:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_9",
+   "from": "@harish.s",
+   "text": "API rate limits go live next week.",
+   "ts": "2026-10-23T16:30:00+05:30",
+   "channel": "#product"
+  },
+  {
+   "id": "m_10",
+   "from": "@meenakshi",
+   "text": "Please tag your Figma files with the sprint number.",
+   "ts": "2026-10-26T11:00:00+05:30",
+   "channel": "#design"
+  },
+  {
+   "id": "m_11",
+   "from": "@zubin",
+   "text": "Pottery studio near Adyar is doing a trial class, anyone?",
+   "ts": "2026-10-26T14:20:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_12",
+   "from": "@harish",
+   "text": "Roadmap review is on Thursday afternoon.",
+   "ts": "2026-10-27T10:15:00+05:30",
+   "channel": "#product"
+  },
+  {
+   "id": "m_13",
+   "from": "@nithya",
+   "text": "Library of the month: Adyar library discount code in the wiki.",
+   "ts": "2026-10-27T18:00:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_14",
+   "from": "@lavanya",
+   "text": "Can we agree on one spacing scale? Asking for the 5th time.",
+   "ts": "2026-10-28T09:05:00+05:30",
+   "channel": "#design"
+  },
+  {
+   "id": "m_15",
+   "from": "@gokul",
+   "text": "The 3rd floor filter coffee machine is broken again.",
+   "ts": "2026-10-28T12:50:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_16",
+   "from": "@amma",
+   "text": "Call me Sunday, the plumber is coming Saturday.",
+   "ts": "2026-10-29T08:15:00+05:30",
+   "to": "@ananya"
+  },
+  {
+   "id": "m_17",
+   "from": "@bala",
+   "text": "Quarterly all-hands moved to Friday afternoon.",
+   "ts": "2026-10-29T10:20:00+05:30",
+   "channel": "#general"
+  },
+  {
+   "id": "m_18",
+   "from": "@harish.s",
+   "text": "Db migration finished with no incidents.",
+   "ts": "2026-10-29T16:10:00+05:30",
+   "channel": "#product"
+  },
+  {
+   "id": "m_19",
+   "from": "@meenakshi",
+   "text": "Great crit today, three action items in the notes.",
+   "ts": "2026-10-30T11:35:00+05:30",
+   "channel": "#design-crit"
+  },
+  {
+   "id": "m_20",
+   "from": "@rekha",
+   "text": "Anyone want the spare Chepauk cricket stand tickets? Sunday.",
+   "ts": "2026-10-30T17:45:00+05:30",
+   "channel": "#random"
+  },
+  {
+   "id": "m_21",
+   "from": "@karthik",
+   "text": "Dinner at home tonight? I'll pick up parottas.",
+   "ts": "2026-10-30T21:10:00+05:30",
+   "to": "@ananya"
+  },
+  {
+   "id": "m_22",
+   "from": "@ananya",
+   "text": "Yes please. And get the kurma too.",
+   "ts": "2026-10-30T21:12:00+05:30",
+   "to": "@karthik"
+  },
+  {
+   "id": "m_23",
+   "from": "@zubin",
+   "text": "Icon set v2 is ready for review.",
+   "ts": "2026-10-31T10:00:00+05:30",
+   "channel": "#design"
+  },
+  {
+   "id": "m_24",
+   "from": "@sheela",
+   "text": "Coffee on Sunday? Haven't seen you in ages.",
+   "ts": "2026-10-31T19:30:00+05:30",
+   "to": "@ananya"
+  },
+  {
+   "id": "m_25",
+   "from": "@ananya",
+   "text": "Sunday works, Elliot's Beach at 5?",
+   "ts": "2026-10-31T19:40:00+05:30",
+   "to": "@sheela"
+  },
+  {
+   "id": "m_26",
+   "from": "@harish",
+   "text": "Sprint 31 starts Monday.",
+   "ts": "2026-11-01T09:30:00+05:30",
+   "channel": "#product"
+  },
+  {
+   "id": "m_27",
+   "from": "@lavanya",
+   "text": "Heads up: the loading skeleton ships Tuesday.",
+   "ts": "2026-11-01T16:00:00+05:30",
+   "channel": "#design"
+  }
+ ],
+ "events": [
+  {
+   "id": "evt_crit_04",
+   "title": "Design crit",
+   "start": "2026-11-04T11:00:00+05:30",
+   "end": "2026-11-04T12:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi",
+    "p_zubin",
+    "p_lavanya"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Room Kapali",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_crit"
+  },
+  {
+   "id": "evt_crit_11",
+   "title": "Design crit",
+   "start": "2026-11-11T11:00:00+05:30",
+   "end": "2026-11-11T12:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi",
+    "p_zubin",
+    "p_lavanya"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Room Kapali",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_crit"
+  },
+  {
+   "id": "evt_crit_18",
+   "title": "Design crit",
+   "start": "2026-11-18T11:00:00+05:30",
+   "end": "2026-11-18T12:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi",
+    "p_zubin",
+    "p_lavanya"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Room Kapali",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_crit"
+  },
+  {
+   "id": "evt_crit_25",
+   "title": "Design crit",
+   "start": "2026-11-25T11:00:00+05:30",
+   "end": "2026-11-25T12:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi",
+    "p_zubin",
+    "p_lavanya"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Room Kapali",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_crit"
+  },
+  {
+   "id": "evt_1on1_02",
+   "title": "1:1 with Meenakshi",
+   "start": "2026-11-02T10:30:00+05:30",
+   "end": "2026-11-02T11:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meenakshi's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_1on1"
+  },
+  {
+   "id": "evt_1on1_09",
+   "title": "1:1 with Meenakshi",
+   "start": "2026-11-09T10:30:00+05:30",
+   "end": "2026-11-09T11:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meenakshi's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_1on1"
+  },
+  {
+   "id": "evt_1on1_16",
+   "title": "1:1 with Meenakshi",
+   "start": "2026-11-16T10:30:00+05:30",
+   "end": "2026-11-16T11:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meenakshi's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_1on1"
+  },
+  {
+   "id": "evt_1on1_23",
+   "title": "1:1 with Meenakshi",
+   "start": "2026-11-23T10:30:00+05:30",
+   "end": "2026-11-23T11:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meenakshi's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_1on1"
+  },
+  {
+   "id": "evt_1on1_30",
+   "title": "1:1 with Meenakshi",
+   "start": "2026-11-30T10:30:00+05:30",
+   "end": "2026-11-30T11:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_meenakshi"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meenakshi's desk",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_1on1"
+  },
+  {
+   "id": "evt_sprint_02",
+   "title": "Sprint planning",
+   "start": "2026-11-02T14:00:00+05:30",
+   "end": "2026-11-02T15:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_harish",
+    "p_lavanya",
+    "p_harish_s"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sprint"
+  },
+  {
+   "id": "evt_sprint_16",
+   "title": "Sprint planning",
+   "start": "2026-11-16T14:00:00+05:30",
+   "end": "2026-11-16T15:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_harish",
+    "p_lavanya",
+    "p_harish_s"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sprint"
+  },
+  {
+   "id": "evt_sprint_30",
+   "title": "Sprint planning",
+   "start": "2026-11-30T14:00:00+05:30",
+   "end": "2026-11-30T15:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_harish",
+    "p_lavanya",
+    "p_harish_s"
+   ],
+   "organizer": "p_meenakshi",
+   "location": "Meet",
+   "status": "confirmed",
+   "my_response": "accepted",
+   "series": "evt_sprint"
+  },
+  {
+   "id": "evt_allhands",
+   "title": "All-hands",
+   "start": "2026-11-06T14:00:00+05:30",
+   "end": "2026-11-06T15:00:00+05:30",
+   "attendees": [
+    "p_ananya",
+    "p_bala",
+    "p_meenakshi"
+   ],
+   "organizer": "p_bala",
+   "location": "Atrium",
+   "status": "confirmed",
+   "my_response": "accepted"
+  }
+ ],
+ "reminders": [],
+ "scheduled": [],
+ "emails": [
+  {
+   "id": "e_old01",
+   "thread_id": "e_old01",
+   "folder": "inbox",
+   "from": "payroll@brightloom.in",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Payslip for October",
+   "body": "Your payslip for October is available in the portal.",
+   "ts": "2026-10-21T10:15:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old02",
+   "thread_id": "e_old02",
+   "folder": "inbox",
+   "from": "hello@figma-community.example",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Config highlights",
+   "body": "The best design system talks of the quarter, curated for you.",
+   "ts": "2026-10-22T11:00:00+05:30",
+   "labels": [
+    "updates"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old03",
+   "thread_id": "e_old03",
+   "folder": "inbox",
+   "from": "billing@jio-fiber.example",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Your bill for October",
+   "body": "Your broadband bill of Rs 999 is ready. Due 5 Nov.",
+   "ts": "2026-10-23T09:20:00+05:30",
+   "labels": [
+    "finance"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old04",
+   "thread_id": "e_old04",
+   "folder": "inbox",
+   "from": "divya.raman@gmail.com",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Coimbatore trip in December?",
+   "body": "Hi Ananya, I am thinking of coming over in December for a few days, will tell you the dates. Divya",
+   "ts": "2026-10-24T18:45:00+05:30",
+   "labels": [
+    "personal"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old05",
+   "thread_id": "e_old05",
+   "folder": "inbox",
+   "from": "newsletter@designweekly.example",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Design Weekly: onboarding patterns",
+   "body": "Eight onboarding flows that convert, and why.",
+   "ts": "2026-10-25T08:30:00+05:30",
+   "labels": [
+    "updates"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old06",
+   "thread_id": "e_old06",
+   "folder": "inbox",
+   "from": "no-reply@adyarlibrary.example",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Membership renewal",
+   "body": "Your membership renews on 15 Nov. Reply to opt out.",
+   "ts": "2026-10-27T13:10:00+05:30",
+   "labels": [
+    "personal"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old07",
+   "thread_id": "e_old07",
+   "folder": "inbox",
+   "from": "tickets@brightloom.in",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "BL-301 assigned to you",
+   "body": "BL-301 Audit the empty states has been assigned to you.",
+   "ts": "2026-10-28T17:00:00+05:30",
+   "labels": [
+    "notifications"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old08",
+   "thread_id": "e_old08",
+   "folder": "sent",
+   "from": "ananya.iyer@brightloom.in",
+   "to": [
+    "meenakshi@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Crit follow-ups",
+   "body": "Meenakshi, the three crit follow-ups are in the doc.",
+   "ts": "2026-10-29T10:10:00+05:30",
+   "labels": [
+    "work"
+   ],
+   "unread": false
+  },
+  {
+   "id": "e_old09",
+   "thread_id": "e_old09",
+   "folder": "inbox",
+   "from": "ola-receipts@example.com",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Your ride receipt",
+   "body": "Thanks for riding. Rs 214 for Adyar to Guindy.",
+   "ts": "2026-10-30T07:50:00+05:30",
+   "labels": [
+    "finance"
+   ],
+   "unread": true
+  },
+  {
+   "id": "e_old10",
+   "thread_id": "e_old10",
+   "folder": "inbox",
+   "from": "lakshmi.iyer@gmail.com",
+   "to": [
+    "ananya.iyer@brightloom.in"
+   ],
+   "cc": [],
+   "subject": "Diwali plans",
+   "body": "Come home for Diwali Sunday. Bring Karthik. Amma",
+   "ts": "2026-10-31T12:00:00+05:30",
+   "labels": [
+    "personal"
+   ],
+   "unread": true
+  }
+ ],
+ "docs": [
+  {
+   "id": "doc_ds4",
+   "title": "Design system v4 guidelines",
+   "owner": "@meenakshi",
+   "created_at": "2026-10-10T10:00:00+05:30",
+   "updated_at": "2026-10-28T15:00:00+05:30",
+   "kind": "doc",
+   "body": "# Design system v4\n\nTokens: spacing scale 4/8/12/16/24. Colour roles are semantic, not literal.\n\nComponents must work with keyboard only.",
+   "comments": []
+  },
+  {
+   "id": "doc_onb",
+   "title": "Onboarding research notes",
+   "owner": "@harish",
+   "created_at": "2026-10-12T10:00:00+05:30",
+   "updated_at": "2026-10-30T12:00:00+05:30",
+   "kind": "doc",
+   "body": "# Onboarding research\n\nUsers drop off at the workspace-invite step. Four interviews done, six to go.",
+   "comments": []
+  },
+  {
+   "id": "doc_brand",
+   "title": "Brightloom brand guide",
+   "owner": "@zubin",
+   "created_at": "2026-09-01T10:00:00+05:30",
+   "updated_at": "2026-10-05T10:00:00+05:30",
+   "kind": "doc",
+   "body": "# Brand guide\n\nPrimary: loom blue. Typeface: Inter. Voice: plain and warm.",
+   "comments": []
+  }
+ ],
+ "tasks": [
+  {
+   "key": "BL-301",
+   "title": "Audit the empty states",
+   "project": "Product design",
+   "status": "in_progress",
+   "assignee": "@ananya",
+   "reporter": "@meenakshi",
+   "priority": "P2",
+   "due": "2026-11-13",
+   "description": "List every empty state and its copy.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-28T17:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "BL-302",
+   "title": "Icon set v2 review",
+   "project": "Product design",
+   "status": "in_review",
+   "assignee": "@zubin",
+   "reporter": "@meenakshi",
+   "priority": "P3",
+   "due": null,
+   "description": "Review before handoff.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-31T10:30:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "BL-303",
+   "title": "Spacing scale cleanup",
+   "project": "Product design",
+   "status": "todo",
+   "assignee": "@lavanya",
+   "reporter": "@ananya",
+   "priority": "P2",
+   "due": "2026-11-20",
+   "description": "Adopt the 4/8/12 scale in the app.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-28T10:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "BL-304",
+   "title": "Invite email redesign",
+   "project": "Product design",
+   "status": "todo",
+   "assignee": "@ananya",
+   "reporter": "@harish",
+   "priority": "P2",
+   "due": "2026-11-27",
+   "description": "Support reports confusion.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-29T10:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "BL-305",
+   "title": "Rate limit docs",
+   "project": "Product design",
+   "status": "done",
+   "assignee": "@harish.s",
+   "reporter": "@harish",
+   "priority": "P3",
+   "due": null,
+   "description": "Public docs page.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-30T10:00:00+05:30",
+   "comments": []
+  },
+  {
+   "key": "BL-306",
+   "title": "Dark mode tokens",
+   "project": "Product design",
+   "status": "in_progress",
+   "assignee": "@zubin",
+   "reporter": "@meenakshi",
+   "priority": "P2",
+   "due": "2026-12-04",
+   "description": "Semantic tokens first.",
+   "created_at": "2026-10-15T10:00:00+05:30",
+   "updated_at": "2026-10-31T12:00:00+05:30",
+   "comments": []
+  }
+ ]
+}
